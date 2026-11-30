@@ -8,7 +8,7 @@
     :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --accent: #2563eb; --border: #e2e8f0; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; }
-    .wrap { max-width: 900px; margin: 0 auto; }
+    .wrap { max-width: 960px; margin: 0 auto; }
     header { margin-bottom: 1.5rem; }
     h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
     .meta { color: var(--muted); font-size: 0.9rem; }
@@ -18,227 +18,390 @@
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
     .card-top h2 { margin: 0; font-size: 1.15rem; }
     .date { font-size: 0.8rem; color: var(--muted); background: #f1f5f9; padding: 0.25rem 0.65rem; border-radius: 999px; }
-    .topics { margin: 0.8rem 0 1rem; font-size: 0.95rem; }
+    .marp-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+    .meta-pill { font-size: 0.78rem; color: #334155; background: #f8fafc; border: 1px solid var(--border); padding: 0.2rem 0.55rem; border-radius: 6px; }
+    .card-grid { display: grid; grid-template-columns: 1fr 240px; gap: 1.25rem; align-items: start; margin: 0.9rem 0 1rem; }
+    .topics { font-size: 0.95rem; }
     .topics ul { margin: 0.35rem 0 0; padding-left: 1.25rem; color: #334155; }
+    .preview-col { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #f1f5f9; }
+    .preview-col img { display: block; width: 100%; height: auto; }
+    .empty-preview { min-height: 135px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; }
     .muted { color: var(--muted); margin: 0.35rem 0 0; }
     .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .btn { text-decoration: none; font-size: 0.875rem; padding: 0.45rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); color: var(--text); background: #fff; }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    footer.site-footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+    footer.site-footer a { color: var(--accent); text-decoration: none; }
+    footer.site-footer a:hover { text-decoration: underline; }
+    @media (max-width: 700px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .preview-col { max-width: 320px; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <h1>Diapositivas de la Asignatura</h1>
-      <div class="meta">Última actualización del portal: 30/11/2026 16:48</div>
+      <div class="meta">Última actualización del portal: 30/11/2026 16:54</div>
     </header>
-    <input type="search" id="filter" placeholder="Buscar por título o contenido..." />
+    <input type="search" id="filter" placeholder="Buscar por título, contenido o metadatos de Marp..." />
     <main class="list" id="cards">
       
-        <article class="card" data-search="presentación de la asignatura robótica - grado en ingeniería de computadores información básica ¿de qué va la asignatura? ¿qué vamos a ver? objetivos ¿qué se espera que aprenda el estudiante? organización de la asignatura evaluación">
+        <article class="card" data-search="presentación de la asignatura robótica - grado en ingeniería de computadores información básica ¿de qué va la asignatura? ¿qué vamos a ver? objetivos ¿qué se espera que aprenda el estudiante? organización de la asignatura evaluación tema etsisi paginación activada">
           <div class="card-top">
             <h2>Presentación de la asignatura</h2>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Información básica</li><li>¿De qué va la asignatura?</li><li>¿Qué vamos a ver?</li><li>Objetivos</li><li>¿Qué se espera que aprenda el estudiante?</li><li>Organización de la asignatura</li><li>Evaluación</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Información básica</li><li>¿De qué va la asignatura?</li><li>¿Qué vamos a ver?</li><li>Objetivos</li><li>¿Qué se espera que aprenda el estudiante?</li><li>Organización de la asignatura</li><li>Evaluación</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/0. Presentación.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/0. Presentación.png" alt="Captura de Presentación de la asignatura" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/0. Presentación.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/0. Presentación.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="introducción a la robótica robótica - grado en ingeniería de computadores ¿qué es un robot?&lt;!-- _class: section --&gt; ¿es necesario que sea una máquina autónoma? ¿es necesario que actúe sobre el mundo físico? tres perspectivas complementarias definición de robot (i): perspectiva lexicográfica definición de robot (ii): perspectiva normativa etimología">
+        <article class="card" data-search="introducción a la robótica robótica - grado en ingeniería de computadores ¿qué es un robot?&lt;!-- _class: section --&gt; ¿es necesario que sea una máquina autónoma? ¿es necesario que actúe sobre el mundo físico? tres perspectivas complementarias definición de robot (i): perspectiva lexicográfica definición de robot (ii): perspectiva normativa etimología tema etsisi paginación activada">
           <div class="card-top">
             <h2>Introducción a la robótica</h2>
             <span class="date">Actualizado: 14/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>¿Qué es un robot?&lt;!-- _class: section --&gt;</li><li>¿Es necesario que sea una máquina autónoma?</li><li>¿Es necesario que actúe sobre el mundo físico?</li><li>Tres perspectivas complementarias</li><li>Definición de robot (I): perspectiva lexicográfica</li><li>Definición de robot (II): perspectiva normativa</li><li>Etimología</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>¿Qué es un robot?&lt;!-- _class: section --&gt;</li><li>¿Es necesario que sea una máquina autónoma?</li><li>¿Es necesario que actúe sobre el mundo físico?</li><li>Tres perspectivas complementarias</li><li>Definición de robot (I): perspectiva lexicográfica</li><li>Definición de robot (II): perspectiva normativa</li><li>Etimología</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/1. Introducción a la robótica.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/1. Introducción a la robótica.png" alt="Captura de Introducción a la robótica" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/1. Introducción a la robótica.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/1. Introducción a la robótica.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="percepción y actuación sobre el entorno robótica - grado en ingeniería de computadores introducción percepción&lt;!-- _class: section --&gt; percepción clasificación de los sensores magnitudes físicas medidas rendimiento de los sensores sensores de posición">
+        <article class="card" data-search="percepción y actuación sobre el entorno robótica - grado en ingeniería de computadores introducción percepción&lt;!-- _class: section --&gt; percepción clasificación de los sensores magnitudes físicas medidas rendimiento de los sensores sensores de posición tema etsisi paginación activada">
           <div class="card-top">
             <h2>Percepción y actuación sobre el entorno</h2>
             <span class="date">Actualizado: 25/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción</li><li>Percepción&lt;!-- _class: section --&gt;</li><li>Percepción</li><li>Clasificación de los sensores</li><li>Magnitudes físicas medidas</li><li>Rendimiento de los sensores</li><li>Sensores de posición</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción</li><li>Percepción&lt;!-- _class: section --&gt;</li><li>Percepción</li><li>Clasificación de los sensores</li><li>Magnitudes físicas medidas</li><li>Rendimiento de los sensores</li><li>Sensores de posición</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/2.1. Percepción y actuación sobre el entorno.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/2.1. Percepción y actuación sobre el entorno.png" alt="Captura de Percepción y actuación sobre el entorno" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/2.1. Percepción y actuación sobre el entorno.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/2.1. Percepción y actuación sobre el entorno.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="visión artificial robótica - grado en ingeniería de computadores la visión física y biológica&lt;!-- _class: section --&gt; ¿qué es la visión? el espectro electromagnético visible (i) el espectro electromagnético visible (y ii) la visión en el ser humano conos bastones">
+        <article class="card" data-search="visión artificial robótica - grado en ingeniería de computadores la visión física y biológica&lt;!-- _class: section --&gt; ¿qué es la visión? el espectro electromagnético visible (i) el espectro electromagnético visible (y ii) la visión en el ser humano conos bastones tema etsisi paginación activada">
           <div class="card-top">
             <h2>Visión artificial</h2>
             <span class="date">Actualizado: 21/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>La visión física y biológica&lt;!-- _class: section --&gt;</li><li>¿Qué es la visión?</li><li>El espectro electromagnético visible (I)</li><li>El espectro electromagnético visible (y II)</li><li>La visión en el ser humano</li><li>Conos</li><li>Bastones</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>La visión física y biológica&lt;!-- _class: section --&gt;</li><li>¿Qué es la visión?</li><li>El espectro electromagnético visible (I)</li><li>El espectro electromagnético visible (y II)</li><li>La visión en el ser humano</li><li>Conos</li><li>Bastones</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/2.2. Visión artificial.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/2.2. Visión artificial.png" alt="Captura de Visión artificial" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/2.2. Visión artificial.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/2.2. Visión artificial.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="deep learning en visión robótica - grado en ingeniería de computadores neurona biológica vs. artificial neurona biológica neurona artificial neurona artificial inferencia o propagación estructura de capas ¿por qué introducir más capas?">
+        <article class="card" data-search="deep learning en visión robótica - grado en ingeniería de computadores neurona biológica vs. artificial neurona biológica neurona artificial neurona artificial inferencia o propagación estructura de capas ¿por qué introducir más capas? tema etsisi paginación activada">
           <div class="card-top">
             <h2>Deep learning en visión</h2>
             <span class="date">Actualizado: 21/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Neurona biológica vs. artificial</li><li>Neurona biológica</li><li>Neurona artificial</li><li>Neurona artificial</li><li>Inferencia o propagación</li><li>Estructura de capas</li><li>¿Por qué introducir más capas?</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Neurona biológica vs. artificial</li><li>Neurona biológica</li><li>Neurona artificial</li><li>Neurona artificial</li><li>Inferencia o propagación</li><li>Estructura de capas</li><li>¿Por qué introducir más capas?</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/2.3. Deep learning en visión.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/2.3. Deep learning en visión.png" alt="Captura de Deep learning en visión" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/2.3. Deep learning en visión.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/2.3. Deep learning en visión.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="introducción a tinyml con keras y tensorflow lite robótica - grado en ingeniería de computadores introducción a tinyml&lt;!-- _class: section --&gt; ¿qué es esto de tinyml? importancia en el &lt;i&gt;edge computing&lt;/i&gt; tensorflow lite (tflite)&lt;!-- _class: section --&gt; ¿qué es tensorflow lite? flujo de trabajo con keras y tensorflow lite ¡gracias!&lt;!--_class: endpage--&gt;">
+        <article class="card" data-search="introducción a tinyml con keras y tensorflow lite robótica - grado en ingeniería de computadores introducción a tinyml&lt;!-- _class: section --&gt; ¿qué es esto de tinyml? importancia en el &lt;i&gt;edge computing&lt;/i&gt; tensorflow lite (tflite)&lt;!-- _class: section --&gt; ¿qué es tensorflow lite? flujo de trabajo con keras y tensorflow lite ¡gracias!&lt;!--_class: endpage--&gt; tema etsisi paginación activada">
           <div class="card-top">
             <h2>Introducción a TinyML con Keras y TensorFlow Lite</h2>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción a TinyML&lt;!-- _class: section --&gt;</li><li>¿Qué es esto de TinyML?</li><li>Importancia en el &lt;i&gt;edge computing&lt;/i&gt;</li><li>TensorFlow Lite (TFLite)&lt;!-- _class: section --&gt;</li><li>¿Qué es TensorFlow Lite?</li><li>Flujo de trabajo con Keras y TensorFlow Lite</li><li>¡GRACIAS!&lt;!--_class: endpage--&gt;</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción a TinyML&lt;!-- _class: section --&gt;</li><li>¿Qué es esto de TinyML?</li><li>Importancia en el &lt;i&gt;edge computing&lt;/i&gt;</li><li>TensorFlow Lite (TFLite)&lt;!-- _class: section --&gt;</li><li>¿Qué es TensorFlow Lite?</li><li>Flujo de trabajo con Keras y TensorFlow Lite</li><li>¡GRACIAS!&lt;!--_class: endpage--&gt;</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/2.4. Introducción a TinyML con Keras y TensorFlow Lite.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/2.4. Introducción a TinyML con Keras y TensorFlow Lite.png" alt="Captura de Introducción a TinyML con Keras y TensorFlow Lite" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/2.4. Introducción a TinyML con Keras y TensorFlow Lite.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/2.4. Introducción a TinyML con Keras y TensorFlow Lite.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="control clásico y control borroso robótica - grado en ingeniería de computadores la teoría del control (i) la teoría del control (y ii) función de transferencia ingeniería automática sistemas de control (controladores) error y rebasamiento en un controlador clasificación según anticipación a la salida">
+        <article class="card" data-search="control clásico y control borroso robótica - grado en ingeniería de computadores la teoría del control (i) la teoría del control (y ii) función de transferencia ingeniería automática sistemas de control (controladores) error y rebasamiento en un controlador clasificación según anticipación a la salida tema etsisi paginación activada">
           <div class="card-top">
             <h2>Control clásico y control borroso</h2>
             <span class="date">Actualizado: 19/10/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>La teoría del control (I)</li><li>La teoría del control (y II)</li><li>Función de transferencia</li><li>Ingeniería automática</li><li>Sistemas de control (controladores)</li><li>Error y rebasamiento en un controlador</li><li>Clasificación según anticipación a la salida</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>La teoría del control (I)</li><li>La teoría del control (y II)</li><li>Función de transferencia</li><li>Ingeniería automática</li><li>Sistemas de control (controladores)</li><li>Error y rebasamiento en un controlador</li><li>Clasificación según anticipación a la salida</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/3.1. Introducción al control clásico y borroso.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/3.1. Introducción al control clásico y borroso.png" alt="Captura de Control clásico y control borroso" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/3.1. Introducción al control clásico y borroso.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/3.1. Introducción al control clásico y borroso.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="control, planificación y optimización robótica - grado en ingeniería de computadores razonamiento en robots&lt;!-- _class: section --&gt; inteligencia algunas definiciones elementos relacionados con la inteligencia razonamiento en robots balance tiempo/reacción en el control de robots niveles de complejidad cognitiva que controlar">
+        <article class="card" data-search="control, planificación y optimización robótica - grado en ingeniería de computadores razonamiento en robots&lt;!-- _class: section --&gt; inteligencia algunas definiciones elementos relacionados con la inteligencia razonamiento en robots balance tiempo/reacción en el control de robots niveles de complejidad cognitiva que controlar tema etsisi paginación activada">
           <div class="card-top">
             <h2>Control, planificación y optimización</h2>
             <span class="date">Actualizado: 23/10/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Razonamiento en robots&lt;!-- _class: section --&gt;</li><li>Inteligencia</li><li>Algunas definiciones</li><li>Elementos relacionados con la Inteligencia</li><li>Razonamiento en robots</li><li>Balance tiempo/reacción en el control de robots</li><li>Niveles de complejidad cognitiva que controlar</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Razonamiento en robots&lt;!-- _class: section --&gt;</li><li>Inteligencia</li><li>Algunas definiciones</li><li>Elementos relacionados con la Inteligencia</li><li>Razonamiento en robots</li><li>Balance tiempo/reacción en el control de robots</li><li>Niveles de complejidad cognitiva que controlar</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/3.2. Arquitecturas de control.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/3.2. Arquitecturas de control.png" alt="Captura de Control, planificación y optimización" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/3.2. Arquitecturas de control.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/3.2. Arquitecturas de control.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="optimización de controladores robótica - grado en ingeniería de computadores optimización&lt;!-- _class: section --&gt; fundamentos de la optimización propósito ejemplo: optimización manual de parámetros de un controlador pid equilibrio entre exploración y explotación computación evolutiva para la optimización de controladores&lt;!-- _class: section --&gt; aprendizaje por refuerzo para optimizar comportamientos&lt;!-- _class: section --&gt;">
+        <article class="card" data-search="optimización de controladores robótica - grado en ingeniería de computadores optimización&lt;!-- _class: section --&gt; fundamentos de la optimización propósito ejemplo: optimización manual de parámetros de un controlador pid equilibrio entre exploración y explotación computación evolutiva para la optimización de controladores&lt;!-- _class: section --&gt; aprendizaje por refuerzo para optimizar comportamientos&lt;!-- _class: section --&gt; tema etsisi paginación activada">
           <div class="card-top">
             <h2>Optimización de controladores</h2>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Optimización&lt;!-- _class: section --&gt;</li><li>Fundamentos de la optimización</li><li>Propósito</li><li>Ejemplo: Optimización manual de parámetros de un controlador PID</li><li>Equilibrio entre exploración y explotación</li><li>Computación evolutiva para la optimización de controladores&lt;!-- _class: section --&gt;</li><li>Aprendizaje por refuerzo para optimizar comportamientos&lt;!-- _class: section --&gt;</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Optimización&lt;!-- _class: section --&gt;</li><li>Fundamentos de la optimización</li><li>Propósito</li><li>Ejemplo: Optimización manual de parámetros de un controlador PID</li><li>Equilibrio entre exploración y explotación</li><li>Computación evolutiva para la optimización de controladores&lt;!-- _class: section --&gt;</li><li>Aprendizaje por refuerzo para optimizar comportamientos&lt;!-- _class: section --&gt;</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/3.3. Optimización de controladores.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/3.3. Optimización de controladores.png" alt="Captura de Optimización de controladores" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/3.3. Optimización de controladores.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/3.3. Optimización de controladores.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="algoritmos evolutivos robótica - grado en ingeniería de computadores introducción&lt;!--_class: section--&gt; definición aplicaciones ventajas e inconvenientes elementos de un algoritmo evolutivo&lt;!--_class: section--&gt; elementos de un algoritmo evolutivo genotipo vs. fenotipo">
+        <article class="card" data-search="algoritmos evolutivos robótica - grado en ingeniería de computadores introducción&lt;!--_class: section--&gt; definición aplicaciones ventajas e inconvenientes elementos de un algoritmo evolutivo&lt;!--_class: section--&gt; elementos de un algoritmo evolutivo genotipo vs. fenotipo tema etsisi paginación activada">
           <div class="card-top">
             <h2>Algoritmos evolutivos</h2>
             <span class="date">Actualizado: 29/10/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción&lt;!--_class: section--&gt;</li><li>Definición</li><li>Aplicaciones</li><li>Ventajas e inconvenientes</li><li>Elementos de un algoritmo evolutivo&lt;!--_class: section--&gt;</li><li>Elementos de un algoritmo evolutivo</li><li>Genotipo vs. fenotipo</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción&lt;!--_class: section--&gt;</li><li>Definición</li><li>Aplicaciones</li><li>Ventajas e inconvenientes</li><li>Elementos de un algoritmo evolutivo&lt;!--_class: section--&gt;</li><li>Elementos de un algoritmo evolutivo</li><li>Genotipo vs. fenotipo</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/3.4. Algoritmos evolutivos.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/3.4. Algoritmos evolutivos.png" alt="Captura de Algoritmos evolutivos" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/3.4. Algoritmos evolutivos.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/3.4. Algoritmos evolutivos.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="programación de softbots robótica - grado en ingeniería de computadores objetivos de aprendizaje de hoy bloque 1 servicios accesibles a través de internet el modelo cliente-servidor el modelo cliente-servidor el protocolo http url: identificando recursos en la web">
+        <article class="card" data-search="programación de softbots robótica - grado en ingeniería de computadores objetivos de aprendizaje de hoy bloque 1 servicios accesibles a través de internet el modelo cliente-servidor el modelo cliente-servidor el protocolo http url: identificando recursos en la web tema etsisi paginación activada">
           <div class="card-top">
             <h2>Programación de softbots</h2>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Objetivos de aprendizaje de hoy</li><li>Bloque 1</li><li>Servicios accesibles a través de Internet</li><li>El modelo cliente-servidor</li><li>El modelo cliente-servidor</li><li>El protocolo HTTP</li><li>URL: identificando recursos en la Web</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Objetivos de aprendizaje de hoy</li><li>Bloque 1</li><li>Servicios accesibles a través de Internet</li><li>El modelo cliente-servidor</li><li>El modelo cliente-servidor</li><li>El protocolo HTTP</li><li>URL: identificando recursos en la Web</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/4.2. Programación de softbots.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/4.2. Programación de softbots.png" alt="Captura de Programación de softbots" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/4.2. Programación de softbots.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/4.2. Programación de softbots.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="robotic process automation (rpa) &lt;i&gt;robotic process automation&lt;/i&gt; (rpa) robótica - grado en ingeniería de computadores objetivos de aprendizaje de hoy ¿qué es rpa? automatización robótica de procesos automatización robótica de procesos evolución histórica por qué importa rpa">
+        <article class="card" data-search="robotic process automation (rpa) &lt;i&gt;robotic process automation&lt;/i&gt; (rpa) robótica - grado en ingeniería de computadores objetivos de aprendizaje de hoy ¿qué es rpa? automatización robótica de procesos automatización robótica de procesos evolución histórica por qué importa rpa tema etsisi paginación activada">
           <div class="card-top">
             <h2>Robotic Process Automation (RPA)</h2>
             <span class="date">Actualizado: 30/11/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>&lt;i&gt;Robotic Process Automation&lt;/i&gt; (RPA)</li><li>Robótica - Grado en Ingeniería de Computadores</li><li>Objetivos de aprendizaje de hoy</li><li>¿Qué es RPA?</li><li>Automatización Robótica de Procesos</li><li>Automatización Robótica de Procesos</li><li>Evolución histórica</li><li>Por qué importa RPA</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>&lt;i&gt;Robotic Process Automation&lt;/i&gt; (RPA)</li><li>Robótica - Grado en Ingeniería de Computadores</li><li>Objetivos de aprendizaje de hoy</li><li>¿Qué es RPA?</li><li>Automatización Robótica de Procesos</li><li>Automatización Robótica de Procesos</li><li>Evolución histórica</li><li>Por qué importa RPA</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/4.3. Robotic Process Automation (RPA).pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/4.3. Robotic Process Automation (RPA).png" alt="Captura de Robotic Process Automation (RPA)" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/4.3. Robotic Process Automation (RPA).pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/4.3. Robotic Process Automation (RPA).pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="el entorno de simulación webots robótica - grado en ingeniería de computadores introducción&lt;!--_class: section--&gt; importancia de la simulación en robótica ¿qué es webots&lt;sup&gt;1&lt;/sup&gt;? algunos términos comunes instalación del simulador un vistazo a la interfaz&lt;!--_class: section--&gt; interfaz de webots">
+        <article class="card" data-search="el entorno de simulación webots robótica - grado en ingeniería de computadores introducción&lt;!--_class: section--&gt; importancia de la simulación en robótica ¿qué es webots&lt;sup&gt;1&lt;/sup&gt;? algunos términos comunes instalación del simulador un vistazo a la interfaz&lt;!--_class: section--&gt; interfaz de webots tema etsisi paginación activada">
           <div class="card-top">
             <h2>El entorno de simulación Webots</h2>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción&lt;!--_class: section--&gt;</li><li>Importancia de la simulación en robótica</li><li>¿Qué es Webots&lt;sup&gt;1&lt;/sup&gt;?</li><li>Algunos términos comunes</li><li>Instalación del simulador</li><li>Un vistazo a la interfaz&lt;!--_class: section--&gt;</li><li>Interfaz de Webots</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción&lt;!--_class: section--&gt;</li><li>Importancia de la simulación en robótica</li><li>¿Qué es Webots&lt;sup&gt;1&lt;/sup&gt;?</li><li>Algunos términos comunes</li><li>Instalación del simulador</li><li>Un vistazo a la interfaz&lt;!--_class: section--&gt;</li><li>Interfaz de Webots</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/Prácticas 1. El entorno de simulación Webots.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/Prácticas 1. El entorno de simulación Webots.png" alt="Captura de El entorno de simulación Webots" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/Prácticas 1. El entorno de simulación Webots.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/Prácticas 1. El entorno de simulación Webots.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="instalación de webots y ros2 en windows instalación de webots y ros2 en windows utilizando wsl2 robótica - grado en ingeniería de computadores explicación general&lt;!--_class: section--&gt; ¿por qué no utilizar una máquina virtual? instalación de wsl2&lt;!--_class: section--&gt; instalar windows subsystem for linux instalar windows subsystem for linux instalación de webots y ros2&lt;!--_class: section--&gt;">
+        <article class="card" data-search="instalación de webots y ros2 en windows instalación de webots y ros2 en windows utilizando wsl2 robótica - grado en ingeniería de computadores explicación general&lt;!--_class: section--&gt; ¿por qué no utilizar una máquina virtual? instalación de wsl2&lt;!--_class: section--&gt; instalar windows subsystem for linux instalar windows subsystem for linux instalación de webots y ros2&lt;!--_class: section--&gt; tema etsisi paginación activada">
           <div class="card-top">
             <h2>Instalación de Webots y ROS2 en Windows</h2>
             <span class="date">Actualizado: 14/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Instalación de Webots y ROS2 en Windows utilizando WSL2</li><li>Robótica - Grado en Ingeniería de Computadores</li><li>Explicación General&lt;!--_class: section--&gt;</li><li>¿Por qué no utilizar una máquina virtual?</li><li>Instalación de WSL2&lt;!--_class: section--&gt;</li><li>Instalar Windows Subsystem for Linux</li><li>Instalar Windows Subsystem for Linux</li><li>Instalación de Webots y ROS2&lt;!--_class: section--&gt;</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Instalación de Webots y ROS2 en Windows utilizando WSL2</li><li>Robótica - Grado en Ingeniería de Computadores</li><li>Explicación General&lt;!--_class: section--&gt;</li><li>¿Por qué no utilizar una máquina virtual?</li><li>Instalación de WSL2&lt;!--_class: section--&gt;</li><li>Instalar Windows Subsystem for Linux</li><li>Instalar Windows Subsystem for Linux</li><li>Instalación de Webots y ROS2&lt;!--_class: section--&gt;</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/Prácticas 1. Instalación en Windows.pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/Prácticas 1. Instalación en Windows.png" alt="Captura de Instalación de Webots y ROS2 en Windows" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/Prácticas 1. Instalación en Windows.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/Prácticas 1. Instalación en Windows.pdf" download>Descargar PDF</a>
           </div>
         </article>
         
-        <article class="card" data-search="robot operating system (ros) robot operating system&lt;/i&gt; (ros) robótica - grado en ingeniería de computadores introducción&lt;!--_class: section--&gt; ¿qué es &lt;i&gt;robot operating system&lt;/i&gt; (ros)? ¿para qué? podemos programarlos desde cero ya entiendo, &lt;i&gt;no reinventar la rueda&lt;/i&gt; versiones ¿y qué vamos a ver?">
+        <article class="card" data-search="robot operating system (ros) robot operating system&lt;/i&gt; (ros) robótica - grado en ingeniería de computadores introducción&lt;!--_class: section--&gt; ¿qué es &lt;i&gt;robot operating system&lt;/i&gt; (ros)? ¿para qué? podemos programarlos desde cero ya entiendo, &lt;i&gt;no reinventar la rueda&lt;/i&gt; versiones ¿y qué vamos a ver? tema etsisi paginación activada">
           <div class="card-top">
             <h2>Robot Operating System (ROS)</h2>
             <span class="date">Actualizado: 25/09/2026</span>
           </div>
-          <div class="topics">
-            <strong>Contenidos:</strong>
-            <ul><li>Robot Operating System&lt;/i&gt; (ROS)</li><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción&lt;!--_class: section--&gt;</li><li>¿Qué es &lt;i&gt;Robot Operating System&lt;/i&gt; (ROS)?</li><li>¿Para qué? Podemos programarlos desde cero</li><li>Ya entiendo, &lt;i&gt;no reinventar la rueda&lt;/i&gt;</li><li>Versiones</li><li>¿Y qué vamos a ver?</li></ul>
+          <div class="marp-meta"><span class="meta-pill"><strong>Tema:</strong> etsisi</span><span class="meta-pill"><strong>Paginación:</strong> activada</span></div>
+          <div class="card-grid">
+            <div class="topics">
+              <strong>Contenidos:</strong>
+              <ul><li>Robot Operating System&lt;/i&gt; (ROS)</li><li>Robótica - Grado en Ingeniería de Computadores</li><li>Introducción&lt;!--_class: section--&gt;</li><li>¿Qué es &lt;i&gt;Robot Operating System&lt;/i&gt; (ROS)?</li><li>¿Para qué? Podemos programarlos desde cero</li><li>Ya entiendo, &lt;i&gt;no reinventar la rueda&lt;/i&gt;</li><li>Versiones</li><li>¿Y qué vamos a ver?</li></ul>
+            </div>
+            
+            <div class="preview-col">
+              <a href="./Slides/Prácticas 2. Robot Operating System (ROS2).pdf" target="_blank" rel="noopener">
+                <img src="./Slides/thumbs/Prácticas 2. Robot Operating System (ROS2).png" alt="Captura de Robot Operating System (ROS)" loading="lazy" />
+              </a>
+            </div>
+            
           </div>
           <div class="actions">
             <a class="btn primary" href="./Slides/Prácticas 2. Robot Operating System (ROS2).pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="./Slides/Prácticas 2. Robot Operating System (ROS2).pdf" download>Descargar PDF</a>
@@ -246,6 +409,10 @@
         </article>
         
     </main>
+    <footer class="site-footer">
+      <p><strong>Copyright &copy; 2026 Autoría de la asignatura.</strong> Este material se distribuye bajo la <strong>Licencia Pública General de GNU versión 3.0 (GPLv3)</strong>.</p>
+      <p>Consulta el texto completo de la licencia en <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0.html</a>.</p>
+    </footer>
   </div>
   <script>
     const input = document.getElementById('filter');
