@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout con historial completo 🛎️
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -23,21 +23,27 @@ jobs:
       - name: Copy slides images 🖼️
         run: mkdir -p build/Slides && cp -R Slides/images build/Slides
 
-      - name: Build MARP slides (PDF + HTML) 🛝
+      - name: Build MARP PDF slides 🛝
         uses: docker://marpteam/marp-cli:v1.7.0
         with:
           args: -I Slides/ -o build/Slides/ --pdf --html --allow-local-files --theme-set Slides/styles/
         env:
           MARP_USER: root:root
 
-      - name: Generate slide thumbnails 🖼️
+      - name: Build MARP HTML slides 🛝
+        uses: docker://marpteam/marp-cli:v1.7.0
+        with:
+          args: -I Slides/ -o build/Slides/ --html --allow-local-files --theme-set Slides/styles/
+        env:
+          MARP_USER: root:root
+
+      - name: Generate 16:9 slide thumbnails 🖼️
         run: |
           sudo apt-get update && sudo apt-get install -y poppler-utils
           mkdir -p build/Slides/thumbs
           for pdf in build/Slides/*.pdf; do
             [ -e "$pdf" ] || continue
             base=$(basename "$pdf" .pdf)
-            # Genera PNG de la primera diapositiva (ancho máx. 640px)
             pdftoppm -png -f 1 -l 1 -scale-to-x 640 -singlefile "$pdf" "build/Slides/thumbs/$base"
           done
 

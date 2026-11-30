@@ -9,18 +9,15 @@ import yaml
 
 SLIDES_DIR = "Slides"
 BUILD_DIR = "build"
-COURSE_TITLE = "Diapositivas de la Asignatura"
-AUTHOR_NAME = "Autoría de la asignatura"  # Personalízalo si lo deseas
+COURSE_TITLE = "Robótica — Grado en Ingeniería de Computadores (E.T.S.I.S.I. - UPM)"
+AUTHOR_NAME = "Departamento de Sistemas Informáticos — E.T.S.I.S.I. (UPM)"
 TIMEZONE = ZoneInfo("Europe/Madrid")
 
-# Claves típicas de frontmatter en Marp que queremos mostrar si están presentes
-MARP_META_KEYS = [
-    ("theme", "Tema"),
-    ("paginate", "Paginación"),
-    ("header", "Cabecera"),
-    ("footer", "Pie"),
-    ("class", "Clase"),
-]
+
+def strip_basic_tags(text: str) -> str:
+    """Elimina etiquetas HTML simples como <i>...</i> para mostrar texto limpio."""
+    cleaned = re.sub(r"<[^>]+>", "", str(text))
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def get_git_last_updated(filepath: str) -> str:
@@ -39,20 +36,38 @@ def get_git_last_updated(filepath: str) -> str:
     return dt.strftime("%d/%m/%Y")
 
 
-def extract_marp_metadata(meta: dict) -> list[tuple[str, str]]:
-    """Extrae metadatos de Marp definidos en el frontmatter YAML."""
-    badges = []
-    for key, label in MARP_META_KEYS:
-        if key in meta and meta[key] is not None and meta[key] != "":
-            val = meta[key]
-            if isinstance(val, bool):
-                val_str = "activada" if val else "desactivada"
-            elif isinstance(val, list):
-                val_str = ", ".join(str(v) for v in val)
-            else:
-                val_str = str(val)
-            badges.append((label, val_str))
-    return badges
+def extract_slide_metadata(meta: dict) -> list[tuple[str, str]]:
+    """Extrae únicamente author, description y keywords."""
+    items = []
+
+    author_val = meta.get("author") if meta.get("author") is not None else meta.get("autor")
+    if author_val not in (None, ""):
+        if isinstance(author_val, list):
+            author_str = ", ".join(strip_basic_tags(v) for v in author_val if str(v).strip())
+        else:
+            author_str = strip_basic_tags(author_val)
+        if author_str:
+            items.append(("Autor", author_str))
+
+    desc_val = meta.get("description")
+    if desc_val not in (None, ""):
+        if isinstance(desc_val, list):
+            desc_str = " ".join(strip_basic_tags(v) for v in desc_val if str(v).strip())
+        else:
+            desc_str = strip_basic_tags(desc_val)
+        if desc_str:
+            items.append(("Descripción", desc_str))
+
+    kw_val = meta.get("keywords")
+    if kw_val not in (None, ""):
+        if isinstance(kw_val, list):
+            kw_str = ", ".join(strip_basic_tags(v) for v in kw_val if str(v).strip())
+        else:
+            kw_str = strip_basic_tags(kw_val)
+        if kw_str:
+            items.append(("Keywords", kw_str))
+
+    return items
 
 
 def parse_slide_md(filepath: str) -> dict:
@@ -69,15 +84,28 @@ def parse_slide_md(filepath: str) -> dict:
 
     slug = os.path.splitext(os.path.basename(filepath))[0]
 
-    title = meta.get("title")
-    if not title:
+    raw_title = meta.get("title")
+    if raw_title:
+        title = strip_basic_tags(raw_title)
+    else:
         h1 = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
-        title = h1.group(1).strip() if h1 else slug.replace("-", " ").title()
+        title = strip_basic_tags(h1.group(1)) if h1 else slug.replace("-", " ").title()
 
+    # Contenidos: usa 'topics' si existe en YAML; si no, toma encabezados # / ## sin duplicar títulos
     topics = meta.get("topics")
-    if not topics:
+    if topics and isinstance(topics, list):
+        clean_topics = [strip_basic_tags(t) for t in topics if strip_basic_tags(t)]
+    else:
         headings = re.findall(r"^#{1,2}\s+(.+)$", body, re.MULTILINE)
-        topics = [h.strip() for h in headings if h.strip() != title][:8]
+        clean_topics = []
+        seen = {title.lower()}
+        for h in headings:
+            h_clean = strip_basic_tags(h)
+            key = h_clean.lower()
+            if h_clean and key not in seen:
+                seen.add(key)
+                clean_topics.append(h_clean)
+        clean_topics = clean_topics[:8]
 
     pdf_rel = f"Slides/{slug}.pdf"
     html_rel = f"Slides/{slug}.html"
@@ -87,8 +115,8 @@ def parse_slide_md(filepath: str) -> dict:
         "slug": slug,
         "order": meta.get("order", 9999),
         "title": title,
-        "topics": topics or [],
-        "marp_meta": extract_marp_metadata(meta),
+        "topics": clean_topics,
+        "slide_meta": extract_slide_metadata(meta),
         "updated": get_git_last_updated(filepath),
         "pdf_rel": pdf_rel,
         "html_rel": html_rel,
@@ -107,24 +135,25 @@ def build_html(items: list[dict]) -> str:
 
     for item in items:
         topics_html = (
-            "<ul>" + "".join(f"<li>{html.escape(str(t))}</li>" for t in item["topics"]) + "</ul>"
+            "<ul>" + "".join(f"<li>{html.escape(t)}</li>" for t in item["topics"]) + "</ul>"
             if item["topics"]
-            else "<p class='muted'>Sin temas listados.</p>"
+            else "<p class='muted'>Sin secciones listadas.</p>"
         )
 
-        marp_meta_html = ""
-        if item["marp_meta"]:
+        meta_html = ""
+        if item["slide_meta"]:
             pills = "".join(
                 f'<span class="meta-pill"><strong>{html.escape(k)}:</strong> {html.escape(v)}</span>'
-                for k, v in item["marp_meta"]
+                for k, v in item["slide_meta"]
             )
-            marp_meta_html = f'<div class="marp-meta">{pills}</div>'
+            meta_html = f'<div class="slide-meta">{pills}</div>'
 
+        target_link = item["html_rel"] if item["has_html"] else item["pdf_rel"]
         if item["has_thumb"]:
             preview_html = f"""
             <div class="preview-col">
-              <a href="./{html.escape(item['html_rel'] if item['has_html'] else item['pdf_rel'])}" target="_blank" rel="noopener">
-                <img src="./{html.escape(item['thumb_rel'])}" alt="Captura de {html.escape(str(item['title']))}" loading="lazy" />
+              <a href="./{html.escape(target_link)}" target="_blank" rel="noopener">
+                <img src="./{html.escape(item['thumb_rel'])}" alt="Captura 16:9 de {html.escape(item['title'])}" loading="lazy" />
               </a>
             </div>
             """
@@ -148,18 +177,18 @@ def build_html(items: list[dict]) -> str:
                 f'<a class="btn" href="./{html.escape(item["html_rel"])}" target="_blank" rel="noopener">Ver diapositivas (HTML)</a>'
             )
 
-        meta_search = " ".join(f"{k} {v}" for k, v in item["marp_meta"])
+        meta_search = " ".join(f"{k} {v}" for k, v in item["slide_meta"])
         search_blob = html.escape(
-            f"{item['title']} {' '.join(map(str, item['topics']))} {meta_search}".lower()
+            f"{item['title']} {' '.join(item['topics'])} {meta_search}".lower()
         )
 
         cards.append(f"""
         <article class="card" data-search="{search_blob}">
           <div class="card-top">
-            <h2>{html.escape(str(item['title']))}</h2>
+            <h2>{html.escape(item['title'])}</h2>
             <span class="date">Actualizado: {item['updated']}</span>
           </div>
-          {marp_meta_html}
+          {meta_html}
           <div class="card-grid">
             <div class="topics">
               <strong>Contenidos:</strong>
@@ -193,14 +222,15 @@ def build_html(items: list[dict]) -> str:
     .card-top {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }}
     .card-top h2 {{ margin: 0; font-size: 1.15rem; }}
     .date {{ font-size: 0.8rem; color: var(--muted); background: #f1f5f9; padding: 0.25rem 0.65rem; border-radius: 999px; }}
-    .marp-meta {{ display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }}
-    .meta-pill {{ font-size: 0.78rem; color: #334155; background: #f8fafc; border: 1px solid var(--border); padding: 0.2rem 0.55rem; border-radius: 6px; }}
-    .card-grid {{ display: grid; grid-template-columns: 1fr 240px; gap: 1.25rem; align-items: start; margin: 0.9rem 0 1rem; }}
+    .slide-meta {{ display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }}
+    .meta-pill {{ font-size: 0.8rem; color: #334155; background: #f8fafc; border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 6px; }}
+    .card-grid {{ display: grid; grid-template-columns: 1fr 288px; gap: 1.25rem; align-items: start; margin: 0.9rem 0 1rem; }}
     .topics {{ font-size: 0.95rem; }}
     .topics ul {{ margin: 0.35rem 0 0; padding-left: 1.25rem; color: #334155; }}
-    .preview-col {{ border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #f1f5f9; }}
-    .preview-col img {{ display: block; width: 100%; height: auto; }}
-    .empty-preview {{ min-height: 135px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; }}
+    .preview-col {{ aspect-ratio: 16 / 9; width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #ffffff; }}
+    .preview-col a {{ display: block; width: 100%; height: 100%; }}
+    .preview-col img {{ display: block; width: 100%; height: 100%; object-fit: contain; }}
+    .empty-preview {{ display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; }}
     .muted {{ color: var(--muted); margin: 0.35rem 0 0; }}
     .actions {{ display: flex; gap: 0.5rem; flex-wrap: wrap; }}
     .btn {{ text-decoration: none; font-size: 0.875rem; padding: 0.45rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); color: var(--text); background: #fff; }}
@@ -208,7 +238,7 @@ def build_html(items: list[dict]) -> str:
     footer.site-footer {{ margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }}
     footer.site-footer a {{ color: var(--accent); text-decoration: none; }}
     footer.site-footer a:hover {{ text-decoration: underline; }}
-    @media (max-width: 700px) {{
+    @media (max-width: 720px) {{
       .card-grid {{ grid-template-columns: 1fr; }}
       .preview-col {{ max-width: 320px; }}
     }}
@@ -220,7 +250,7 @@ def build_html(items: list[dict]) -> str:
       <h1>{html.escape(COURSE_TITLE)}</h1>
       <div class="meta">Última actualización del portal: {generated_at}</div>
     </header>
-    <input type="search" id="filter" placeholder="Buscar por título, contenido o metadatos de Marp..." />
+    <input type="search" id="filter" placeholder="Buscar por título, contenido, autor, descripción o keywords..." />
     <main class="list" id="cards">
       {''.join(cards)}
     </main>
