@@ -1,0 +1,1250 @@
+<!DOCTYPE html><html lang="en-US"><head><title>Programación de softbots</title><meta property="og:title" content="Programación de softbots"><meta name="description" content="Servicios accesibles a través de Internet, web scraping en profundidad y programación práctica de softbots, desde HTTP hasta agentes basados en LLM
+"><meta property="og:description" content="Servicios accesibles a través de Internet, web scraping en profundidad y programación práctica de softbots, desde HTTP hasta agentes basados en LLM
+"><meta name="keywords" content="Robótica,Softbots,Web scraping,APIs,REST"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta http-equiv="X-UA-Compatible" content="ie=edge"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><style>@media screen{body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:transparent;border:0;color:inherit;cursor:pointer;font-size:inherit;opacity:.8;outline:none;padding:0;transition:opacity .2s linear}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:disabled,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:disabled{cursor:not-allowed;opacity:.15!important}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover{opacity:1}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:active,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:active,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover:active,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover:active{opacity:.6}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:not(:disabled),body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:not(:disabled),body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover:not(:disabled),body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover:not(:disabled){transition:none}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button.bespoke-marp-presenter-info-page-prev{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNNjggOTAgMjggNTBsNDAtNDAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button.bespoke-marp-presenter-info-page-next{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJtMzIgOTAgNDAtNDAtNDAtNDAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen]{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48c3R5bGU+LmF7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6NXB4fTwvc3R5bGU+PC9kZWZzPjxyZWN0IGNsYXNzPSJhIiB4PSIxMCIgeT0iMjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgcng9IjUuNjciLz48cGF0aCBjbGFzcz0iYSIgZD0iTTQwIDcwSDIwVjUwbTIwIDBMMjAgNzBtNDAtNDBoMjB2MjBtLTIwIDAgMjAtMjAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button.exit[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button.exit[data-bespoke-marp-osc=fullscreen]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48c3R5bGU+LmF7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6NXB4fTwvc3R5bGU+PC9kZWZzPjxyZWN0IGNsYXNzPSJhIiB4PSIxMCIgeT0iMjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgcng9IjUuNjciLz48cGF0aCBjbGFzcz0iYSIgZD0iTTIwIDUwaDIwdjIwbS0yMCAwIDIwLTIwbTQwIDBINjBWMzBtMjAgMEw2MCA1MCIvPjwvc3ZnPg==")}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter]{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNODcuOCA0Ny41Qzg5IDUwIDg3LjcgNTIgODUgNTJIMzVhOC43IDguNyAwIDAgMS03LjItNC41bC0xNS42LTMxQzExIDE0IDEyLjIgMTIgMTUgMTJoNTBhOC44IDguOCAwIDAgMSA3LjIgNC41ek02MCA1MnYzNm0tMTAgMGgyME00NSA0MmgyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iNSIvPjwvc3ZnPg==") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button.bespoke-marp-presenter-note-bigger{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNMTIgNTBoODBNNTIgOTBWMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjUiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button.bespoke-marp-presenter-note-smaller{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNMTIgNTBoODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjUiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}}.bespoke-marp-note,.bespoke-marp-osc,.bespoke-progress-parent{display:none;transition:none}@media screen{body,html{height:100%;margin:0}body{background:#000;overflow:hidden}svg.bespoke-marp-slide{content-visibility:hidden;opacity:0;pointer-events:none;z-index:-1}svg.bespoke-marp-slide.bespoke-marp-active{content-visibility:visible;opacity:1;pointer-events:auto;z-index:0}svg.bespoke-marp-slide.bespoke-marp-active.bespoke-marp-active-ready *{-webkit-animation-name:__bespoke_marp__!important;animation-name:__bespoke_marp__!important}@supports not (content-visibility:hidden){svg.bespoke-marp-slide[data-bespoke-marp-load=hideable]{display:none}svg.bespoke-marp-slide[data-bespoke-marp-load=hideable].bespoke-marp-active{display:block}}[data-bespoke-marp-fragment=inactive]{visibility:hidden}body[data-bespoke-view=""] .bespoke-marp-parent,body[data-bespoke-view=next] .bespoke-marp-parent{bottom:0;left:0;position:absolute;right:0;top:0}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc{background:rgba(0,0,0,.65);border-radius:7px;bottom:50px;color:#fff;contain:paint;display:block;font-family:Helvetica,Arial,sans-serif;font-size:16px;left:50%;line-height:0;opacity:1;padding:12px;position:absolute;touch-action:manipulation;transform:translateX(-50%);transition:opacity .2s linear;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;white-space:nowrap;will-change:transform;z-index:1}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>*,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>*{margin-left:6px}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>:first-child,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>:first-child{margin-left:0}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>span{opacity:.8}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page]{display:inline-block;min-width:140px;text-align:center}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev]{height:32px;line-height:32px;width:32px}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive,body[data-bespoke-view=next] .bespoke-marp-parent.bespoke-marp-inactive{cursor:none}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc,body[data-bespoke-view=next] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc{opacity:0;pointer-events:none}body[data-bespoke-view=""] svg.bespoke-marp-slide,body[data-bespoke-view=next] svg.bespoke-marp-slide{height:100%;left:0;position:absolute;top:0;width:100%}body[data-bespoke-view=""] .bespoke-progress-parent{background:#222;display:flex;height:5px;width:100%}body[data-bespoke-view=""] .bespoke-progress-parent+.bespoke-marp-parent{top:5px}body[data-bespoke-view=""] .bespoke-progress-parent .bespoke-progress-bar{background:#0288d1;flex:0 0 0;transition:flex-basis .2s cubic-bezier(0,1,1,1)}body[data-bespoke-view=next]{background:transparent}body[data-bespoke-view=presenter]{background:#161616}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container{display:grid;font-family:Helvetica,Arial,sans-serif;grid-template:"current dragbar next" minmax(140px,1fr) "current dragbar note" 2fr "info    dragbar note" 3em;grid-template-columns:minmax(3px,var(--bespoke-marp-presenter-split-ratio,66%)) 0 minmax(3px,1fr);height:100%;left:0;position:absolute;top:0;width:100%}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent{grid-area:current;overflow:hidden;position:relative}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent svg.bespoke-marp-slide{height:calc(100% - 40px);left:20px;pointer-events:none;position:absolute;top:20px;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent svg.bespoke-marp-slide.bespoke-marp-active{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container{background:#0288d1;cursor:col-resize;grid-area:dragbar;margin-left:-3px;opacity:0;position:relative;transition:opacity .4s linear .1s;width:6px;z-index:10}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container:hover{opacity:1}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container.active{opacity:1;transition-delay:0s}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container{background:#222;cursor:pointer;display:none;grid-area:next;overflow:hidden;position:relative}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container.active{display:block}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container iframe.bespoke-marp-presenter-next{background:transparent;border:0;display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5));height:calc(100% - 40px);left:20px;pointer-events:none;position:absolute;top:20px;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container{background:#222;color:#eee;grid-area:note;position:relative;z-index:1}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button{height:1.5em;line-height:1.5em;width:1.5em}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-wrapper{bottom:0;display:block;left:0;position:absolute;right:0;top:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-buttons{background:rgba(0,0,0,.65);border-radius:4px;bottom:0;display:flex;gap:4px;margin:12px;opacity:0;padding:6px;pointer-events:none;position:absolute;right:0;transition:opacity .2s linear}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-buttons:focus-within,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-wrapper:focus-within+.bespoke-marp-presenter-note-buttons,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container:hover .bespoke-marp-presenter-note-buttons{opacity:1;pointer-events:auto}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note{word-wrap:break-word;box-sizing:border-box;font-size:calc(1.1em*var(--bespoke-marp-note-font-scale, 1));height:calc(100% - 40px);margin:20px;overflow:auto;padding-right:3px;scrollbar-color:hsla(0,0%,93%,.5) transparent;scrollbar-width:thin;white-space:pre-wrap;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar{width:6px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar-track{background:transparent}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar-thumb{background:hsla(0,0%,93%,.5);border-radius:6px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note:empty{pointer-events:none}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note.active{display:block}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note p:first-child{margin-top:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note p:last-child{margin-bottom:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container{align-items:center;box-sizing:border-box;color:#eee;display:flex;flex-wrap:nowrap;grid-area:info;justify-content:center;overflow:hidden;padding:0 10px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-time,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer{box-sizing:border-box;display:block;padding:0 10px;white-space:nowrap;width:100%}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button{height:1.5em;line-height:1.5em;width:1.5em}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page{order:2;text-align:center}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page .bespoke-marp-presenter-info-page-text{display:inline-block;min-width:120px;text-align:center}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-time{color:#999;order:1;text-align:left}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer{color:#999;order:3;text-align:right}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer:hover{cursor:pointer}}@media print{.bespoke-marp-presenter-info-container,.bespoke-marp-presenter-next-container,.bespoke-marp-presenter-note-container{display:none}}</style><style>div#p>svg>foreignObject>section{width:1280px;height:720px;box-sizing:border-box;overflow:hidden;position:relative;scroll-snap-align:center center}div#p>svg>foreignObject>section:after{bottom:0;content:attr(data-marpit-pagination);padding:inherit;pointer-events:none;position:absolute;right:0}div#p>svg>foreignObject>section:not([data-marpit-pagination]):after{display:none}/* Normalization */div#p>svg>foreignObject>section h1{font-size:2em;margin:0.67em 0}div#p>svg>foreignObject>section video::-webkit-media-controls{will-change:transform}@page{size:1280px 720px;margin:0}@media print{body,html{background-color:#fff;margin:0;page-break-inside:avoid;break-inside:avoid-page}div#p>svg>foreignObject>section{page-break-before:always;break-before:page}div#p>svg>foreignObject>section,div#p>svg>foreignObject>section *{-webkit-print-color-adjust:exact!important;animation-delay:0s!important;animation-duration:0s!important;color-adjust:exact!important;transition:none!important}div#p>svg[data-marpit-svg]{display:block;height:100vh;width:100vw}}
+/*!
+ * Marp default theme.
+ *
+ * @theme default
+ * @author Yuki Hattori
+ *
+ * @auto-scaling true
+ * @size 16:9 1280px 720px
+ * @size 4:3 960px 720px
+ */div#p>svg>foreignObject>section{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;word-wrap:break-word;background-color:#fff;color:#24292f;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;font-size:16px;line-height:1.5;margin:0}div#p>svg>foreignObject>section{--marpit-root-font-size:16px}div#p>svg>foreignObject>section h1:hover .anchor .octicon-link:before,div#p>svg>foreignObject>section h2:hover .anchor .octicon-link:before,div#p>svg>foreignObject>section h3:hover .anchor .octicon-link:before,div#p>svg>foreignObject>section h4:hover .anchor .octicon-link:before,div#p>svg>foreignObject>section h5:hover .anchor .octicon-link:before,div#p>svg>foreignObject>section h6:hover .anchor .octicon-link:before{background-color:currentColor;content:" ";display:inline-block;height:16px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 0 1 0-2.83l2.5-2.5a2 2 0 0 1 2.83 0 .75.75 0 0 0 1.06-1.06 3.5 3.5 0 0 0-4.95 0l-2.5 2.5a3.5 3.5 0 0 0 4.95 4.95l1.25-1.25a.75.75 0 0 0-1.06-1.06l-1.25 1.25a2 2 0 0 1-2.83 0z"/></svg>');mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 0 1 0-2.83l2.5-2.5a2 2 0 0 1 2.83 0 .75.75 0 0 0 1.06-1.06 3.5 3.5 0 0 0-4.95 0l-2.5 2.5a3.5 3.5 0 0 0 4.95 4.95l1.25-1.25a.75.75 0 0 0-1.06-1.06l-1.25 1.25a2 2 0 0 1-2.83 0z"/></svg>');width:16px}div#p>svg>foreignObject>section details,div#p>svg>foreignObject>section figcaption,div#p>svg>foreignObject>section figure{display:block}div#p>svg>foreignObject>section summary{display:list-item}div#p>svg>foreignObject>section [hidden]{display:none!important}div#p>svg>foreignObject>section a{background-color:transparent;color:#0969da;text-decoration:none}div#p>svg>foreignObject>section a:active,div#p>svg>foreignObject>section a:hover{outline-width:0}div#p>svg>foreignObject>section abbr[title]{border-bottom:none;-webkit-text-decoration:underline dotted;text-decoration:underline dotted}div#p>svg>foreignObject>section b,div#p>svg>foreignObject>section strong{font-weight:600}div#p>svg>foreignObject>section dfn{font-style:italic}div#p>svg>foreignObject>section h1{border-bottom:1px solid #d8dee4;font-size:2em;font-weight:600;margin:.67em 0;padding-bottom:.3em}div#p>svg>foreignObject>section mark{background-color:#fff8c5;color:#24292f}div#p>svg>foreignObject>section small{font-size:90%}div#p>svg>foreignObject>section sub,div#p>svg>foreignObject>section sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}div#p>svg>foreignObject>section sub{bottom:-.25em}div#p>svg>foreignObject>section sup{top:-.5em}div#p>svg>foreignObject>section img{background-color:#fff;border-style:none;box-sizing:content-box;max-width:100%}div#p>svg>foreignObject>section code,div#p>svg>foreignObject>section kbd,div#p>svg>foreignObject>section pre,div#p>svg>foreignObject>section samp{font-family:monospace,monospace;font-size:1em}div#p>svg>foreignObject>section figure{margin:1em 40px}div#p>svg>foreignObject>section hr{background:transparent;background-color:#d0d7de;border:0;box-sizing:content-box;height:.25em;margin:24px 0;overflow:hidden;padding:0}div#p>svg>foreignObject>section input{font:inherit;font-family:inherit;font-size:inherit;line-height:inherit;margin:0;overflow:visible}div#p>svg>foreignObject>section [type=button],div#p>svg>foreignObject>section [type=reset],div#p>svg>foreignObject>section [type=submit]{-webkit-appearance:button}div#p>svg>foreignObject>section [type=button]::-moz-focus-inner,div#p>svg>foreignObject>section [type=reset]::-moz-focus-inner,div#p>svg>foreignObject>section [type=submit]::-moz-focus-inner{border-style:none;padding:0}div#p>svg>foreignObject>section [type=button]:-moz-focusring,div#p>svg>foreignObject>section [type=reset]:-moz-focusring,div#p>svg>foreignObject>section [type=submit]:-moz-focusring{outline:1px dotted ButtonText}div#p>svg>foreignObject>section [type=checkbox],div#p>svg>foreignObject>section [type=radio]{box-sizing:border-box;padding:0}div#p>svg>foreignObject>section [type=number]::-webkit-inner-spin-button,div#p>svg>foreignObject>section [type=number]::-webkit-outer-spin-button{height:auto}div#p>svg>foreignObject>section [type=search]{-webkit-appearance:textfield;outline-offset:-2px}div#p>svg>foreignObject>section [type=search]::-webkit-search-cancel-button,div#p>svg>foreignObject>section [type=search]::-webkit-search-decoration{-webkit-appearance:none}div#p>svg>foreignObject>section ::-webkit-input-placeholder{color:inherit;opacity:.54}div#p>svg>foreignObject>section ::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}div#p>svg>foreignObject>section a:hover{text-decoration:underline}div#p>svg>foreignObject>section hr:after,div#p>svg>foreignObject>section hr:before{content:"";display:table}div#p>svg>foreignObject>section hr:after{clear:both}div#p>svg>foreignObject>section table{border-collapse:collapse;border-spacing:0;display:block;max-width:100%;overflow:auto;width:-webkit-max-content;width:-moz-max-content;width:max-content}div#p>svg>foreignObject>section td,div#p>svg>foreignObject>section th{padding:0}div#p>svg>foreignObject>section details summary{cursor:pointer}div#p>svg>foreignObject>section details:not([open])>:not(summary){display:none!important}div#p>svg>foreignObject>section kbd{background-color:#f6f8fa;border:1px solid rgba(175,184,193,.2);border-radius:6px;box-shadow:inset 0 -1px 0 rgba(175,184,193,.2);color:#24292f;display:inline-block;font:11px ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace;line-height:10px;padding:3px 5px;vertical-align:middle}div#p>svg>foreignObject>section h1,div#p>svg>foreignObject>section h2,div#p>svg>foreignObject>section h3,div#p>svg>foreignObject>section h4,div#p>svg>foreignObject>section h5,div#p>svg>foreignObject>section h6{font-weight:600;line-height:1.25;margin-bottom:16px;margin-top:24px}div#p>svg>foreignObject>section h2{border-bottom:1px solid #d8dee4;font-size:1.5em;font-weight:600;padding-bottom:.3em}div#p>svg>foreignObject>section h3{font-size:1.25em;font-weight:600}div#p>svg>foreignObject>section h4{font-size:1em;font-weight:600}div#p>svg>foreignObject>section h5{font-size:.875em;font-weight:600}div#p>svg>foreignObject>section h6{color:#57606a;font-size:.85em;font-weight:600}div#p>svg>foreignObject>section p{margin-bottom:10px;margin-top:0}div#p>svg>foreignObject>section blockquote{border-left:.25em solid #d0d7de;color:#57606a;margin:0;padding:0 1em}div#p>svg>foreignObject>section ol,div#p>svg>foreignObject>section ul{margin-bottom:0;margin-top:0;padding-left:2em}div#p>svg>foreignObject>section ol ol,div#p>svg>foreignObject>section ul ol{list-style-type:lower-roman}div#p>svg>foreignObject>section ol ol ol,div#p>svg>foreignObject>section ol ul ol,div#p>svg>foreignObject>section ul ol ol,div#p>svg>foreignObject>section ul ul ol{list-style-type:lower-alpha}div#p>svg>foreignObject>section dd{margin-left:0}div#p>svg>foreignObject>section code,div#p>svg>foreignObject>section pre,div#p>svg>foreignObject>section tt{font-family:ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace;font-size:12px}div#p>svg>foreignObject>section pre{word-wrap:normal;margin-bottom:0;margin-top:0}div#p>svg>foreignObject>section .octicon{fill:currentColor;display:inline-block;overflow:visible!important;vertical-align:text-bottom}div#p>svg>foreignObject>section ::-moz-placeholder{color:#6e7781;opacity:1}div#p>svg>foreignObject>section :-ms-input-placeholder{color:#6e7781;opacity:1}div#p>svg>foreignObject>section ::placeholder{color:#6e7781;opacity:1}div#p>svg>foreignObject>section input::-webkit-inner-spin-button,div#p>svg>foreignObject>section input::-webkit-outer-spin-button{-webkit-appearance:none;appearance:none;margin:0}div#p>svg>foreignObject>section .pl-c{color:#6e7781}div#p>svg>foreignObject>section .pl-c1,div#p>svg>foreignObject>section .pl-s .pl-v{color:#0550ae}div#p>svg>foreignObject>section .pl-e,div#p>svg>foreignObject>section .pl-en{color:#8250df}div#p>svg>foreignObject>section .pl-s .pl-s1,div#p>svg>foreignObject>section .pl-smi{color:#24292f}div#p>svg>foreignObject>section .pl-ent{color:#116329}div#p>svg>foreignObject>section .pl-k{color:#cf222e}div#p>svg>foreignObject>section .pl-pds,div#p>svg>foreignObject>section .pl-s,div#p>svg>foreignObject>section .pl-s .pl-pse .pl-s1,div#p>svg>foreignObject>section .pl-sr,div#p>svg>foreignObject>section .pl-sr .pl-cce,div#p>svg>foreignObject>section .pl-sr .pl-sra,div#p>svg>foreignObject>section .pl-sr .pl-sre{color:#0a3069}div#p>svg>foreignObject>section .pl-smw,div#p>svg>foreignObject>section .pl-v{color:#953800}div#p>svg>foreignObject>section .pl-bu{color:#82071e}div#p>svg>foreignObject>section .pl-ii{background-color:#82071e;color:#f6f8fa}div#p>svg>foreignObject>section .pl-c2{background-color:#cf222e;color:#f6f8fa}div#p>svg>foreignObject>section .pl-sr .pl-cce{color:#116329;font-weight:700}div#p>svg>foreignObject>section .pl-ml{color:#3b2300}div#p>svg>foreignObject>section .pl-mh,div#p>svg>foreignObject>section .pl-mh .pl-en,div#p>svg>foreignObject>section .pl-ms{color:#0550ae;font-weight:700}div#p>svg>foreignObject>section .pl-mi{color:#24292f;font-style:italic}div#p>svg>foreignObject>section .pl-mb{color:#24292f;font-weight:700}div#p>svg>foreignObject>section .pl-md{background-color:#ffebe9;color:#82071e}div#p>svg>foreignObject>section .pl-mi1{background-color:#dafbe1;color:#116329}div#p>svg>foreignObject>section .pl-mc{background-color:#ffd8b5;color:#953800}div#p>svg>foreignObject>section .pl-mi2{background-color:#0550ae;color:#eaeef2}div#p>svg>foreignObject>section .pl-mdr{color:#8250df;font-weight:700}div#p>svg>foreignObject>section .pl-ba{color:#57606a}div#p>svg>foreignObject>section .pl-sg{color:#8c959f}div#p>svg>foreignObject>section .pl-corl{color:#0a3069;text-decoration:underline}div#p>svg>foreignObject>section [data-catalyst]{display:block}div#p>svg>foreignObject>section g-emoji{font-family:Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol;font-size:1em;font-style:normal!important;font-weight:400;line-height:1;vertical-align:-.075em}div#p>svg>foreignObject>section g-emoji img{height:1em;width:1em}div#p>svg>foreignObject>section:after,div#p>svg>foreignObject>section:before{
+  /* content:""; */display:table}div#p>svg>foreignObject>section:after{clear:both}div#p>svg>foreignObject>section>:first-child{margin-top:0!important}div#p>svg>foreignObject>section>:last-child{margin-bottom:0!important}div#p>svg>foreignObject>section a:not([href]){color:inherit;text-decoration:none}div#p>svg>foreignObject>section .absent{color:#cf222e}div#p>svg>foreignObject>section .anchor{float:left;line-height:1;margin-left:-20px;padding-right:4px}div#p>svg>foreignObject>section .anchor:focus{outline:none}div#p>svg>foreignObject>section blockquote,div#p>svg>foreignObject>section details,div#p>svg>foreignObject>section dl,div#p>svg>foreignObject>section ol,div#p>svg>foreignObject>section p,div#p>svg>foreignObject>section pre,div#p>svg>foreignObject>section table,div#p>svg>foreignObject>section ul{margin-bottom:16px;margin-top:0}div#p>svg>foreignObject>section blockquote>:first-child{margin-top:0}div#p>svg>foreignObject>section blockquote>:last-child{margin-bottom:0}div#p>svg>foreignObject>section sup>a:before{content:"["}div#p>svg>foreignObject>section sup>a:after{content:"]"}div#p>svg>foreignObject>section h1 .octicon-link,div#p>svg>foreignObject>section h2 .octicon-link,div#p>svg>foreignObject>section h3 .octicon-link,div#p>svg>foreignObject>section h4 .octicon-link,div#p>svg>foreignObject>section h5 .octicon-link,div#p>svg>foreignObject>section h6 .octicon-link{color:#24292f;vertical-align:middle;visibility:hidden}div#p>svg>foreignObject>section h1:hover .anchor,div#p>svg>foreignObject>section h2:hover .anchor,div#p>svg>foreignObject>section h3:hover .anchor,div#p>svg>foreignObject>section h4:hover .anchor,div#p>svg>foreignObject>section h5:hover .anchor,div#p>svg>foreignObject>section h6:hover .anchor{text-decoration:none}div#p>svg>foreignObject>section h1:hover .anchor .octicon-link,div#p>svg>foreignObject>section h2:hover .anchor .octicon-link,div#p>svg>foreignObject>section h3:hover .anchor .octicon-link,div#p>svg>foreignObject>section h4:hover .anchor .octicon-link,div#p>svg>foreignObject>section h5:hover .anchor .octicon-link,div#p>svg>foreignObject>section h6:hover .anchor .octicon-link{visibility:visible}div#p>svg>foreignObject>section h1 code,div#p>svg>foreignObject>section h1 tt,div#p>svg>foreignObject>section h2 code,div#p>svg>foreignObject>section h2 tt,div#p>svg>foreignObject>section h3 code,div#p>svg>foreignObject>section h3 tt,div#p>svg>foreignObject>section h4 code,div#p>svg>foreignObject>section h4 tt,div#p>svg>foreignObject>section h5 code,div#p>svg>foreignObject>section h5 tt,div#p>svg>foreignObject>section h6 code,div#p>svg>foreignObject>section h6 tt{font-size:inherit;padding:0 .2em}div#p>svg>foreignObject>section ol.no-list,div#p>svg>foreignObject>section ul.no-list{list-style-type:none;padding:0}div#p>svg>foreignObject>section ol[type="1"]{list-style-type:decimal}div#p>svg>foreignObject>section ol[type=a]{list-style-type:lower-alpha}div#p>svg>foreignObject>section ol[type=i]{list-style-type:lower-roman}div#p>svg>foreignObject>section div>ol:not([type]){list-style-type:decimal}div#p>svg>foreignObject>section ol ol,div#p>svg>foreignObject>section ol ul,div#p>svg>foreignObject>section ul ol,div#p>svg>foreignObject>section ul ul{margin-bottom:0;margin-top:0}div#p>svg>foreignObject>section li>p{margin-top:16px}div#p>svg>foreignObject>section li+li{margin-top:.25em}div#p>svg>foreignObject>section dl{padding:0}div#p>svg>foreignObject>section dl dt{font-size:1em;font-style:italic;font-weight:600;margin-top:16px;padding:0}div#p>svg>foreignObject>section dl dd{margin-bottom:16px;padding:0 16px}div#p>svg>foreignObject>section table th{font-weight:600}div#p>svg>foreignObject>section table td,div#p>svg>foreignObject>section table th{border:1px solid #d0d7de;padding:6px 13px}div#p>svg>foreignObject>section table tr{background-color:#fff;border-top:1px solid #d8dee4}div#p>svg>foreignObject>section table tr:nth-child(2n){background-color:#f6f8fa}div#p>svg>foreignObject>section table img{background-color:transparent}div#p>svg>foreignObject>section img[align=right]{padding-left:20px}div#p>svg>foreignObject>section img[align=left]{padding-right:20px}div#p>svg>foreignObject>section .emoji{background-color:transparent;max-width:none;vertical-align:text-top}div#p>svg>foreignObject>section span.frame,div#p>svg>foreignObject>section span.frame>span{display:block;overflow:hidden}div#p>svg>foreignObject>section span.frame>span{border:1px solid #d0d7de;float:left;margin:13px 0 0;padding:7px;width:auto}div#p>svg>foreignObject>section span.frame span img{display:block;float:left}div#p>svg>foreignObject>section span.frame span span{clear:both;color:#24292f;display:block;padding:5px 0 0}div#p>svg>foreignObject>section span.align-center{clear:both;display:block;overflow:hidden}div#p>svg>foreignObject>section span.align-center>span{display:block;margin:13px auto 0;overflow:hidden;text-align:center}div#p>svg>foreignObject>section span.align-center span img{margin:0 auto;text-align:center}div#p>svg>foreignObject>section span.align-right{clear:both;display:block;overflow:hidden}div#p>svg>foreignObject>section span.align-right>span{display:block;margin:13px 0 0;overflow:hidden;text-align:right}div#p>svg>foreignObject>section span.align-right span img{margin:0;text-align:right}div#p>svg>foreignObject>section span.float-left{display:block;float:left;margin-right:13px;overflow:hidden}div#p>svg>foreignObject>section span.float-left span{margin:13px 0 0}div#p>svg>foreignObject>section span.float-right{display:block;float:right;margin-left:13px;overflow:hidden}div#p>svg>foreignObject>section span.float-right>span{display:block;margin:13px auto 0;overflow:hidden;text-align:right}div#p>svg>foreignObject>section code,div#p>svg>foreignObject>section tt{background-color:rgba(175,184,193,.2);border-radius:6px;font-size:85%;margin:0;padding:.2em .4em}div#p>svg>foreignObject>section code br,div#p>svg>foreignObject>section tt br{display:none}div#p>svg>foreignObject>section del code{text-decoration:inherit}div#p>svg>foreignObject>section pre code{font-size:100%}div#p>svg>foreignObject>section pre>code{background:transparent;border:0;margin:0;padding:0;white-space:pre;word-break:normal}div#p>svg>foreignObject>section .highlight{margin-bottom:16px}div#p>svg>foreignObject>section .highlight pre{margin-bottom:0;word-break:normal}div#p>svg>foreignObject>section pre{background-color:#f6f8fa;border-radius:6px;font-size:85%;line-height:1.45;overflow:auto;padding:16px}div#p>svg>foreignObject>section pre code,div#p>svg>foreignObject>section pre tt{word-wrap:normal;background-color:transparent;border:0;display:inline;line-height:inherit;margin:0;max-width:auto;overflow:visible;padding:0}div#p>svg>foreignObject>section .csv-data td,div#p>svg>foreignObject>section .csv-data th{font-size:12px;line-height:1;overflow:hidden;padding:5px;text-align:left;white-space:nowrap}div#p>svg>foreignObject>section .csv-data .blob-num{background:#fff;border:0;padding:10px 8px 9px;text-align:right}div#p>svg>foreignObject>section .csv-data tr{border-top:0}div#p>svg>foreignObject>section .csv-data th{background:#f6f8fa;border-top:0;font-weight:600}div#p>svg>foreignObject>section .footnotes{border-top:1px solid #d0d7de;color:#57606a;font-size:12px}div#p>svg>foreignObject>section div#p>svg>foreignObject>section section.footnotes{--marpit-root-font-size:12px}div#p>svg>foreignObject>section .footnotes ol{padding-left:16px}div#p>svg>foreignObject>section .footnotes li{position:relative}div#p>svg>foreignObject>section .footnotes li:target:before{border:2px solid #0969da;border-radius:6px;bottom:-8px;content:"";left:-24px;pointer-events:none;position:absolute;right:-8px;top:-8px}div#p>svg>foreignObject>section .footnotes li:target{color:#24292f}div#p>svg>foreignObject>section .footnotes .data-footnote-backref g-emoji{font-family:monospace}div#p>svg>foreignObject>section .task-list-item{list-style-type:none}div#p>svg>foreignObject>section .task-list-item label{font-weight:400}div#p>svg>foreignObject>section .task-list-item.enabled label{cursor:pointer}div#p>svg>foreignObject>section .task-list-item+.task-list-item{margin-top:3px}div#p>svg>foreignObject>section .task-list-item .handle{display:none}div#p>svg>foreignObject>section .task-list-item-checkbox{margin:0 .2em .25em -1.6em;vertical-align:middle}div#p>svg>foreignObject>section .contains-task-list:dir(rtl) .task-list-item-checkbox{margin:0 -1.6em .25em .2em}div#p>svg>foreignObject>section ::-webkit-calendar-picker-indicator{filter:invert(50%)}div#p>svg>foreignObject>section .hljs{background:#fff;color:#333;display:block;overflow-x:auto;padding:.5em}div#p>svg>foreignObject>section .hljs-comment,div#p>svg>foreignObject>section .hljs-meta{color:#969896}div#p>svg>foreignObject>section .hljs-emphasis,div#p>svg>foreignObject>section .hljs-quote,div#p>svg>foreignObject>section .hljs-strong,div#p>svg>foreignObject>section .hljs-template-variable,div#p>svg>foreignObject>section .hljs-variable{color:#df5000}div#p>svg>foreignObject>section .hljs-keyword,div#p>svg>foreignObject>section .hljs-selector-tag,div#p>svg>foreignObject>section .hljs-type{color:#d73a49}div#p>svg>foreignObject>section .hljs-attribute,div#p>svg>foreignObject>section .hljs-bullet,div#p>svg>foreignObject>section .hljs-literal,div#p>svg>foreignObject>section .hljs-symbol{color:#0086b3}div#p>svg>foreignObject>section .hljs-name,div#p>svg>foreignObject>section .hljs-section{color:#63a35c}div#p>svg>foreignObject>section .hljs-tag{color:#333}div#p>svg>foreignObject>section .hljs-attr,div#p>svg>foreignObject>section .hljs-selector-attr,div#p>svg>foreignObject>section .hljs-selector-class,div#p>svg>foreignObject>section .hljs-selector-id,div#p>svg>foreignObject>section .hljs-selector-pseudo,div#p>svg>foreignObject>section .hljs-title{color:#6f42c1}div#p>svg>foreignObject>section .hljs-addition{background-color:#eaffea;color:#55a532}div#p>svg>foreignObject>section .hljs-deletion{background-color:#ffecec;color:#bd2c00}div#p>svg>foreignObject>section .hljs-link{text-decoration:underline}div#p>svg>foreignObject>section .hljs-number{color:#005cc5}div#p>svg>foreignObject>section .hljs-string{color:#032f62}div#p>svg>foreignObject>section svg[data-marp-fitting=svg]{max-height:563px}div#p>svg>foreignObject>section h1{color:#246;font-size:1.6em}div#p>svg>foreignObject>section h1,div#p>svg>foreignObject>section h2{border-bottom:none}div#p>svg>foreignObject>section h2{font-size:1.3em}div#p>svg>foreignObject>section h3{font-size:1.1em}div#p>svg>foreignObject>section h4{font-size:1.05em}div#p>svg>foreignObject>section h5{font-size:1em}div#p>svg>foreignObject>section h6{font-size:.9em}div#p>svg>foreignObject>section h1 strong,div#p>svg>foreignObject>section h2 strong,div#p>svg>foreignObject>section h3 strong,div#p>svg>foreignObject>section h4 strong,div#p>svg>foreignObject>section h5 strong,div#p>svg>foreignObject>section h6 strong{color:#48c;font-weight:inherit}div#p>svg>foreignObject>section hr{height:0;padding-top:.25em}div#p>svg>foreignObject>section pre{border:1px solid #999;line-height:1.15;overflow:visible}div#p>svg>foreignObject>section pre code svg[data-marp-fitting=svg]{max-height:529px}div#p>svg>foreignObject>section footer,div#p>svg>foreignObject>section header{color:hsla(0,0%,40%,.75);font-size:18px;left:30px;margin:0;position:absolute}div#p>svg>foreignObject>section header{top:21px}div#p>svg>foreignObject>section footer{bottom:21px}div#p>svg>foreignObject>section{align-items:stretch;background:#fff;display:flex;flex-flow:column nowrap;font-size:29px;height:720px;justify-content:center;padding:78.5px;width:1280px}div#p>svg>foreignObject>section{--marpit-root-font-size:29px}div#p>svg>foreignObject>section>:last-child,div#p>svg>foreignObject>section[data-footer]>:nth-last-child(2){margin-bottom:0}div#p>svg>foreignObject>section>:first-child,div#p>svg>foreignObject>section>header:first-child+*{margin-top:0}div#p>svg>foreignObject>section:after{bottom:21px;color:#777;font-size:24px;padding:0;position:absolute;right:30px}div#p>svg>foreignObject>section:after{--marpit-root-font-size:24px}div#p>svg>foreignObject>section.invert{background-color:#222;color:#e6eaf0}div#p>svg>foreignObject>section.invert:after{color:#999}div#p>svg>foreignObject>section.invert img{background-color:transparent}div#p>svg>foreignObject>section.invert a{color:#50b3ff}div#p>svg>foreignObject>section.invert h1{color:#a3c5e7}div#p>svg>foreignObject>section.invert h2,div#p>svg>foreignObject>section.invert h3,div#p>svg>foreignObject>section.invert h4,div#p>svg>foreignObject>section.invert h5{color:#ebeff5}div#p>svg>foreignObject>section.invert blockquote,div#p>svg>foreignObject>section.invert h6{border-color:#3d3f43;color:#939699}div#p>svg>foreignObject>section.invert h1 strong,div#p>svg>foreignObject>section.invert h2 strong,div#p>svg>foreignObject>section.invert h3 strong,div#p>svg>foreignObject>section.invert h4 strong,div#p>svg>foreignObject>section.invert h5 strong,div#p>svg>foreignObject>section.invert h6 strong{color:#7bf}div#p>svg>foreignObject>section.invert hr{background-color:#3d3f43}div#p>svg>foreignObject>section.invert footer,div#p>svg>foreignObject>section.invert header{color:hsla(0,0%,60%,.75)}div#p>svg>foreignObject>section.invert code,div#p>svg>foreignObject>section.invert kbd{background-color:#111}div#p>svg>foreignObject>section.invert kbd{border-color:#666;box-shadow:inset 0 -1px 0 #555;color:#e6eaf0}div#p>svg>foreignObject>section.invert table tr{background-color:#12181d;border-color:#60657b}div#p>svg>foreignObject>section.invert table tr:nth-child(2n){background-color:#1b2024}div#p>svg>foreignObject>section.invert table td,div#p>svg>foreignObject>section.invert table th{border-color:#5b5e61}div#p>svg>foreignObject>section.invert pre{background-color:#0a0e12;border-color:#777}div#p>svg>foreignObject>section.invert pre code{background-color:transparent}div#p>svg>foreignObject>section[data-color] h1,div#p>svg>foreignObject>section[data-color] h2,div#p>svg>foreignObject>section[data-color] h3,div#p>svg>foreignObject>section[data-color] h4,div#p>svg>foreignObject>section[data-color] h5,div#p>svg>foreignObject>section[data-color] h6{color:currentColor}div#p>svg>foreignObject>section mjx-container[jax=SVG]{direction:ltr}div#p>svg>foreignObject>section mjx-container[jax=SVG]>svg{overflow:visible;min-height:1px;min-width:1px}div#p>svg>foreignObject>section mjx-container[jax=SVG]>svg a{fill:blue;stroke:blue}div#p>svg>foreignObject>section mjx-container[jax=SVG][display=true]{display:block;text-align:center;margin:1em 0}div#p>svg>foreignObject>section mjx-container[jax=SVG][display=true][width=full]{display:flex}div#p>svg>foreignObject>section mjx-container[jax=SVG][justify=left]{text-align:left}div#p>svg>foreignObject>section mjx-container[jax=SVG][justify=right]{text-align:right}div#p>svg>foreignObject>section g[data-mml-node=merror]>g{fill:red;stroke:red}div#p>svg>foreignObject>section g[data-mml-node=merror]>rect[data-background]{fill:yellow;stroke:none}div#p>svg>foreignObject>section g[data-mml-node=mtable]>line[data-line],div#p>svg>foreignObject>section svg[data-table]>g>line[data-line]{stroke-width:70px;fill:none}div#p>svg>foreignObject>section g[data-mml-node=mtable]>rect[data-frame],div#p>svg>foreignObject>section svg[data-table]>g>rect[data-frame]{stroke-width:70px;fill:none}div#p>svg>foreignObject>section g[data-mml-node=mtable]>.mjx-dashed,div#p>svg>foreignObject>section svg[data-table]>g>.mjx-dashed{stroke-dasharray:140}div#p>svg>foreignObject>section g[data-mml-node=mtable]>.mjx-dotted,div#p>svg>foreignObject>section svg[data-table]>g>.mjx-dotted{stroke-linecap:round;stroke-dasharray:0,140}div#p>svg>foreignObject>section g[data-mml-node=mtable]>g>svg{overflow:visible}div#p>svg>foreignObject>section [jax=SVG] mjx-tool{display:inline-block;position:relative;width:0;height:0}div#p>svg>foreignObject>section [jax=SVG] mjx-tool>mjx-tip{position:absolute;top:0;left:0}div#p>svg>foreignObject>section mjx-tool>mjx-tip{display:inline-block;padding:.2em;border:1px solid #888;font-size:70%;background-color:#F8F8F8;color:black;box-shadow:2px 2px 5px #AAAAAA}div#p>svg>foreignObject>section g[data-mml-node=maction][data-toggle]{cursor:pointer}div#p>svg>foreignObject>section mjx-status{display:block;position:fixed;left:1em;bottom:1em;min-width:25%;padding:.2em .4em;border:1px solid #888;font-size:90%;background-color:#F8F8F8;color:black}div#p>svg>foreignObject>section foreignObject[data-mjx-xml]{font-family:initial;line-height:normal;overflow:visible}div#p>svg>foreignObject>section mjx-container[jax=SVG] path[data-c],div#p>svg>foreignObject>section mjx-container[jax=SVG] use[data-c]{stroke-width:3}div#p>svg>foreignObject>section svg[data-marp-fitting=svg]{display:block;height:auto;width:100%}@supports (-ms-ime-align:auto){div#p>svg>foreignObject>section svg[data-marp-fitting=svg]{position:static}}div#p>svg>foreignObject>section svg[data-marp-fitting=svg].__reflow__{content:""}@supports (-ms-ime-align:auto){div#p>svg>foreignObject>section svg[data-marp-fitting=svg].__reflow__{position:relative}}div#p>svg>foreignObject>section [data-marp-fitting-svg-content]{display:table;white-space:nowrap;width:-webkit-max-content;width:-moz-max-content;width:max-content}div#p>svg>foreignObject>section [data-marp-fitting-svg-content-wrap]{white-space:pre}div#p>svg>foreignObject>section img[data-marp-twemoji]{background:transparent;height:1em;margin:0 .05em 0 .1em;vertical-align:-.1em;width:1em}
+
+/* @theme etsisi */
+
+/*****************
+ @author: Alberto Díaz-Álvarez
+ @version: 1.0
+ @update: 2022-01-27
+ Based on the work of Paulo Cunha (https://github.com/cunhapaulo/marpstyle)
+*****************/
+
+/**********************************************************************/
+/* MAIN STYLES */
+/**/div#p>svg>foreignObject>section:not(a){--letter-spacing:0.125px;
+
+  /* Reducir todos los colores de la plantilla a los indicados aquí: */--color-primary:#002b36;--color-secondary:#1b998b;--color-tertiary:#f5f5f5;--color-success:#12685e;--color-warning:#d1d646;--color-error:#df2935;--color-neutral:#adadad}
+
+/***************** COMMON STRUCTURE **********************/div#p>svg>foreignObject>section h1{color:var(--color-primary);border-bottom:1px solid var(--color-secondary)}div#p>svg>foreignObject>section code{font-size:100%;font-family:"Fira Code",monospace;line-height:1.2em;padding:0em}div#p>svg>foreignObject>section{background-image:url(https://www.upm.es/sfs/Rectorado/Gabinete%20del%20Rector/Logos/EU_Informatica/ETSI%20SIST_INFORM_COLOR.png);background-size:auto 60px;background-repeat:no-repeat;background-position:right 1em top 1em}div#p>svg>foreignObject>section p{margin-top:0.5em;margin-bottom:0.25em;line-height:1.3em;font-size:100%}div#p>svg>foreignObject>section sup{font-size:calc(var(--marpit-root-font-size, 1rem) * 0.4);display:inline-block;vertical-align:super}div#p>svg>foreignObject>section li{margin-top:0.5em;margin-bottom:0.25em;line-height:1.25em;font-size:95%}div#p>svg>foreignObject>section li>ul>li{margin-top:0.5em;margin-bottom:0.25em;line-height:1em;font-size:85%}div#p>svg>foreignObject>section em{color:var(--color-error);font-style:normal}div#p>svg>foreignObject>section strong{font-weight:600}div#p>svg>foreignObject>section figcaption{font-size:0.7em;color:var(--color-primary);text-align:center}div#p>svg>foreignObject>section figcaption>b{text-align:center;font-weight:600}div#p>svg>foreignObject>section:after{color:var(--color-neutral);font-size:0.7em;content:" " attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total) " "}div#p>svg>foreignObject>section:after{--marpit-root-font-size:0.7em}div#p>svg>foreignObject>section .center{text-align:center}div#p>svg>foreignObject>section .right{text-align:right}div#p>svg>foreignObject>section .small{font-size:24px}div#p>svg>foreignObject>section section.small{--marpit-root-font-size:24px}div#p>svg>foreignObject>section table{margin-right:auto;margin-left:auto;margin-top:20px;width:auto;border:0}div#p>svg>foreignObject>section table th{background-color:var(--color-secondary);color:white;border:0;border-top:rgb(253,74,3) solid 2px;border-top:rgb(255,0,0) solid 2px}div#p>svg>foreignObject>section table td{border:0}div#p>svg>foreignObject>section table tr:nth-child(2){background-color:#dedede}div#p>svg>foreignObject>section table tr:last-child{border-bottom:rgb(253,74,3) solid 2px}div#p>svg>foreignObject>section tr:nth-child(2n){background-color:#e8edf1!important}div#p>svg>foreignObject>section tr:hover{color:rgb(36,34,34);background-color:rgb(255,204,0);font-weight:bold}div#p>svg>foreignObject>section blockquote{color:var(--color-primary);font-size:unset;border-top:0.1em dashed var(--color-secondary);border-left:0.1em dashed var(--color-secondary);padding-top:0.1em;padding-left:0.5em;margin-top:auto}div#p>svg>foreignObject>section blockquote strong{color:rgb(56,32,32);font-weight:bold;font-size:1.0em}div#p>svg>foreignObject>section blockquote p{font-size:0.6em}div#p>svg>foreignObject>section blockquote sup{vertical-align:sub}div#p>svg>foreignObject>section .columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--marpit-root-font-size, 1rem) * 1)
+  /* justify-content: center !important; */}div#p>svg>foreignObject>section .columns-center{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--marpit-root-font-size, 1rem) * 1);justify-items:center;justify-content:center;align-items:center}div#p>svg>foreignObject>section .columns-third{display:grid;grid-template-columns:75fr 25fr;gap:calc(var(--marpit-root-font-size, 1rem) * 1)}
+/* Estilos para la transparencia de título::after
+
+  <!-- _class: titlepage -->
+  # Título
+  ## Subtítulo
+  ### Autor
+  #### Fecha
+  ##### Institución
+*/div#p>svg>foreignObject>section.titlepage{background-color:var(--color-tertiary);
+    /* fonts sizes */--title-size:150%;--subtitle-size:110%;--author-size:110%;--date-size:90%;--institute-size:90%;--letter-spacing:var(--letter-spacing);
+
+  /* font weights */--title-font-weight:600;--subtitle-font-weight:600;--subtitle-color:#586e75;--subtitle-color:#93a1a1;--titlepage-color:#242d31}div#p>svg>foreignObject>section.titlepage h1{font-size:var(--title-size);font-weight:var(--title-font-weight);text-align:left;line-height:1.25;padding-right:20%}div#p>svg>foreignObject>section.titlepage h2{font-size:var(--subtitle-size);font-weight:var(--subtitle-font-weight);text-align:left;color:var(--subtitle-color);letter-spacing:var(--letter-spacing);line-height:1.2;margin-top:-0.2em;padding-bottom:95px}div#p>svg>foreignObject>section.titlepage h3,div#p>svg>foreignObject>section.titlepage h4,div#p>svg>foreignObject>section.titlepage h5{font-weight:400;color:var(--titlepage-color);line-height:0;letter-spacing:var(--letter-spacing)}div#p>svg>foreignObject>section.titlepage h3{font-size:var(--author-size)}div#p>svg>foreignObject>section.titlepage h4{font-size:var(--date-size)}div#p>svg>foreignObject>section.titlepage h5{font-size:var(--institute-size)}div#p>svg>foreignObject>section.titlepage img{background-color:var(--background-color);border-top:1px solid var(--color-primary);padding-top:0.5em}
+
+/* Omits page number in Title Page Slide */div#p>svg>foreignObject>section.titlepage footer,div#p>svg>foreignObject>section.titlepage header,div#p>svg>foreignObject>section.titlepage:after{
+  /* hide header, footer and pagination */display:none}
+
+/* Última página de las transparencias */div#p>svg>foreignObject>section.endpage{background-color:var(--color-tertiary);background-image:none;text-align:center!important;font-weight:bold!important;padding-top:auto;padding-bottom:auto}div#p>svg>foreignObject>section.endpage a,div#p>svg>foreignObject>section.endpage h1,div#p>svg>foreignObject>section.endpage h2,div#p>svg>foreignObject>section.endpage p{font-size:200%;border-bottom:none}div#p>svg>foreignObject>section.endpage footer,div#p>svg>foreignObject>section.endpage header,div#p>svg>foreignObject>section.endpage:after{display:none}
+
+/* Separador de secciones */div#p>svg>foreignObject>section.section{background-image:none;background-color:var(--color-secondary);text-align:center!important;font-weight:bold!important;color:white;padding-top:auto;padding-bottom:auto}div#p>svg>foreignObject>section.section a,div#p>svg>foreignObject>section.section h1,div#p>svg>foreignObject>section.section h2,div#p>svg>foreignObject>section.section p{color:white;font-size:200%;border-bottom:none}div#p>svg>foreignObject>section.section footer,div#p>svg>foreignObject>section.section header,div#p>svg>foreignObject>section.section:after{display:none}
+
+/* Pausa para ejemplo, ejercicio o algo así */div#p>svg>foreignObject>section.accent{background-image:none;background-color:var(--color-warning);color:var(--color-primary);padding-top:auto;padding-bottom:auto}div#p>svg>foreignObject>section.accent a,div#p>svg>foreignObject>section.accent h1,div#p>svg>foreignObject>section.accent h2,div#p>svg>foreignObject>section.accent p{text-align:center;border-bottom:none;font-weight:bold!important}div#p>svg>foreignObject>section.accent h1{font-size:200%}div#p>svg>foreignObject>section.accent h2{font-size:100%}div#p>svg>foreignObject>section.accent ol{padding-left:6em}div#p>svg>foreignObject>section.accent footer,div#p>svg>foreignObject>section.accent header,div#p>svg>foreignObject>section.accent:after{display:none}
+
+/* Cita de alguien famoso */div#p>svg>foreignObject>section.cite{background-color:var(--color-tertiary);--strong-color:rgb(182,112,27);background-image:none}div#p>svg>foreignObject>section.cite p{color:black;letter-spacing:var(--letter-spacing);font-size:150%;text-align:center;line-height:1.25em;font-family:Cambria,Cochin,Georgia,Times,"Times New Roman",serif;padding-top:auto;padding-bottom:auto;padding-left:100px;padding-right:100px}div#p>svg>foreignObject>section.cite strong{color:var(--strong-color)}
+
+/* Omits page number in Title Page Slide */div#p>svg>foreignObject>section.cite footer,div#p>svg>foreignObject>section.cite header,div#p>svg>foreignObject>section.cite:after{
+  /* hide header, footer and pagination */display:none}div#p>svg>foreignObject>section .cite-author{text-align:right}div#p>svg>foreignObject>section .cite-author:after{color:#083d77;font-size:125%;font-weight:bold;font-family:Cambria,Cochin,Georgia,Times,'Times New Roman',serif;padding-right:130px}div#p>svg>foreignObject>section section.cite-author:after{--marpit-root-font-size:125%}div#p>svg>foreignObject>section .cite-author[data-text]:after{content:" - " attr(data-text) " - "}div#p>svg>foreignObject>section .cite-author p{padding-bottom:40px}
+
+
+/******************* cool-list *****************************/div#p>svg>foreignObject>section.cool-list ol{counter-reset:li;list-style:none;padding:0}div#p>svg>foreignObject>section.cool-list li{margin-bottom:0.1em!important;margin-top:0.1em!important}div#p>svg>foreignObject>section.cool-list ol>li>em,div#p>svg>foreignObject>section.cool-list>ol>li>a{position:relative;display:block;padding:0.4em 0.4em 0.4em 2em;margin:0.5em 0.5em 0.5em 1em;background:#ddd;color:#444;text-decoration:none;border-radius:0.3em;transition:all 0.3s ease-out;font-style:normal}div#p>svg>foreignObject>section.cool-list ol>li>em:before,div#p>svg>foreignObject>section.cool-list>ol>li>a:before{content:counter(li);counter-increment:li;position:absolute;left:-1.3em;top:50%;margin-top:-1.3em;background:var(--color-secondary);height:2em;width:2em;line-height:2em;border:0.3em solid #fff;text-align:center;font-weight:normal;border-radius:2em;transition:all 0.3s ease-out;color:white}div#p>svg>foreignObject>section.cool-list>ol>li>a:hover,div#p>svg>foreignObject>section.cool-list>ol>li>em:hover{background:#eee;font-weight:bolder}
+
+/* Lists inside lists */div#p>svg>foreignObject>section.cool-list>ol ol{margin:0 0 0 2em;
+  /* Add some left margin for inner lists */font-size:75%;counter-reset:li2
+  /* Initiate a counter */}div#p>svg>foreignObject>section.cool-list>ol ol>li>a:before,div#p>svg>foreignObject>section.cool-list>ol ol>li>em:before{content:counter(li2);counter-increment:li2}div#p>svg>foreignObject>section.cool-list>ol>li>ul{list-style-type:disc;margin:0 0 0 1em;font-size:75%}div#p>svg>foreignObject>section.cool-list>ol ol>li>em{background:#efefef}
+
+
+/************************* BIBLIO *****************************/div#p>svg>foreignObject>section.biblio{background-color:var(--color-tertiary);background-image:none}div#p>svg>foreignObject>section.biblio p{color:var(--color-primary);font-size:90%}div#p>svg>foreignObject>section.biblio h1{color:var(--color-primary);border-bottom:1px solid var(--color-primary)}div#p>svg>foreignObject>section.biblio strong{color:var(--color-primary)}div#p>svg>foreignObject>section.biblio a{font-weight:bold;color:var(--color-primary)}div#p>svg>foreignObject>section.biblio li{color:var(--color-primary)}div#p>svg>foreignObject>section.biblio footer,div#p>svg>foreignObject>section.biblio header,div#p>svg>foreignObject>section.biblio:after{display:none}div#p>svg>foreignObject>section[data-marpit-advanced-background=background]{columns:initial!important;display:block!important;padding:0!important}div#p>svg>foreignObject>section[data-marpit-advanced-background=background]:after,div#p>svg>foreignObject>section[data-marpit-advanced-background=background]:before,div#p>svg>foreignObject>section[data-marpit-advanced-background=content]:after,div#p>svg>foreignObject>section[data-marpit-advanced-background=content]:before{display:none!important}div#p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container]{all:initial;display:flex;flex-direction:row;height:100%;overflow:hidden;width:100%}div#p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container][data-marpit-advanced-background-direction=vertical]{flex-direction:column}div#p>svg>foreignObject>section[data-marpit-advanced-background=background][data-marpit-advanced-background-split]>div[data-marpit-advanced-background-container]{width:var(--marpit-advanced-background-split,50%)}div#p>svg>foreignObject>section[data-marpit-advanced-background=background][data-marpit-advanced-background-split=right]>div[data-marpit-advanced-background-container]{margin-left:calc(100% - var(--marpit-advanced-background-split, 50%))}div#p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container]>figure{all:initial;background-position:center;background-repeat:no-repeat;background-size:cover;flex:auto;margin:0}div#p>svg>foreignObject>section[data-marpit-advanced-background=content],div#p>svg>foreignObject>section[data-marpit-advanced-background=pseudo]{background:transparent!important}div#p>svg>foreignObject>section[data-marpit-advanced-background=pseudo],div#p>svg[data-marpit-svg]>foreignObject[data-marpit-advanced-background=pseudo]{pointer-events:none!important}div#p>svg>foreignObject>section[data-marpit-advanced-background-split]{width:100%;height:100%}</style></head><body><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id="p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-paginate="true" data-class="titlepage" data-theme="etsisi" class="titlepage" data-marpit-pagination="1" data-marpit-pagination-total="96" style="--paginate:true;--class:titlepage;--theme:etsisi;">
+<h1>Programación de softbots</h1>
+<h2>Robótica - Grado en Ingeniería de Computadores</h2>
+<h3>Departamento de Sistemas Informáticos</h3>
+<h4>E.T.S.I. de Sistemas Informáticos - Universidad Politécnica de Madrid</h4>
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-informational.svg" alt="" style="height:30px;" /></a></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-theme="etsisi" data-marpit-pagination="2" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Objetivos de aprendizaje de hoy</h1>
+<ul>
+<li>Entender cómo se comunican dos <strong>aplicaciones</strong> a través de <strong>Internet</strong> (HTTP, APIs, REST)</li>
+<li>Dominar el <strong>web scraping</strong> en profundidad: cuándo usarlo, cómo hacerlo bien y sus límites legales y éticos</li>
+<li>Comprender formalmente qué es un <strong>softbot</strong></li>
+<li>Conocer los <strong>patrones de programación</strong> necesarios para que un softbot funcione de forma robusta y sostenida en el tiempo</li>
+<li>Situar todo esto en el <strong>panorama actual</strong>: extracción asistida por IA y agentes que operan un navegador</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-class="section" data-theme="etsisi" class="section" data-marpit-pagination="3" data-marpit-pagination-total="96" style="--paginate:true;--class:section;--theme:etsisi;">
+<h1>Bloque 1</h1>
+<h2>Servicios accesibles a través de Internet</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-theme="etsisi" data-marpit-pagination="4" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>El modelo cliente-servidor</h1>
+<p>Es el modelo de comunicación sobre el que se construye toda la Web:</p>
+<ul>
+<li><strong>Cliente</strong>: solicita recursos (por ejemplo, nuestro softbot)</li>
+<li><strong>Servidor</strong>: proporciona los recursos solicitados</li>
+</ul>
+<p>Una sesión se inicia cuando el cliente envía una petición al servidor:</p>
+<ol>
+<li>El cliente establece una conexión (típicamente TCP) con el servidor</li>
+<li>El cliente envía una <strong>petición</strong> (<em>request</em>) y espera respuesta</li>
+<li>El servidor procesa la petición y envía una <strong>respuesta</strong> (<em>response</em>), incluyendo un <strong>código de estado</strong></li>
+</ol>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-theme="etsisi" data-marpit-pagination="5" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>El modelo cliente-servidor</h1>
+<center>
+<p><img src="images/t4/ClientServer_Architecture.png" alt="" style="width:900px;" /></p>
+</center>
+<blockquote>
+<p>Fuente: <a href="https://www.geeksforgeeks.org/system-design/client-server-model/">https://www.geeksforgeeks.org/system-design/client-server-model/</a></p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="etsisi" data-marpit-pagination="6" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>El protocolo HTTP</h1>
+<p><em>Hypertext Transfer Protocol</em> (HTTP), diseñado en 1990, es la base de la comunicación de datos en la Web.</p>
+<ul>
+<li>Protocolo a nivel de aplicación, construido sobre TCP/IP</li>
+<li>Puerto estándar 80 (HTTP) y 443 (HTTPS, la versión cifrada)</li>
+<li>Hoy en día se usa mayoritariamente HTTP/2 (RFC 7540) y, cada vez más, HTTP/3</li>
+<li>Es lo bastante abierto como para no impedir el desarrollo de aplicaciones de terceros, como nuestros softbots</li>
+</ul>
+<p>HTTP se usa principalmente para transmitir <strong>recursos</strong>:</p>
+<ul>
+<li>Un recurso es un fragmento de información identificable mediante una URL</li>
+<li>Puede ser un archivo estático o una salida generada dinámicamente</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="etsisi" data-marpit-pagination="7" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>URL: identificando recursos en la Web</h1>
+<p>Una <em>Uniform Resource Locator</em> (URL) tiene la siguiente estructura:</p>
+<pre><code><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>protocolo://servidor:puerto/path/hasta/el/recurso?query=con&amp;algun=parametro
+</span></span></foreignObject></svg></code></pre>
+<p>Por ejemplo:</p>
+<pre><code><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>https://www.google.com/search?q=boniato+al+horno&amp;sclient=gws-wiz-serp
+</span></span></foreignObject></svg></code></pre>
+<ul>
+<li>Si no se especifica el puerto, se usa el puerto por defecto del protocolo (HTTP: 80, HTTPS: 443)</li>
+<li>La parte <code>?query=con&amp;algun=parametro</code> se conoce como <em>query string</em></li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="etsisi" data-marpit-pagination="8" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Mensajes en HTTP: request y response</h1>
+<p>Toda comunicación HTTP se basa en dos tipos de mensaje:</p>
+<ul>
+<li><strong>Request</strong>: mensaje enviado por el cliente al servidor</li>
+<li><strong>Response</strong>: mensaje enviado por el servidor al cliente</li>
+</ul>
+<p>Ambos comparten estructura, con diferencias:</p>
+<ul>
+<li>Ambos poseen cabeceras con metainformación (<em>headers</em>)</li>
+<li>Ambos pueden incluir un cuerpo adicional con datos</li>
+<li>La request indica el <strong>método</strong> y el <strong>recurso</strong> al que se quiere acceder</li>
+<li>La response indica el <strong>código de estado</strong> de la respuesta</li>
+</ul>
+<p>La estructura exacta de los mensajes difiere entre HTTP/1.1 y HTTP/2, pero las bibliotecas de Python nos abstraen de ese detalle.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-theme="etsisi" data-marpit-pagination="9" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Métodos HTTP</h1>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td>Solicita un recurso</td>
+</tr>
+<tr>
+<td><code>HEAD</code></td>
+<td>Solicita solo los metadatos de un recurso</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td>Envía datos al servidor (p. ej. crear un recurso)</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td>Envía un recurso completo para reemplazar uno existente</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td>Envía una actualización parcial de un recurso</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>Elimina un recurso</td>
+</tr>
+<tr>
+<td><code>OPTIONS</code></td>
+<td>Solicita qué métodos soporta el servidor para un recurso</td>
+</tr>
+<tr>
+<td><code>CONNECT</code> / <code>TRACE</code></td>
+<td>Uso avanzado: túneles y diagnóstico</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Esto es la teoría, porque en la práctica cada servidor implementa lo que necesita.</p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-theme="etsisi" data-marpit-pagination="10" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Códigos de estado (status codes)</h1>
+<p>Números de tres dígitos que indican el resultado de la petición:</p>
+<ul>
+<li><strong>1xx</strong>: información</li>
+<li><strong>2xx</strong>: éxito (p. ej. <code>200 OK</code>, <code>201 Created</code>)</li>
+<li><strong>3xx</strong>: redirección (p. ej. <code>301 Moved Permanently</code>)</li>
+<li><strong>4xx</strong>: error del cliente (p. ej. <code>404 Not Found</code>, <code>429 Too Many Requests</code>)</li>
+<li><strong>5xx</strong>: error del servidor (p. ej. <code>500 Internal Server Error</code>)</li>
+</ul>
+<p>Al igual que los métodos, son un estándar, pero no son de obligado cumplimiento</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-theme="etsisi" data-marpit-pagination="11" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Códigos de estado (status codes)</h1>
+<center>
+<p><img src="images/t4/http_ranges.png" alt="" style="width:400px;" /></p>
+</center>
+<blockquote>
+<p>Fuente: <a href="https://tracy.hashnode.dev/http-response-status-codes">https://tracy.hashnode.dev/http-response-status-codes</a></p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="etsisi" data-marpit-pagination="12" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Servicios web y APIs</h1>
+<p>Un <strong>servicio web</strong> es un conjunto de protocolos y estándares que permiten la comunicación entre aplicaciones, normalmente sobre HTTP.</p>
+<ul>
+<li>Un conjunto de servicios web con un propósito común se denomina <strong>API</strong> (<em>Application Programming Interface</em>)</li>
+<li>Para nuestros softbots, las APIs son la forma más limpia de <strong>percibir y actuar</strong> sobre un sistema externo, mucho más fiable que interpretar una página web pensada para humanos</li>
+</ul>
+<p>Históricamente, algunos estándares (SOAP, WSDL) formalizaban mucho esta comunicación; hoy dominan estilos más ligeros como <strong>REST</strong>, con datos en JSON.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-theme="etsisi" data-marpit-pagination="13" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>El estilo arquitectónico REST</h1>
+<p><em>Representational State Transfer</em> (REST) <strong>no es un protocolo</strong>, es un conjunto de principios de diseño para construir servicios web (Fielding, 2000):</p>
+<ul>
+<li><strong>Interfaz uniforme</strong>: la información se envía en un formato estándar (JSON, XML...)</li>
+<li><strong>Sin estado</strong>: cada petición se resuelve de forma independiente (es inherente a HTTP)</li>
+<li><strong>Distribuido</strong>: permite que varios servidores trabajen juntos</li>
+<li><strong>Cacheable</strong>: las respuestas pueden almacenarse en caché para mejorar el rendimiento</li>
+<li><strong>Código bajo demanda</strong> <em>(opcional)</em>: el servidor puede enviar código ejecutable al cliente</li>
+</ul>
+<p>Las APIs que siguen estos principios se llaman <strong>API RESTful</strong>.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-theme="etsisi" data-marpit-pagination="14" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Anatomía de una API RESTful</h1>
+<p>Una petición a una API RESTful típica requiere:</p>
+<ul>
+<li><strong>URL</strong>: la ruta hacia el recurso o servicio</li>
+<li><strong>Método</strong>: la acción a realizar
+<ul>
+<li><code>GET /games</code> (listar) · <code>GET /games/1</code> (un elemento)</li>
+<li><code>POST /games</code> (crear) · <code>PUT</code>/<code>PATCH /games/1</code> (actualizar)</li>
+<li><code>DELETE /games/1</code> (eliminar)</li>
+</ul>
+</li>
+<li><strong>Cuerpo</strong>: la información enviada (en <code>POST</code>, <code>PUT</code>, <code>PATCH</code>)</li>
+<li><strong>Cabeceras</strong>: información adicional, como datos de autenticación</li>
+</ul>
+<p>Es el estándar más extendido hoy en día, pero no es obligatorio ni universal.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-theme="etsisi" data-marpit-pagination="15" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>API RESTful: Ejemplo</h1>
+<center>
+<p><img src="images/t4/APIRest_Example.png" alt="" style="width:800px;" /></p>
+</center>
+<blockquote>
+<p>Fuente: <a href="https://codesnippet.io/github-api-tutorial/">https://codesnippet.io/github-api-tutorial/</a></p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="etsisi" data-marpit-pagination="16" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Formatos de intercambio: JSON y XML</h1>
+<ul>
+<li><strong>JSON</strong> (<em>JavaScript Object Notation</em>): formato ligero, basado en pares clave-valor, hoy dominante en APIs REST</li>
+<li><strong>XML</strong> (<em>eXtensible Markup Language</em>): formato basado en etiquetas anidadas, más verboso, aún presente en sistemas heredados y en SOAP</li>
+</ul>
+<pre><code class="language-json"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>{<span class="hljs-attr">&quot;id&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">&quot;titulo&quot;</span>: <span class="hljs-string">&quot;Ejemplo&quot;</span>, <span class="hljs-attr">&quot;disponible&quot;</span>: <span class="hljs-literal">true</span>}
+</span></span></foreignObject></svg></code></pre>
+<pre><code class="language-xml"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-tag">&lt;<span class="hljs-name">juego</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;1&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">titulo</span>&gt;</span>Ejemplo<span class="hljs-tag">&lt;/<span class="hljs-name">titulo</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">disponible</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">disponible</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">juego</span>&gt;</span>
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="etsisi" data-marpit-pagination="17" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Otros estilos de API (contexto)</h1>
+<p>No todo es REST. Conviene conocer, aunque sea brevemente, otras alternativas que te puedes encontrar:</p>
+<ul>
+<li><strong>SOAP</strong>: protocolo más formal y rígido que REST, con contratos definidos en WSDL; hoy en desuso frente a REST pero aún presente en sistemas empresariales heredados (banca, administración pública)</li>
+<li><strong>GraphQL</strong>: el cliente especifica exactamente qué datos necesita en una única petición, evitando pedir de más o de menos</li>
+<li><strong>gRPC</strong>: protocolo binario de alto rendimiento basado en HTTP/2, muy usado en comunicación entre microservicios</li>
+</ul>
+<p>Para un softbot que consume APIs de terceros, lo habitual seguirá siendo REST + JSON, pero es importante reconocer estas alternativas cuando aparezcan.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-theme="etsisi" data-marpit-pagination="18" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Autenticación y autorización</h1>
+<p>La mayoría de APIs útiles para un softbot requieren identificarse:</p>
+<ul>
+<li><strong>API key</strong>: una cadena fija (como una contraseña) que se envía en la petición (cabecera o parámetro), la forma más simple</li>
+<li><strong>OAuth 2.0</strong>: estándar para delegar acceso sin compartir contraseñas; el softbot obtiene un <strong>token</strong><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.887ex" role="img" focusable="false" viewBox="0 -833.9 436.6 833.9"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g></g></g></g></svg></mjx-container> de acceso tras un proceso de autorización</li>
+<li><strong>JWT</strong> (<em>JSON Web Token</em>): token autocontenido y firmado, muy usado para transmitir identidad y permisos de forma compacta. Se suele combinar con OAuth 2.0</li>
+</ul>
+<p>Un softbot en producción nunca debe llevar estas credenciales escritas directamente en el código.</p>
+<blockquote>
+<p><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.887ex" role="img" focusable="false" viewBox="0 -833.9 436.6 833.9"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g></g></g></g></svg></mjx-container>: Suele ser un archivo .json</p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-theme="etsisi" data-marpit-pagination="19" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Límites de uso: rate limiting y paginación</h1>
+<p>Casi ninguna API es de uso ilimitado:</p>
+<ul>
+<li><strong>Rate limiting</strong>: número máximo de peticiones permitidas en una ventana de tiempo; suele indicarse en cabeceras como <code>X-RateLimit-Remaining</code></li>
+<li><strong>Paginación</strong>: cuando una colección es muy grande, la API la devuelve en páginas (<code>?page=2&amp;per_page=50</code>) en lugar de todo de golpe</li>
+<li><strong>Cuotas</strong>: límites más amplios, por ejemplo mensuales, ligados a un plan de uso</li>
+</ul>
+<p>Un softbot bien diseñado <strong>respeta</strong> estos límites, tanto por corrección técnica como por buena convivencia con el servicio.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-theme="etsisi" data-marpit-pagination="20" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Comunicación en tiempo real: WebSockets y webhooks</h1>
+<p>No todo es petición-respuesta puntual:</p>
+<ul>
+<li><strong>WebSockets</strong>: conexión persistente y bidireccional entre cliente y servidor, útil cuando el softbot necesita recibir actualizaciones constantes (p. ej. temperatura en tiempo real)</li>
+<li><strong>Webhooks</strong>: en lugar de que el softbot pregunte constantemente (&quot;¿hay algo nuevo?&quot;), el servidor le <strong>avisa</strong> enviando una petición HTTP a una URL que el softbot expone, en el momento en que ocurre un evento<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.887ex" role="img" focusable="false" viewBox="0 -833.9 436.6 833.9"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g></g></g></g></svg></mjx-container></li>
+</ul>
+<blockquote>
+<p><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.887ex" role="img" focusable="false" viewBox="0 -833.9 436.6 833.9"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g></g></g></g></svg></mjx-container>: Esta idea será clave cuando hablemos de arquitecturas de softbot orientadas a eventos frente a sondeo periódico.</p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-class="section" data-theme="etsisi" class="section" data-marpit-pagination="21" data-marpit-pagination-total="96" style="--paginate:true;--class:section;--theme:etsisi;">
+<h1>Bloque 2</h1>
+<h2>Web scraping</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="etsisi" data-marpit-pagination="22" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Por qué scrapear si existen las APIs?</h1>
+<p>El <em>web scraping</em> es la técnica para <strong>extraer información de sitios web</strong> mediante software, navegando e interpretando el HTML como lo haría un humano con un navegador.</p>
+<p>Es la alternativa cuando:</p>
+<ul>
+<li>El sitio <strong>no ofrece una API</strong> pública</li>
+<li>La API existe pero es <strong>insuficiente</strong> (le faltan datos que sí están en la web)</li>
+<li>Se necesita <strong>verificar</strong> que lo que ve un usuario real coincide con lo que devuelve la API</li>
+</ul>
+<p>Se basa en dos procesos:</p>
+<ol>
+<li><strong>Navegación</strong> por los sitios web (procesos llamados <em>spiders</em> o <em>crawlers</em>)</li>
+<li><strong>Extracción</strong> de datos del contenido (<em>scraping</em> propiamente dicho)</li>
+</ol>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-theme="etsisi" data-marpit-pagination="23" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Inconvenientes del web scraping</h1>
+<p>Comparado con usar una API, el scraping:</p>
+<ul>
+<li>Es una técnica <strong>más costosa</strong> de desarrollar y mantener</li>
+<li>Genera <strong>más tráfico</strong> entre cliente y servidor (se descarga la página completa, no solo el dato)</li>
+<li>Es <strong>sensible a cambios</strong> en la estructura de las páginas (un rediseño puede romper el scraper)</li>
+<li>Obliga a respetar las <strong>condiciones de uso</strong> del sitio, sean o no legalmente vinculantes</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="etsisi" data-marpit-pagination="24" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Dominios de aplicación</h1>
+<ul>
+<li><strong>Automatización de negocio</strong>: evitar recopilar información manualmente de múltiples fuentes</li>
+<li><strong>Estudios de mercado</strong>: agregación de datos públicos</li>
+<li><strong>Generación de leads</strong>: listas de clientes potenciales</li>
+<li><strong>Seguimiento de precios</strong>: e.g. <a href="https://camelcamelcamel.com/">CamelCamelCamel</a> para precios en Amazon</li>
+<li><strong>Noticias y contenidos</strong>: agregadores</li>
+<li><strong>Monitorización de marca</strong>: qué se dice de una empresa en Internet</li>
+<li><strong>Mercado inmobiliario</strong>: qué se vende y a qué precio</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-theme="etsisi" data-marpit-pagination="25" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Estructura de una página web: HTML y el DOM</h1>
+<p>Para scrapear con criterio hay que entender qué se está leyendo:</p>
+<ul>
+<li><strong>HTML</strong>: lenguaje de marcado que define el contenido y la estructura de una página</li>
+<li><strong>DOM</strong> (<em>Document Object Model</em>): representación en forma de <strong>árbol</strong> de ese HTML una vez cargado, donde cada etiqueta es un nodo</li>
+<li><strong>CSS</strong>: además de dar estilo, sus <strong>selectores</strong> (clases, identificadores) son la forma más habitual de localizar un elemento concreto dentro del árbol</li>
+</ul>
+<pre><code class="language-html"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;producto&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p1&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Claveles<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;precio&quot;</span>&gt;</span>10.59€<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-theme="etsisi" data-marpit-pagination="26" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Estructura de una página web: HTML y el DOM</h1>
+<center>
+<p><img src="images/t4/HTML_DOM.png" alt="" style="width:800px;" /></p>
+</center>
+<blockquote>
+<p>Fuente: <a href="https://www.geeksforgeeks.org/html/javascript-html-dom/">https://www.geeksforgeeks.org/html/javascript-html-dom/</a></p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-theme="etsisi" data-marpit-pagination="27" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Localizar contenido: selectores CSS y XPath</h1>
+<p>Dos lenguajes de consulta para &quot;apuntar&quot; a un nodo concreto del DOM:</p>
+<ul>
+<li><strong>Selectores CSS</strong>: <code>.precio</code>, <code>#p1</code>, <code>div.producto &gt; span</code> — sintaxis familiar si ya conoces CSS</li>
+<li><strong>XPath</strong>: lenguaje de consulta más potente, desarrollado por el W3C como parte de la recomendación XSLT, que permite navegar el árbol con más precisión (W3C, 1999)</li>
+</ul>
+<pre><code class="language-text"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>//div[@class=&quot;producto&quot;]/span[@class=&quot;precio&quot;]/text()
+</span></span></foreignObject></svg></code></pre>
+<p>XPath permite seleccionar elementos por nombre, atributos y posición, admite operadores lógicos y aritméticos, y accede sin problema a estructuras muy anidadas.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-theme="etsisi" data-marpit-pagination="28" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Scraping estático vs. dinámico</h1>
+<ul>
+<li><strong>Contenido estático</strong>: todo el HTML relevante llega ya completo en la respuesta del servidor — basta con descargar y parsear</li>
+<li><strong>Contenido dinámico</strong>: la página se construye o completa <strong>en el navegador</strong>, ejecutando JavaScript después de la carga inicial</li>
+</ul>
+<p>Esta distinción es crucial porque determina qué herramienta necesitas:</p>
+<ul>
+<li>Estático → librerías HTTP + parseo de HTML (rápido y barato)</li>
+<li>Dinámico → un <strong>navegador real (o headless)</strong> que ejecute el JavaScript antes de poder leer el resultado (más lento y costoso)</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-class="section" data-theme="etsisi" class="section" data-marpit-pagination="29" data-marpit-pagination-total="96" style="--paginate:true;--class:section;--theme:etsisi;">
+<h1>Herramientas para scraping estático</h1>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-theme="etsisi" data-marpit-pagination="30" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>La biblioteca <code>urllib</code></h1>
+<p>Forma parte de la biblioteca estándar de Python, no requiere instalación.</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">from</span> urllib.request <span class="hljs-keyword">import</span> urlopen, Request
+
+request = Request(<span class="hljs-string">&#x27;https://www.python.org/&#x27;</span>)
+<span class="hljs-keyword">with</span> urlopen(request) <span class="hljs-keyword">as</span> response:
+    received_bytes = response.read()
+content = received_bytes.decode()
+</span></span></foreignObject></svg></code></pre>
+<p>Permite enviar parámetros por <code>GET</code> (codificándolos con <code>urlencode</code>), enviar datos por <code>POST</code>, subir ficheros y leer las cabeceras de la respuesta.</p>
+<ul>
+<li>Es funcional pero verbosa, por eso en la práctica se usa más <code>requests</code></li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-paginate="true" data-theme="etsisi" data-marpit-pagination="31" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Parámetros por <code>GET</code></h1>
+<p>En el ejemplo anterior, la URL no incluía ningún parámetro</p>
+<ul>
+<li>En el caso de una petición <code>GET</code>, estos se añaden a la URL</li>
+<li>Sin embargo, hay que tener cuidado con la codificación de los caracteres especiales</li>
+</ul>
+<p>Para ello, podemos usar la función <code>urlencode</code> de <code>urllib.parse</code></p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">from</span> urllib.parse <span class="hljs-keyword">import</span> urlencode
+
+params = urlencode({<span class="hljs-string">&#x27;q&#x27;</span>: <span class="hljs-string">&#x27;python&#x27;</span>})
+url = <span class="hljs-string">&#x27;https://www.google.com/search?&#x27;</span> + params
+<span class="hljs-built_in">print</span>(url)
+</span></span></foreignObject></svg></code></pre>
+<p>Así nos aseguramos de que todo carácter especial es codificado correctamente</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-paginate="true" data-theme="etsisi" data-marpit-pagination="32" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Datos por <code>POST</code></h1>
+<p>Una petición de tipo POST envía los parámetros en el cuerpo de la petición</p>
+<ul>
+<li>No tiene sentido mandar parámetros porque no tendremos acceso a la <i>query string</i></li>
+<li>POST es más flexible que GET, ya que permite enviar datos binarios (e.g. ficheros)</li>
+</ul>
+<p>Para enviar datos por POST, basta con crear la <i>request</i> con datos:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>data = urlencode({<span class="hljs-string">&#x27;key&#x27;</span>: <span class="hljs-string">&#x27;value&#x27;</span>}).encode()
+request = Request(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, data=data)
+<span class="hljs-keyword">with</span> urlopen(request) <span class="hljs-keyword">as</span> response:
+    <span class="hljs-built_in">print</span>(response.read().decode())
+</span></span></foreignObject></svg></code></pre>
+<p>Esto no funciona si el cuerpo de datos es vacío</p>
+<ul>
+<li>Se puede solucionar añadiendo el argumento <code>method='POST'</code> al crear la <i>request</i></li>
+<li>De hecho con este argumento se especifica el método de la petición</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="33" data-paginate="true" data-theme="etsisi" data-marpit-pagination="33" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Formularios y <code>POST</code></h1>
+<p>Los formularios HTML se envían por <code>POST</code> por defecto</p>
+<ul>
+<li>Cada campo del formulario se envía como un parámetro diferente</li>
+</ul>
+<p>Veamos los tipos más comunes:</p>
+<ul>
+<li><code>text</code>, <code>password</code>, <code>hidden</code>, <code>textarea</code>, <code>select</code>, <code>radio</code>: Se envía el <i>name</i>/<i>value</i> del campo</li>
+<li><code>checkbox</code>: Se envían tantos <i>name</i>/<i>value</i> como checkboxes estén marcados</li>
+</ul>
+<p>Los formularios se pueden enviar también por <code>GET</code></p>
+<ul>
+<li>En este caso, los parámetros se añaden a la URL</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="34" data-paginate="true" data-theme="etsisi" data-marpit-pagination="34" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Y si queremos enviar ficheros?</h1>
+<p>De hecho, es una de las características de <code>POST</code> frente a <code>GET</code></p>
+<ul>
+<li>Es similar al caso anterior, pero enviando el contenido de un fichero</li>
+<li>Es conveniente añadir ciertas cabeceras para indicar el tamaño y el tipo de contenido</li>
+</ul>
+<p>Por ejemplo, para enviar una imagen PNG:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">import</span> os
+
+image_path = <span class="hljs-string">&#x27;images/python.png&#x27;</span>
+image_size = os.path.getsize(image_path)
+image_data = <span class="hljs-built_in">open</span>(image_path, <span class="hljs-string">&#x27;rb&#x27;</span>)
+request = Request(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, data=image_data)
+request.add_header(<span class="hljs-string">&#x27;Content-Length&#x27;</span>, image_size)
+request.add_header(<span class="hljs-string">&#x27;Content-Type&#x27;</span>, <span class="hljs-string">&#x27;image/png&#x27;</span>)
+<span class="hljs-keyword">with</span> urlopen(request) <span class="hljs-keyword">as</span> response:
+    <span class="hljs-built_in">print</span>(response.read().decode())
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="35" data-paginate="true" data-theme="etsisi" data-marpit-pagination="35" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Cabeceras HTTP relevantes para un scraper</h1>
+<p>Estas cabeceras condicionan cómo nos &quot;ve&quot; el servidor:</p>
+<ul>
+<li><strong><code>Accept</code></strong>: qué formatos entiende el cliente (HTML, JSON...)</li>
+<li><strong><code>Accept-Encoding</code></strong>: qué compresión soporta (<code>gzip</code>, <code>br</code>...)</li>
+<li><strong><code>Accept-Language</code></strong>: idioma preferido</li>
+<li><strong><code>User-Agent</code></strong>: identifica el tipo de cliente (navegador, móvil...)<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.885ex" role="img" focusable="false" viewBox="0 -833.2 436.6 833.2"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"></path></g></g></g></g></svg></mjx-container></li>
+<li><strong><code>Referer</code></strong>: la URL desde la que se ha llegado, útil para simular un patrón de navegación humano<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.885ex" role="img" focusable="false" viewBox="0 -833.2 436.6 833.2"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"></path></g></g></g></g></svg></mjx-container></li>
+</ul>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>request.add_header(<span class="hljs-string">&#x27;User-Agent&#x27;</span>, <span class="hljs-string">&#x27;Mozilla/5.0 (X11; Ubuntu; Linux x86_64) ...&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+<p>Cuanto más se parezcan estas cabeceras a las de un navegador real, menos probable es que el servidor bloquee la petición.</p>
+<blockquote>
+<p><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.885ex" role="img" focusable="false" viewBox="0 -833.2 436.6 833.2"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"></path></g></g></g></g></svg></mjx-container>: Clave para no destacar como scraper</p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="36" data-paginate="true" data-theme="etsisi" data-marpit-pagination="36" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Cómo leemos las cabeceras de una respuesta?</h1>
+<p>Toda petición conlleva una respuesta con cabeceras y (a veces) datos</p>
+<ul>
+<li>La biblioteca <code>urllib</code> las comprime en un objeto <code>HTTPMessage</code></li>
+</ul>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>request = Request(<span class="hljs-string">&#x27;https://www.python.org/&#x27;</span>)
+<span class="hljs-keyword">with</span> urlopen(request) <span class="hljs-keyword">as</span> response:
+    <span class="hljs-built_in">print</span>(response.headers)
+</span></span></foreignObject></svg></code></pre>
+<p>Este objeto se comporta como un diccionario</p>
+<ul>
+<li>Con el método <code>get</code> podemos obtener el valor de la cabecera indicada</li>
+</ul>
+<p>Veamos algunas cabeceras útiles</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="37" data-paginate="true" data-theme="etsisi" data-marpit-pagination="37" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Cabecera <i>Accept</i></h1>
+<p>Indica al servidor web qué formato de datos entiende cliente</p>
+<ul>
+<li>Por ejemplo, si el cliente entiende HTML, JSON, XML, etc.</li>
+</ul>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>request = Request(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+request.add_header(<span class="hljs-string">&#x27;Accept&#x27;</span>, <span class="hljs-string">&#x27;application/json;q=0.9,*/*;q=0.8&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+<p>El factor de calidad <code>q</code> indica la preferencia del cliente</p>
+<ul>
+<li>Se utiliza en las cabeceras que aceptan varios valores</li>
+</ul>
+<p>Es importante que la cadena sea similar a la ofrecida por los navegadores</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="38" data-paginate="true" data-theme="etsisi" data-marpit-pagination="38" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Cabecera <i>Accept-Encoding</i></h1>
+<p>Notifica al servidor web qué algoritmo de compresión utilizar para gestionar la petición</p>
+<ul>
+<li>Por ejemplo, si el cliente entiende <code>gzip</code>, <code>deflate</code>, <code>br</code>, etc.</li>
+<li>Dicho de otro modo, si el cliente y el servidor pueden comprimir la información</li>
+</ul>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>request = Request(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+request.add_header(<span class="hljs-string">&#x27;Accept-Encoding&#x27;</span>, <span class="hljs-string">&#x27;gzip, deflate, br&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+<p>Esta cabecera es especialmente útil para reducir el tamaño de las respuestas</p>
+<ul>
+<li>Menos tiempo de espera y menos ancho de banda, win-win para cliente y servidor</li>
+</ul>
+<p>El <i>encoding</i> <code>br</code> (Brotli) se usa para identificar scrapers, pero <code>urllib</code> ya lo soporta</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="39" data-paginate="true" data-theme="etsisi" data-marpit-pagination="39" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Cabecera <i>Accept-Language</i></h1>
+<p>Indica al servidor qué idiomas prefiere el cliente</p>
+<ul>
+<li>Se puede especificar un único idioma o una lista de idiomas</li>
+<li>Entra en juego cuando los servidores web no pueden identificar el idioma preferido</li>
+</ul>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>request = Request(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+request.add_header(<span class="hljs-string">&#x27;Accept-Language&#x27;</span>, <span class="hljs-string">&#x27;en-US, en;q=0.9, es;q=0.8&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+<p>Es un factor más a la hora de detectar comportamientos no humanos</p>
+<ul>
+<li>Puede ser útil hacer que los lenguajes se ajusten a la ubicación IP del cliente</li>
+<li>También es útil ajustar los valores de <code>q</code> para no destacar frente al resto de tráfico</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="40" data-paginate="true" data-theme="etsisi" data-marpit-pagination="40" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Cabecera <i>User-Agent</i></h1>
+<p>El servidor utiliza esta información para identificar y adaptar el contenido al cliente</p>
+<ul>
+<li>Por ejemplo, si el cliente es un navegador web, un teléfono móvil, un reproductor multimedia, etc.</li>
+</ul>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>request = Request(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+request.add_header(<span class="hljs-string">&#x27;User-Agent&#x27;</span>, <span class="hljs-string">&#x27;Mozilla/5.0 (X11; Ubuntu; Linux x86_64 ...&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+<p>Suelen seguir el formato:</p>
+<pre><code class="language-text"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>(&lt;navegador&gt;) (&lt;sistema&gt;) &lt;plataforma&gt; (&lt;detalles plataforma&gt;) &lt;extensiones&gt;
+</span></span></foreignObject></svg></code></pre>
+<p>Es importante porque ayuda a enmascarar el scraper como un navegador web</p>
+<ul>
+<li>Si el agente de usuario está mal formado, lo más normal es que el servidor lo bloquee</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="41" data-paginate="true" data-theme="etsisi" data-marpit-pagination="41" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Cabecera <i>Referer</i></h1>
+<p>Indica la URL de la página desde la que se ha hecho la petición</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>request = Request(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+request.add_header(<span class="hljs-string">&#x27;Referer&#x27;</span>, <span class="hljs-string">&#x27;https://www.google.com/&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+<p>Esta cabecera es importante para identificar patrones de uso en usuarios</p>
+<ul>
+<li>Y los usuarios no suelen entrar en páginas web de forma aleatoria</li>
+<li>Suelen venir de buscadores web, redes sociales, etc.</li>
+</ul>
+<p>Es interesante especificar esta cabecera para que el agente parezca más &quot;humano&quot;</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="42" data-paginate="true" data-theme="etsisi" data-marpit-pagination="42" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>La biblioteca <code>requests</code></h1>
+<p>Simplifica enormemente el trabajo frente a <code>urllib</code>:</p>
+<ul>
+<li>Gestión sencilla de cookies y sesiones</li>
+<li>Codificación automática de contenido y de URLs internacionalizadas</li>
+<li>Soporte simple para proxies, certificados SSL y streaming</li>
+<li>Conexiones persistentes (<em>keep-alive</em>) automáticas</li>
+</ul>
+<pre><code><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>bash
+pip install requests
+</span></span></foreignObject></svg></code></pre>
+<pre><code><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>python
+import requests
+response = requests.get('https://httpbin.org/anything', params={'p1': 'v1'})
+response.raise_for_status()
+datos = response.json()
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="43" data-paginate="true" data-theme="etsisi" data-marpit-pagination="43" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Cómo realizo una petición HTTP?</h1>
+<p>Tan sencillo como usar la función <code>get</code> de la biblioteca:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>response = requests.get(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+<p>De hecho, cada método tiene su propia función:</p>
+<ul>
+<li><code>get()</code>, <code>post()</code>, <code>put()</code>, <code>patch()</code>, <code>delete()</code>, <code>head()</code>, <code>options()</code></li>
+</ul>
+<p>Enviar parámetros también es sencillo, basta con usar el diccionario <code>params</code>:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>response = requests.get(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, params={<span class="hljs-string">&#x27;p1&#x27;</span>:<span class="hljs-string">&#x27;v1&#x27;</span>,<span class="hljs-string">&#x27;p2&#x27;</span>:<span class="hljs-string">&#x27;v2&#x27;</span>})
+</span></span></foreignObject></svg></code></pre>
+<p>Y establecer un tiempo máximo de respuesta con el parámetro <code>timeout</code>:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>response = requests.get(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, timeout=<span class="hljs-number">5</span>)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="44" data-paginate="true" data-theme="etsisi" data-marpit-pagination="44" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Envío de datos en peticiones POST/PUT/PATCH</h1>
+<p>En este caso, habría que utilizar el parámetro <code>data</code>:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>response = requests.post(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, data={
+  <span class="hljs-string">&#x27;param1&#x27;</span>: <span class="hljs-string">&#x27;val1&#x27;</span>,
+  <span class="hljs-string">&#x27;param2&#x27;</span>: <span class="hljs-string">&#x27;val2&#x27;</span>
+})
+response.text
+</span></span></foreignObject></svg></code></pre>
+<p>No es necesario codificar los datos, la biblioteca lo hace por nosotros</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="45" data-paginate="true" data-theme="etsisi" data-marpit-pagination="45" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Y si necesitamos especificar el tipo de contenido?</h1>
+<p>En ese caso jugamos con las cabeceras:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>response = requests.post(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, data={
+    <span class="hljs-string">&#x27;param1&#x27;</span>: <span class="hljs-string">&#x27;val1&#x27;</span>,
+    <span class="hljs-string">&#x27;param2&#x27;</span>: <span class="hljs-string">&#x27;val2&#x27;</span>
+}, headers={<span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;text/xml&#x27;</span>})
+response.text
+</span></span></foreignObject></svg></code></pre>
+<p>¡E incluso con los datos!</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>response = requests.post(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>,
+    data=<span class="hljs-string">&#x27;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;soap:Envelope...&#x27;</span>,
+    headers={<span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;text/xml&#x27;</span>})
+response.text
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="46" data-paginate="true" data-theme="etsisi" data-marpit-pagination="46" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Y si necesitamos enviar un fichero?</h1>
+<p>Pues nada, para eso tenemos el parámetro <code>files</code>:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>response = requests.post(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, files={
+  <span class="hljs-string">&#x27;file1&#x27;</span>: <span class="hljs-built_in">open</span>(<span class="hljs-string">&#x27;file1.txt&#x27;</span>, <span class="hljs-string">&#x27;rb&#x27;</span>),
+  <span class="hljs-string">&#x27;file2&#x27;</span>: <span class="hljs-built_in">open</span>(<span class="hljs-string">&#x27;file2.txt&#x27;</span>, <span class="hljs-string">&#x27;rb&#x27;</span>)
+})
+</span></span></foreignObject></svg></code></pre>
+<p>Aunque también podemos especificar explícitamente el nombre y tipo del fichero:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>files = {<span class="hljs-string">&#x27;f1&#x27;</span>: (<span class="hljs-string">&#x27;cosa.pdf&#x27;</span>, <span class="hljs-built_in">open</span>(<span class="hljs-string">&#x27;algo.pdf&#x27;</span>, <span class="hljs-string">&#x27;rb&#x27;</span>), <span class="hljs-string">&#x27;application/pdf&#x27;</span>)}
+response = requests.post(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, files=files)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="47" data-paginate="true" data-theme="etsisi" data-marpit-pagination="47" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Obteniendo información de la respuesta</h1>
+<p>El objeto de respuesta tiene muchos miembros interesantes, como lo son:</p>
+<ul>
+<li><code>status_code</code>: Código de estado HTTP</li>
+<li><code>headers</code>: Diccionario con las cabeceras de la respuesta</li>
+<li><code>cookies</code>: Diccionario con las cookies de la respuesta</li>
+<li><code>content</code>: Contenido de la respuesta</li>
+<li><code>encoding</code>: Codificación de la respuesta (se puede establecer)</li>
+<li><code>text</code>: Contenido de la respuesta en formato texto (decodificado)</li>
+<li><code>history</code>: Información de todas las redirecciones que han ocurrido
+<ul>
+<li>Aunque se puede especificar <code>allow_redirects = False</code> para evitar redirecciones</li>
+</ul>
+</li>
+<li><code>json()</code>: Contenido de la respuesta en formato JSON</li>
+<li><code>raise_for_status()</code>: Lanza una excepción si el código de estado no es 200</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="48" data-paginate="true" data-theme="etsisi" data-marpit-pagination="48" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Cómo se pueden especifican las cabeceras?</h1>
+<p>Cualquier método de petición acepta un parámetro <code>headers</code>:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>response = requests.get(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, headers={
+    <span class="hljs-string">&#x27;Accept&#x27;</span>: <span class="hljs-string">&#x27;application/json;q=0.9,*/*;q=0.8&#x27;</span>,
+    <span class="hljs-string">&#x27;Accept-Encoding&#x27;</span>: <span class="hljs-string">&#x27;gzip, deflate&#x27;</span>,
+    <span class="hljs-string">&#x27;Accept-Language&#x27;</span>: <span class="hljs-string">&#x27;en-US, en;q=0.9, es;q=0.8&#x27;</span>
+})
+response.headers
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="49" data-paginate="true" data-theme="etsisi" data-marpit-pagination="49" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Cómo enviar <em>cookies</em> en una petición?</h1>
+<p>Aunque se puede perfectamente con <code>urllib</code>, con <code>requests</code> es mucho más sencillo:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>jar = requests.cookies.RequestsCookieJar()
+jar.<span class="hljs-built_in">set</span>(<span class="hljs-string">&#x27;cookie1&#x27;</span>, <span class="hljs-string">&#x27;v1&#x27;</span>, domain=<span class="hljs-string">&#x27;httpbin.org&#x27;</span>, path=<span class="hljs-string">&#x27;/&#x27;</span>)
+jar.<span class="hljs-built_in">set</span>(<span class="hljs-string">&#x27;cookie2&#x27;</span>, <span class="hljs-string">&#x27;v2&#x27;</span>, domain=<span class="hljs-string">&#x27;httpbin.org&#x27;</span>, path=<span class="hljs-string">&#x27;/anything&#x27;</span>)
+response = requests.get(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, cookies=jar)
+response.text
+</span></span></foreignObject></svg></code></pre>
+<blockquote>
+<p><sup>5</sup> De hecho, trabajar con el objeto <code>CookieJar</code> de <code>urllib</code> es bastante pesado, por eso ni lo comentamos</p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="50" data-paginate="true" data-theme="etsisi" data-marpit-pagination="50" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Cómo mantener sesiones?</h1>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>session = requests.Session()
+session.get(<span class="hljs-string">&#x27;https://httpbin.org/cookies/set?cookie1=val1&#x27;</span>)
+session.get(<span class="hljs-string">&#x27;https://httpbin.org/cookies/set?cookie2=val2&#x27;</span>)
+response = session.get(<span class="hljs-string">&#x27;https://httpbin.org/cookies&#x27;</span>)
+response.text
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="51" data-paginate="true" data-theme="etsisi" data-marpit-pagination="51" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Autenticación</h1>
+<p>La biblioteca permite autenticarse con varios métodos:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>auth = HTTPBasicAuth(<span class="hljs-string">&#x27;user&#x27;</span>, <span class="hljs-string">&#x27;passwd&#x27;</span>)  <span class="hljs-comment"># HTTPDigestAuth, HTTPProxyAuth, ...</span>
+<span class="hljs-comment"># auth = </span>
+response = requests.get(<span class="hljs-string">&#x27;https://httpbin.org/hidden-basic-auth/user/passwd&#x27;</span>, auth=auth)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="52" data-paginate="true" data-theme="etsisi" data-marpit-pagination="52" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Cómo podemos usar <em>proxies</em>?</h1>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>proxies={<span class="hljs-string">&#x27;http&#x27;</span>: <span class="hljs-string">&#x27;http://ip:puerto&#x27;</span>, <span class="hljs-string">&#x27;https&#x27;</span>: <span class="hljs-string">&#x27;https://ip:puerto})
+requests.get(&#x27;</span>https://httpbin.org/anything<span class="hljs-string">&#x27;, proxies=proxies)
+</span></span></span></foreignObject></svg></code></pre>
+<p>Para mantenerlos en una sesión, se puede hacer de la siguiente forma:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>proxies = {<span class="hljs-string">&#x27;http&#x27;</span>: <span class="hljs-string">&#x27;http://ip:puerto&#x27;</span>, <span class="hljs-string">&#x27;https&#x27;</span>: <span class="hljs-string">&#x27;https://ip:puerto&#x27;</span>}
+session = requests.Session()
+session.proxies.update(proxies)
+session.get(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="53" data-paginate="true" data-theme="etsisi" data-marpit-pagination="53" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1><i>BONUS TRACK</i>: Peticiones a través de <a href="https://www.torproject.org/">Tor</a></h1>
+<p>Podemos usar los proxies configurados para navegar a través de Tor:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>proxies = {
+  <span class="hljs-string">&#x27;http&#x27;</span>: <span class="hljs-string">&#x27;socks5://127.0.0.1:9050&#x27;</span>,
+  <span class="hljs-string">&#x27;https&#x27;</span>: <span class="hljs-string">&#x27;socks5://127.0.0.1:9050&#x27;</span>
+}
+requests.get(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>, proxies=proxies)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="54" data-paginate="true" data-theme="etsisi" data-marpit-pagination="54" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Extrayendo información: expresiones regulares</h1>
+<p>Mecanismo compacto para definir patrones de texto que queremos localizar o extraer.</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">import</span> re
+texto = <span class="hljs-string">&#x27;ababcababcab&#x27;</span>
+patron = <span class="hljs-string">&#x27;a(.*?)c&#x27;</span>  <span class="hljs-comment"># el &#x27;?&#x27; hace el encaje &quot;no voraz&quot;</span>
+<span class="hljs-keyword">if</span> m := re.search(patron, texto):
+    <span class="hljs-built_in">print</span>(m.group(<span class="hljs-number">1</span>))
+</span></span></foreignObject></svg></code></pre>
+<ul>
+<li><code>re.findall(patron, texto)</code> devuelve <strong>todas</strong> las coincidencias</li>
+<li>Flags útiles: <code>re.DOTALL</code>, <code>re.MULTILINE</code>, <code>re.IGNORECASE</code></li>
+<li>Si se va a reutilizar mucho, conviene compilar la expresión: <code>re.compile(patron)</code></li>
+<li>Herramientas online como <a href="https://regex101.com">regex101.com</a> ayudan a depurar patrones complejos</li>
+</ul>
+<p><strong><img class="emoji" draggable="false" alt="⚠️" src="https://twemoji.maxcdn.com/2/svg/26a0.svg" data-marp-twemoji=""/> Aviso importante</strong>: las expresiones regulares son frágiles ante HTML real (anidamiento, atributos en cualquier orden). Úsalas para texto simple, no para &quot;parsear&quot; HTML completo — para eso están XPath y los selectores CSS.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="55" data-paginate="true" data-theme="etsisi" data-marpit-pagination="55" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Qué pasa si buscamos muchos patrones?</h1>
+<p>Pues que usaremos <code>findall</code> en lugar de <code>search</code></p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>texto = <span class="hljs-string">&#x27;ababcababcab&#x27;</span>
+patron = <span class="hljs-string">&#x27;a(.*?)c&#x27;</span>
+<span class="hljs-built_in">print</span>(re.findall(patron, texto))
+</span></span></foreignObject></svg></code></pre>
+<p>En lugar de un objeto <code>match</code> nos devuelve una lista de cadenas</p>
+<ul>
+<li>Hay <i>flags</i> que vienen bien porque modifican el comporamiento de los metacaracteres:
+<ul>
+<li><code>re.DOTALL</code>: <code>.</code> coincide con cualquier carácter, incluido el salto de línea <code>\n</code></li>
+<li><code>re.MULTILINE</code>: <code>^</code> coincidirá con el comienzo de línea y <code>$</code> con el final de línea</li>
+<li><code>re.IGNORECASE</code>: Hace que las expresiones regulares sean insensibles a mayúsculas y minúsculas</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="56" data-paginate="true" data-theme="etsisi" data-marpit-pagination="56" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Ganando eficiencia con expresiones regulares</h1>
+<p>Las expresiones regulares se compilan para ejecutarse sobre un texto</p>
+<ul>
+<li>Cada vez que usamos uno de sus métodos (e.g. <code>search</code>, <code>findall</code>, ...) compilamos la expresión</li>
+</ul>
+<p>Es recomendable compilar una expresión previamente si la vamos a usar mucho</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>expr = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">&#x27;a(.*?)c&#x27;</span>)
+expr.search(<span class="hljs-string">&#x27;ababcababcab&#x27;</span>)
+expr.findall(<span class="hljs-string">&#x27;ababcababcab&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="57" data-paginate="true" data-theme="etsisi" data-marpit-pagination="57" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Algunos consejos</h1>
+<p>Para extraer varios valores es muy cómodo dividir la cadena de la expresión en trozos</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>xtr = <span class="hljs-string">&#x27;.*?&lt;a href=“(.*?)&quot;&#x27;</span> <span class="hljs-comment"># url</span>
+xtr += <span class="hljs-string">&#x27;.*?&lt;td&gt;(.*?)&lt;/td&gt;&#x27;</span> <span class="hljs-comment"># incidencia</span>
+</span></span></foreignObject></svg></code></pre>
+<p>Hay herramientas online que ayudan a explicar los patrones que necesitamos</p>
+<ul>
+<li>&lt;<a href="http://www.regex101.com">www.regex101.com</a>&gt;</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="58" data-paginate="true" data-theme="etsisi" data-marpit-pagination="58" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1><code>BeautifulSoup</code> y selectores CSS</h1>
+<p><code>BeautifulSoup</code> es la biblioteca más popular para parsear HTML de forma tolerante a errores, usando selectores CSS de forma muy legible.</p>
+<pre><code class="language-bash"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>pip install beautifulsoup4
+</span></span></foreignObject></svg></code></pre>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">import</span> requests
+<span class="hljs-keyword">from</span> bs4 <span class="hljs-keyword">import</span> BeautifulSoup
+
+page = requests.get(<span class="hljs-string">&#x27;https://httpbin.org&#x27;</span>)
+soup = BeautifulSoup(page.content, <span class="hljs-string">&#x27;html.parser&#x27;</span>)
+
+titulo = soup.select_one(<span class="hljs-string">&#x27;title&#x27;</span>).text
+enlaces = [a[<span class="hljs-string">&#x27;href&#x27;</span>] <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> soup.select(<span class="hljs-string">&#x27;a[href]&#x27;</span>)]
+</span></span></foreignObject></svg></code></pre>
+<p>Es la opción recomendada cuando el HTML no está perfectamente formado</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="59" data-paginate="true" data-theme="etsisi" data-marpit-pagination="59" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Extrayendo información: XPath con <code>lxml</code></h1>
+<p>Cuando se necesita más precisión o rendimiento, <code>lxml</code> junto con XPath es una alternativa muy potente.</p>
+<pre><code class="language-bash"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>pip install lxml
+</span></span></foreignObject></svg></code></pre>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">import</span> requests
+<span class="hljs-keyword">from</span> lxml <span class="hljs-keyword">import</span> html
+
+page = requests.get(<span class="hljs-string">&#x27;https://httpbin.org&#x27;</span>)
+tree = html.fromstring(page.content)
+titulo = tree.xpath(<span class="hljs-string">&#x27;//title/text()&#x27;</span>)
+
+<span class="hljs-comment"># Ejemplo: títulos de noticias de un portal</span>
+page = requests.get(<span class="hljs-string">&#x27;https://www.bbc.com/news&#x27;</span>)
+tree = html.fromstring(page.content)
+noticias = tree.xpath(<span class="hljs-string">&#x27;//a[@class=&quot;gs-c-block-link__overlay-link&quot;]/text()&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="60" data-paginate="true" data-theme="etsisi" data-marpit-pagination="60" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>El framework Scrapy</h1>
+<p>Cuando el proyecto crece (miles de páginas, varios sitios, necesidad de programar reintentos y exportación), conviene un framework dedicado en lugar de scripts sueltos.</p>
+<p><strong>Scrapy</strong> organiza el scraping en torno a tres conceptos:</p>
+<ul>
+<li><strong>Spiders</strong>: definen cómo navegar un sitio y qué datos extraer de cada página</li>
+<li><strong>Pipelines</strong>: procesan y almacenan los datos extraídos (limpieza, validación, guardado en base de datos)</li>
+<li><strong>Middlewares</strong>: interceptan peticiones/respuestas para añadir comportamiento transversal (proxies, reintentos, rotación de <em>user-agent</em>)</li>
+</ul>
+<p>Incluye de serie gestión de concurrencia, colas de peticiones y respeto configurable de <code>robots.txt</code> — todo lo que en los ejemplos anteriores tendríamos que programar a mano.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="61" data-paginate="true" data-theme="etsisi" data-marpit-pagination="61" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>El framework Scrapy</h1>
+<center>
+<p><img src="images/t4/Scrapy_Architecture.png" alt="" style="width:700px;" /></p>
+</center>
+<blockquote>
+<p>Fuente: <a href="https://docs.scrapy.org/en/0.22/topics/architecture.html">https://docs.scrapy.org/en/0.22/topics/architecture.html</a></p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="62" data-paginate="true" data-class="section" data-theme="etsisi" class="section" data-marpit-pagination="62" data-marpit-pagination-total="96" style="--paginate:true;--class:section;--theme:etsisi;">
+<h1>Herramientas para scraping dinámico</h1>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="63" data-paginate="true" data-theme="etsisi" data-marpit-pagination="63" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Por qué necesitamos un navegador?</h1>
+<p>Cuando el contenido se genera con JavaScript <strong>después</strong> de la carga inicial, descargar el HTML crudo no sirve: hay que <strong>ejecutar</strong> la página como lo haría un navegador.</p>
+<p>Para esto existen los <strong>navegadores headless</strong>: un navegador real, pero sin interfaz gráfica, controlado por código.</p>
+<ul>
+<li>Es de las pocas formas fiables de interpretar código del lado del cliente dentro de un softbot</li>
+<li>Es más lento y consume más recursos que las técnicas anteriores</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="64" data-paginate="true" data-theme="etsisi" data-marpit-pagination="64" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>La biblioteca <code>selenium</code></h1>
+<p>Nació como entorno de pruebas para aplicaciones web, pero hoy se usa ampliamente como herramienta de scraping dinámico.</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">from</span> selenium <span class="hljs-keyword">import</span> webdriver
+<span class="hljs-keyword">from</span> selenium.webdriver.common.by <span class="hljs-keyword">import</span> By
+
+driver = webdriver.Firefox()
+driver.get(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+
+elemento = driver.find_element(By.ID, <span class="hljs-string">&#x27;id&#x27;</span>)
+elemento = driver.find_element(By.CSS_SELECTOR, <span class="hljs-string">&#x27;selector&#x27;</span>)
+elemento = driver.find_element(By.XPATH, <span class="hljs-string">&#x27;//etiqueta[@atributo=&quot;valor&quot;]&#x27;</span>)
+</span></span></foreignObject></svg></code></pre>
+<ul>
+<li><code>find_element</code>: primer elemento que cumple el criterio</li>
+<li><code>find_elements</code>: lista de todos los elementos que lo cumplen</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="65" data-paginate="true" data-theme="etsisi" data-marpit-pagination="65" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Interactuar con la página</h1>
+<p>Al emular un navegador real, podemos reproducir cualquier acción humana:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap>boton.click()
+campo_texto.send_keys(<span class="hljs-string">&#x27;texto&#x27;</span>)
+formulario.submit()
+</span></span></foreignObject></svg></code></pre>
+<p>Y esperar a que ocurran cosas de forma explícita, en lugar de usar pausas fijas:</p>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">from</span> selenium.webdriver.support.ui <span class="hljs-keyword">import</span> WebDriverWait
+<span class="hljs-keyword">from</span> selenium.webdriver.support <span class="hljs-keyword">import</span> expected_conditions <span class="hljs-keyword">as</span> EC
+
+elemento = WebDriverWait(driver, <span class="hljs-number">10</span>).until(
+    EC.presence_of_element_located((By.ID, <span class="hljs-string">&#x27;id&#x27;</span>))
+)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="66" data-paginate="true" data-theme="etsisi" data-marpit-pagination="66" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1><code>Playwright</code> como alternativa</h1>
+<p><strong>Selenium</strong> sigue siendo el más veterano y extendido, pero <strong>Playwright</strong> (Microsoft) se ha consolidado como alternativa moderna con ventajas notables:</p>
+<ul>
+<li>Espera automática de elementos (menos necesidad de <code>WebDriverWait</code> manual)</li>
+<li>API más consistente entre Chromium, Firefox y WebKit</li>
+<li>Mejor soporte nativo para interceptar peticiones de red y depurar</li>
+</ul>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">from</span> playwright.sync_api <span class="hljs-keyword">import</span> sync_playwright
+
+<span class="hljs-keyword">with</span> sync_playwright() <span class="hljs-keyword">as</span> p:
+    browser = p.chromium.launch(headless=<span class="hljs-literal">True</span>)
+    page = browser.new_page()
+    page.goto(<span class="hljs-string">&#x27;https://httpbin.org/anything&#x27;</span>)
+    enlaces = [a.get_attribute(<span class="hljs-string">&#x27;href&#x27;</span>) <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> page.query_selector_all(<span class="hljs-string">&#x27;a&#x27;</span>)]
+</span></span></foreignObject></svg></code></pre>
+<p>Para proyectos nuevos en 2026, Playwright es una opción interesante</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="67" data-paginate="true" data-theme="etsisi" data-marpit-pagination="67" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Extracción asistida por IA</h1>
+<p>Una tendencia reciente es usar un <strong>LLM</strong> para interpretar el contenido de una página en lugar de escribir selectores CSS/XPath frágiles a mano:</p>
+<ul>
+<li>El HTML (o una versión simplificada) se pasa al modelo junto con una instrucción de qué extraer</li>
+<li>Es especialmente útil frente a páginas que cambian de estructura con frecuencia, o con contenido semi-estructurado (opiniones, descripciones libres)</li>
+<li>Servicios especializados combinan esta idea con infraestructura de scraping (proxies rotativos, renderizado JS, resolución de CAPTCHAs) empaquetada como API</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="68" data-paginate="true" data-theme="etsisi" data-marpit-pagination="68" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Buenas prácticas técnicas</h1>
+<p>Un scraper bien construido:</p>
+<ul>
+<li>Respeta un <strong>intervalo entre peticiones</strong> (rate limiting propio), a ser posible con variación aleatoria</li>
+<li>Usa un <strong>user-agent realista y actualizado</strong></li>
+<li>Maneja <strong>errores de red y reintentos</strong> con criterio (no reintentar infinitamente, usar <em>backoff</em> progresivo)</li>
+<li><strong>Cachea</strong> lo que ya ha descargado para no repetir trabajo innecesario</li>
+<li>Usa <strong>API cuando existe</strong>, y reserva el scraping para lo que realmente lo necesita</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="69" data-paginate="true" data-theme="etsisi" data-marpit-pagination="69" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Mecanismos anti-scraping</h1>
+<p>Es lógico que algunos sitios protejan sus datos. Ninguna medida es infalible, casi todo comportamiento de navegador es replicable, pero sí dificultan la tarea:</p>
+<ul>
+<li><strong>Análisis de comportamiento</strong>: detectar patrones no humanos (velocidad, regularidad de clics)</li>
+<li><strong>Bloqueo de IP</strong>: bloquear direcciones que acceden con demasiada frecuencia</li>
+<li><strong>CAPTCHA</strong>: <em>Completely Automated Public Turing test to tell Computers and Humans Apart</em></li>
+<li><strong><code>robots.txt</code></strong>: fichero que indica qué rutas no deberían visitar los robots</li>
+<li><strong>HoneyPot</strong>: enlaces trampa invisibles para humanos pero visibles para un scraper poco cuidadoso</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="70" data-paginate="true" data-theme="etsisi" data-marpit-pagination="70" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Técnicas (legítimas) para evitar bloqueos</h1>
+<ul>
+<li><strong>Rotación de user-agent</strong> entre sesiones (manteniéndolo fijo dentro de una misma sesión)</li>
+<li><strong>Intervalos aleatorios</strong> entre peticiones, proporcionales al volumen de contenido pedido</li>
+<li><strong>User-agents actualizados</strong></li>
+<li><strong>Proxies</strong> para distribuir la carga entre varias IPs</li>
+<li><strong>Navegadores headless</strong> cuando la interpretación de JavaScript es imprescindible</li>
+<li><strong>Evitar honeypots</strong>: no seguir enlaces ocultos o sin sentido visual</li>
+<li><strong>Respetar <code>robots.txt</code></strong></li>
+<li><strong>Usar la API oficial</strong> cuando exista, en lugar de scrapear</li>
+<li>Ordenar las cabeceras de forma similar a como lo hace un navegador real</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="71" data-paginate="true" data-theme="etsisi" data-marpit-pagination="71" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1><code>robots.txt</code> y los nuevos estándares para la era de la IA</h1>
+<p><code>robots.txt</code> (estandarizado como RFC 9309) es una <strong>petición voluntaria</strong> que los rastreadores de buena fe respetan<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.904ex" role="img" focusable="false" viewBox="0 -841.7 436.6 841.7"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g></g></g></g></svg></mjx-container>, el cumplimiento real ocurre a nivel de servidor o CDN.</p>
+<p>Últimamente han surgido señales adicionales pensadas específicamente para agentes de IA:</p>
+<ul>
+<li>Diferenciación entre rastreadores de <strong>búsqueda</strong> (e.g. <code>OAI-SearchBot</code>) y de <strong>entrenamiento</strong> (e.g. <code>GPTBot</code>, <code>Google-Extended</code>), que un sitio puede permitir o bloquear por separado</li>
+<li>Propuestas de <strong><code>ai.txt</code> / <code>llms.txt</code></strong>, pensadas para expresar matices que <code>robots.txt</code> no puede (por ejemplo, &quot;indexa esto, pero no lo uses para entrenar un modelo&quot;)</li>
+</ul>
+<blockquote>
+<p><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0" xmlns="http://www.w3.org/2000/svg" width="0.988ex" height="1.904ex" role="img" focusable="false" viewBox="0 -841.7 436.6 841.7"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"></g><g data-mml-node="mn" transform="translate(33,363) scale(0.707)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g></g></g></g></svg></mjx-container>: No tiene fuerza legal por sí mismo y no bloquea el acceso técnicamente</p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="72" data-paginate="true" data-theme="etsisi" data-marpit-pagination="72" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>¿Es legal el web scraping?</h1>
+<p>Sigue moviéndose en una zona intermedia entre lo permitido y lo prohibido, y depende mucho del contexto:</p>
+<ul>
+<li>El scraping de páginas <strong>públicas</strong>, en sí mismo, generalmente no se considera un acceso no autorizado</li>
+<li>Pero <strong>las condiciones de uso que se aceptan</strong> (por ejemplo, al crear una cuenta) sí pueden ser exigibles por contrato, aunque los datos scrapeados sean públicos</li>
+<li>El tratamiento de <strong>datos personales</strong> añade otra capa: en la Unión Europea, el RGPD aplica independientemente de que el dato esté &quot;públicamente accesible&quot;</li>
+<li>En España, la Ley de Servicios de la Sociedad de la Información (LSSI-CE) no prohíbe explícitamente el web scraping</li>
+</ul>
+<blockquote>
+<p><em>I am not a lawyer</em> (IANAL), esto es una introducción para orientarte, no asesoramiento legal.</p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="73" data-paginate="true" data-theme="etsisi" data-marpit-pagination="73" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Jurisprudencia y marco 2026</h1>
+<p>Dos referencias que conviene conocer:</p>
+<ul>
+<li><strong>hiQ Labs v. LinkedIn</strong>: hiQ scrapeaba perfiles públicos de LinkedIn con fines de analítica de RRHH. El Noveno Circuito de EE. UU. resolvió (2022) que scrapear páginas públicas <strong>no</strong> constituye un acceso no autorizado bajo la CFAA, pero el caso terminó con hiQ reconociendo haber <strong>incumplido los términos de servicio</strong> que sí había aceptado. La lección de doble filo: scrapear lo público no es &quot;hackear&quot;, pero los contratos que aceptas sí son exigibles</li>
+<li><strong>Reglamento de IA de la UE (EU AI Act)</strong>: desde 2026 exige a los proveedores de IA de propósito general documentar las fuentes de sus datos de entrenamiento y respetar las señales de exclusión de minería de texto y datos (<em>TDM opt-out</em>)</li>
+</ul>
+<p>En 2026, la tendencia regulatoria es clara: pasar del &quot;salvaje oeste&quot; de la extracción de datos a exigir <strong>trazabilidad y base legal documentada</strong>, especialmente en la UE.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="74" data-paginate="true" data-theme="etsisi" data-marpit-pagination="74" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>El nuevo panorama: agentes de IA frente a plataformas</h1>
+<p>Antes de 2024, el acceso automatizado a la web se regulaba de facto mediante dos mecanismos: la adhesión voluntaria a <code>robots.txt</code>, y técnicas de identificación de clientes automatizados</p>
+<p>Con la llegada de agentes de IA que navegan y actúan de forma autónoma a gran escala, ese equilibrio se ha vuelto inestable, hay quien lo describe como una auténtica <strong>carrera armamentística</strong> entre plataformas y proveedores de agentes, apoyada todavía en precedentes legales pensados para el scraping tradicional, no para agentes autónomos. Esto está impulsando propuestas de una <strong>nueva infraestructura normativa</strong> específica para lo que ya se conoce como la <em>web agéntica</em>.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="75" data-paginate="true" data-class="section" data-theme="etsisi" class="section" data-marpit-pagination="75" data-marpit-pagination-total="96" style="--paginate:true;--class:section;--theme:etsisi;">
+<h1>Bloque 3</h1>
+<h2>Softbots</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="76" data-paginate="true" data-theme="etsisi" data-marpit-pagination="76" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Recordatorio: ¿qué es un softbot?</h1>
+<p>Un <strong>softbot</strong> es un robot software que actúa en nombre de un usuario o proceso, usado para automatizar tareas repetitivas y tediosas.</p>
+<p>Con todo lo visto, podemos concretarlo mucho más:</p>
+<ul>
+<li>Su <strong>percepción</strong> del entorno ocurre a través de servicios web (APIs) o de web scraping</li>
+<li>Su <strong>acción</strong> sobre el entorno ocurre también a través de esos mismos canales: llamadas a una API, envío de formularios, clics en una interfaz</li>
+<li>Su <strong>arquitectura interna</strong> (reactiva, deliberativa, híbrida, BDI, basada en LLM...) decide qué hacer con lo percibido</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="77" data-paginate="true" data-theme="etsisi" data-marpit-pagination="77" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Softbot</h1>
+<center>
+<p><img src="images/t4/AgentEnvironment_Softbot.png" alt="" style="width:1000px;" /></p>
+</center>
+<blockquote>
+<p>Fuente (editada): <a href="https://www.researchgate.net/publication/201018712_Towards_a_Unified_View_of_the_Environments_within_Multi-Agent_Systems">https://www.researchgate.net/publication/201018712_Towards_a_Unified_View_of_the_Environments_within_Multi-Agent_Systems</a></p>
+</blockquote>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="78" data-paginate="true" data-theme="etsisi" data-marpit-pagination="78" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Ciclo de vida típico de un softbot</h1>
+<ol>
+<li><strong>Inicialización</strong>: carga de configuración, credenciales, estado previo si existe</li>
+<li><strong>Percepción</strong>: consulta a una API, scraping de una o varias páginas</li>
+<li><strong>Decisión</strong>: procesamiento de lo percibido según su arquitectura interna</li>
+<li><strong>Acción</strong>: llamada a una API, envío de un formulario, notificación, escritura en una base de datos</li>
+<li><strong>Persistencia</strong>: guardar el nuevo estado para la siguiente ejecución</li>
+<li><strong>Repetición o finalización</strong>, según el patrón de ejecución</li>
+</ol>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="79" data-paginate="true" data-theme="etsisi" data-marpit-pagination="79" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Taxonomía de softbots según su función</h1>
+<ul>
+<li><strong>De recolección de información</strong>: agregadores de noticias, comparadores de precios</li>
+<li><strong>De monitorización</strong>: vigilar disponibilidad, cambios de precio, menciones de marca</li>
+<li><strong>De interacción transaccional</strong>: rellenar formularios, realizar compras o reservas automatizadas</li>
+<li><strong>De asistencia conversacional</strong>: chatbots y asistentes que combinan percepción externa con generación de lenguaje natural</li>
+</ul>
+<p>Esta taxonomía no es excluyente: muchos softbots reales combinan varias de estas funciones a la vez.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="80" data-paginate="true" data-class="section" data-theme="etsisi" class="section" data-marpit-pagination="80" data-marpit-pagination-total="96" style="--paginate:true;--class:section;--theme:etsisi;">
+<h1>Bloque 4</h1>
+<h2>Programación de softbots</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="81" data-paginate="true" data-theme="etsisi" data-marpit-pagination="81" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Patrones de ejecución: polling vs. eventos</h1>
+<p>Dos formas fundamentales de organizar cuándo actúa un softbot:</p>
+<ul>
+<li><strong>Polling (sondeo)</strong>: el softbot pregunta periódicamente &quot;¿ha cambiado algo?&quot;, simple de implementar, pero ineficiente si los cambios son poco frecuentes</li>
+<li><strong>Orientado a eventos (webhooks)</strong>: el softbot espera pasivamente a que le avisen cuando algo ocurre — más eficiente, pero requiere que el servicio externo lo soporte y que el softbot exponga un punto de recepción</li>
+</ul>
+<p>La elección condiciona directamente la arquitectura: un softbot por <em>polling</em> se parece a un bucle reactivo simple; uno orientado a eventos se parece más a un sistema dirigido por mensajes.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="82" data-paginate="true" data-theme="etsisi" data-marpit-pagination="82" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Webhooks vs Polling</h1>
+<blockquote>
+<p>Fuente: <a href="https://www.prakashbhandari.com.np/posts/polling-vs-webhooks/">https://www.prakashbhandari.com.np/posts/polling-vs-webhooks/</a></p>
+</blockquote>
+<center>
+<p><img src="https://www.prakashbhandari.com.np/images/posts/polling-vs-webhooks/polling-vs-webhooks.svg" alt="" style="width:800px;" /></p>
+</center>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="83" data-paginate="true" data-theme="etsisi" data-marpit-pagination="83" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Programación de tareas</h1>
+<p>Cuando el softbot debe ejecutarse de forma periódica, se usan planificadores:</p>
+<ul>
+<li><strong><code>cron</code></strong> (Linux) o el Programador de tareas (Windows) para ejecuciones a nivel de sistema operativo</li>
+<li>Bibliotecas de planificación dentro de la propia aplicación (p. ej. <code>APScheduler</code> en Python), útiles cuando el softbot necesita gestionar su propio calendario de tareas con lógica más compleja</li>
+</ul>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-comment"># Ejemplo con APScheduler</span>
+<span class="hljs-keyword">from</span> apscheduler.schedulers.blocking <span class="hljs-keyword">import</span> BlockingScheduler
+
+scheduler = BlockingScheduler()
+scheduler.add_job(revisar_precios, <span class="hljs-string">&#x27;interval&#x27;</span>, hours=<span class="hljs-number">1</span>)
+scheduler.start()
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="84" data-paginate="true" data-theme="etsisi" data-marpit-pagination="84" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Programación asíncrona</h1>
+<p>Un softbot suele hacer <strong>muchas</strong> peticiones de red, y cada una implica esperar. Ejecutarlas de una en una es lento e ineficiente.</p>
+<ul>
+<li>La programación <strong>asíncrona</strong> permite lanzar varias peticiones y seguir trabajando mientras se espera la respuesta</li>
+<li>En Python, esto se implementa con <code>asyncio</code> y bibliotecas compatibles como <code>aiohttp</code> o <code>httpx</code></li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="85" data-paginate="true" data-theme="etsisi" data-marpit-pagination="85" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Programación asíncrona: asyncio y httpx</h1>
+<pre><code class="language-python"><svg data-marp-fitting="svg" data-marp-fitting-code><foreignObject><span data-marp-fitting-svg-content><span data-marp-fitting-svg-content-wrap><span class="hljs-keyword">import</span> asyncio, httpx
+
+<span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">obtener</span>(<span class="hljs-params">cliente, url</span>):</span>
+    respuesta = <span class="hljs-keyword">await</span> cliente.get(url)
+    <span class="hljs-keyword">return</span> respuesta.json()
+
+<span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">main</span>():</span>
+    <span class="hljs-keyword">async</span> <span class="hljs-keyword">with</span> httpx.AsyncClient() <span class="hljs-keyword">as</span> cliente:
+        tareas = [obtener(cliente, url) <span class="hljs-keyword">for</span> url <span class="hljs-keyword">in</span> urls]
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> asyncio.gather(*tareas)
+</span></span></foreignObject></svg></code></pre>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="86" data-paginate="true" data-theme="etsisi" data-marpit-pagination="86" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Gestión segura de credenciales</h1>
+<p>Las claves de API, contraseñas o tokens <strong>nunca</strong> deben:</p>
+<ul>
+<li>Escribirse directamente en el código fuente</li>
+<li>Subirse a un repositorio de control de versiones</li>
+</ul>
+<p>En su lugar:</p>
+<ul>
+<li><strong>Variables de entorno</strong></li>
+<li><strong>Ficheros de configuración</strong> excluidos del repositorio (<code>.gitignore</code>)</li>
+<li><strong>Gestores de secretos</strong> dedicados en entornos de producción (Vault, AWS Secrets Manager, etc.)</li>
+</ul>
+<p>Esto conecta con el <strong>principio de mínimo privilegio</strong>: un softbot debe tener acceso solo a lo estrictamente necesario para su tarea.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="87" data-paginate="true" data-theme="etsisi" data-marpit-pagination="87" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Buenas prácticas de diseño para un softbot</h1>
+<ul>
+<li><strong>Principio de mínimo privilegio</strong>: solo los permisos y accesos estrictamente necesarios</li>
+<li><strong>Límites de tasa propios</strong>, aunque el servicio externo no los exija explícitamente</li>
+<li><strong>Transparencia</strong>: identificarse honestamente (user-agent, cabeceras) en lugar de disfrazarse como humano cuando no hace falta</li>
+<li><strong>Respeto a los términos de servicio</strong> del sitio o API con el que se interactúa</li>
+<li><strong>Degradación controlada</strong>: que un fallo parcial no tumbe todo el softbot</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="88" data-paginate="true" data-class="section" data-theme="etsisi" class="section" data-marpit-pagination="88" data-marpit-pagination-total="96" style="--paginate:true;--class:section;--theme:etsisi;">
+<h1>Bloque 5</h1>
+<h2>Caso práctico</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="89" data-paginate="true" data-theme="etsisi" data-marpit-pagination="89" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Ejemplo: monitor de precios</h1>
+<p>Diseñemos, a alto nivel, un softbot que vigile el precio de un producto y avise cuando baje de un umbral:</p>
+<ol>
+<li><strong>Percepción</strong>: cada hora (<code>cron</code>/<code>APScheduler</code>), consulta la API del comercio si existe; si no, hace scraping de la página del producto con <code>requests</code> + <code>BeautifulSoup</code></li>
+<li><strong>Decisión</strong>: arquitectura reactiva simple: «si precio actual &lt; umbral, notificar» (se podría sofisticar con una arquitectura BDI si quisiéramos gestionar varios productos con distintas prioridades)</li>
+<li><strong>Acción</strong>: envío de una notificación (correo, API de mensajería)</li>
+<li><strong>Persistencia</strong>: guarda el último precio visto en una base de datos ligera, para poder calcular tendencias</li>
+</ol>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="90" data-paginate="true" data-theme="etsisi" data-marpit-pagination="90" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Recorriendo el ciclo percepción-decisión-acción</h1>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Bloque 1/4.1</th>
+<th>Implementación en este caso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Percepción</td>
+<td>API o scraping</td>
+<td><code>requests</code> + <code>BeautifulSoup</code>, o llamada REST</td>
+</tr>
+<tr>
+<td>Decisión</td>
+<td>Arquitectura (4.1)</td>
+<td>Regla condición-acción (reactiva)</td>
+</tr>
+<tr>
+<td>Acción</td>
+<td>Actuador</td>
+<td>Envío de email / API de notificaciones</td>
+</tr>
+<tr>
+<td>Persistencia</td>
+<td>Estado (Bloque 4)</td>
+<td>Base de datos SQLite</td>
+</tr>
+<tr>
+<td>Robustez</td>
+<td>Manejo de errores (Bloque 4)</td>
+<td>Reintentos con backoff si el sitio no responde</td>
+</tr>
+</tbody>
+</table>
+<p>Este ejemplo, aunque sencillo, contiene ya todos los elementos que hemos visto</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="91" data-paginate="true" data-class="endpage" data-theme="etsisi" class="endpage" data-marpit-pagination="91" data-marpit-pagination-total="96" style="--paginate:true;--class:endpage;--theme:etsisi;">
+<h1>¡GRACIAS!</h1>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="92" data-paginate="true" data-class="section" data-theme="etsisi" class="section" data-marpit-pagination="92" data-marpit-pagination-total="96" style="--paginate:true;--class:section;--theme:etsisi;">
+<h1>Referencias</h1>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="93" data-paginate="true" data-theme="etsisi" data-marpit-pagination="93" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Referencias (I)</h1>
+<p>Fielding, R. T. (2000). <em>Architectural styles and the design of network-based software architectures</em> [Tesis doctoral, University of California, Irvine].</p>
+<p>Foundation for Intelligent Physical Agents. (2002). <em>FIPA ACL message structure specification</em>.</p>
+<p>Hypertext Transfer Protocol Version 2 (HTTP/2), RFC 7540. (2015). IETF. <a href="https://datatracker.ietf.org/doc/html/rfc7540">https://datatracker.ietf.org/doc/html/rfc7540</a></p>
+<p>Robots Exclusion Protocol, RFC 9309. (2022). IETF. <a href="https://www.rfc-editor.org/rfc/rfc9309">https://www.rfc-editor.org/rfc/rfc9309</a></p>
+<p>Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de IA). (2024). Diario Oficial de la Unión Europea.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="94" data-paginate="true" data-theme="etsisi" data-marpit-pagination="94" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Referencias (II)</h1>
+<p>hiQ Labs, Inc. v. LinkedIn Corp., 31 F.4th 1180 (9th Cir. 2022).</p>
+<p>Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE). (2002). Boletín Oficial del Estado.</p>
+<p>Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales (RGPD). (2016). Diario Oficial de la Unión Europea.</p>
+<p>W3C. (1999). <em>XML Path Language (XPath) version 1.0</em>. <a href="https://www.w3.org/TR/1999/REC-xpath-19991116/">https://www.w3.org/TR/1999/REC-xpath-19991116/</a></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="95" data-paginate="true" data-theme="etsisi" data-marpit-pagination="95" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Referencias (III)</h1>
+<p>Astro. (2025, diciembre 9). <em>New AI web standards and scraping trends in 2026: Rethinking robots.txt</em>. DEV Community. <a href="https://dev.to/astro-official/new-ai-web-standards-and-scraping-trends-in-2026-rethinking-robotstxt-3730">https://dev.to/astro-official/new-ai-web-standards-and-scraping-trends-in-2026-rethinking-robotstxt-3730</a></p>
+<p>Browserless. (2026, enero 10). <em>Is web scraping legal in 2026? Laws, ethics, and risks explained</em>. <a href="https://www.browserless.io/blog/is-web-scraping-legal">https://www.browserless.io/blog/is-web-scraping-legal</a></p>
+<p>Byzov, A. (2026). <em>Robots.txt, AI crawlers &amp; web scraping in 2026</em>. DataImpulse. <a href="https://dataimpulse.com/blog/robots-txt-ai-crawlers/">https://dataimpulse.com/blog/robots-txt-ai-crawlers/</a></p>
+<p>Cloro. (2026). <em>Is web scraping legal? 7-country 2026 compliance guide</em>. <a href="https://cloro.dev/blog/website-scraping-legal/">https://cloro.dev/blog/website-scraping-legal/</a></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="96" data-paginate="true" data-theme="etsisi" data-marpit-pagination="96" data-marpit-pagination-total="96" style="--paginate:true;--theme:etsisi;">
+<h1>Referencias (IV)</h1>
+<p>Documentación oficial de <code>requests</code>. <a href="https://requests.readthedocs.io">https://requests.readthedocs.io</a></p>
+<p>Documentación oficial de Playwright para Python. <a href="https://playwright.dev/python/">https://playwright.dev/python/</a></p>
+<p>Documentación oficial de Scrapy. <a href="https://docs.scrapy.org">https://docs.scrapy.org</a></p>
+<p>Documentación oficial de Selenium. <a href="https://www.selenium.dev">https://www.selenium.dev</a></p>
+<p>Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models. En <em>Proceedings of the Eleventh International Conference on Learning Representations (ICLR 2023)</em>.</p>
+</section>
+<script>!function(){"use strict";const t="marpitSVGPolyfill:setZoomFactor,",e=Symbol();let r,o;function n(n){const i="object"==typeof n&&n.target||document,a="object"==typeof n?n.zoom:n;window[e]||(Object.defineProperty(window,e,{configurable:!0,value:!0}),window.addEventListener("message",(({data:e,origin:r})=>{if(r===window.origin)try{if(e&&"string"==typeof e&&e.startsWith(t)){const[,t]=e.split(","),r=Number.parseFloat(t);Number.isNaN(r)||(o=r)}}catch(t){console.error(t)}})));let l=!1;Array.from(i.querySelectorAll("svg[data-marpit-svg]"),(t=>{var e,n,i,s;t.style.transform||(t.style.transform="translateZ(0)");const c=a||o||t.currentScale||1;r!==c&&(r=c,l=c);const d=t.getBoundingClientRect(),{length:u}=t.children;for(let r=0;r<u;r+=1){const o=t.children[r],a=o.getScreenCTM();if(a){const t=null!==(n=null===(e=o.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==n?n:0,r=null!==(s=null===(i=o.y)||void 0===i?void 0:i.baseVal.value)&&void 0!==s?s:0,l=o.firstElementChild,{style:u}=l;u.transformOrigin||(u.transformOrigin=`${-t}px ${-r}px`),u.transform=`scale(${c}) matrix(${a.a}, ${a.b}, ${a.c}, ${a.d}, ${a.e-d.left}, ${a.f-d.top}) translateZ(0.0001px)`}}})),!1!==l&&Array.from(i.querySelectorAll("iframe"),(({contentWindow:e})=>{null==e||e.postMessage(`${t}${l}`,"null"===window.origin?"*":window.origin)}))}r=1,o=void 0;const i=(t,e,r)=>{if(t.getAttribute(e)!==r)return t.setAttribute(e,r),!0};function a({once:t=!1,target:e=document}={}){const r="Apple Computer, Inc."===navigator.vendor?[n]:[];let o=!t;const a=()=>{for(const t of r)t({target:e});!function(t=document){Array.from(t.querySelectorAll('svg[data-marp-fitting="svg"]'),(t=>{var e;const r=t.firstChild,o=r.firstChild,{scrollWidth:n,scrollHeight:a}=o;let l,s=1;if(t.hasAttribute("data-marp-fitting-code")&&(l=null===(e=t.parentElement)||void 0===e?void 0:e.parentElement),t.hasAttribute("data-marp-fitting-math")&&(l=t.parentElement),l){const t=getComputedStyle(l),e=Math.ceil(l.clientWidth-parseFloat(t.paddingLeft||"0")-parseFloat(t.paddingRight||"0"));e&&(s=e)}const c=Math.max(n,s),d=Math.max(a,1),u=`0 0 ${c} ${d}`;i(r,"width",`${c}`),i(r,"height",`${d}`),i(t,"preserveAspectRatio",getComputedStyle(t).getPropertyValue("--preserve-aspect-ratio")||"xMinYMin meet"),i(t,"viewBox",u)&&t.classList.toggle("__reflow__")}))}(e),o&&window.requestAnimationFrame(a)};return a(),()=>{o=!1}}const l=Symbol(),s=document.currentScript;((t=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(t[l])return t[l];const e=a({target:t}),r=()=>{e(),delete t[l]};Object.defineProperty(t,l,{configurable:!0,value:r})})(s?s.getRootNode():document)}();
+</script></foreignObject></svg></div><script>/*!! License: https://unpkg.com/@marp-team/marp-cli@1.7.0/lib/bespoke.js.LICENSE.txt */
+!function(){"use strict";const e=document.body,t=(...e)=>history.replaceState(...e),n="presenter",r="next",o=["",n,r],a="data-bespoke-marp-",i=(e,{protocol:t,host:n,pathname:r,hash:o}=location)=>{const a=e.toString();return`${t}//${n}${r}${a?"?":""}${a}${o}`},s=()=>e.dataset.bespokeView,l=e=>new URLSearchParams(location.search).get(e),d=(e,n={})=>{var r;const o={location,setter:t,...n},a=new URLSearchParams(o.location.search);for(const t of Object.keys(e)){const n=e[t];"string"==typeof n?a.set(t,n):a.delete(t)}try{o.setter({...null!==(r=window.history.state)&&void 0!==r?r:{}},"",i(a,o.location))}catch(e){console.error(e)}},c=(()=>{const e="bespoke-marp";try{return localStorage.setItem(e,e),localStorage.removeItem(e),!0}catch(e){return!1}})(),u=e=>{try{return localStorage.getItem(e)}catch(e){return null}},f=(e,t)=>{try{return localStorage.setItem(e,t),!0}catch(e){return!1}},m=e=>{try{return localStorage.removeItem(e),!0}catch(e){return!1}},g=(e,t)=>{const n="aria-hidden";t?e.setAttribute(n,"true"):e.removeAttribute(n)},p=e=>{e.parent.classList.add("bespoke-marp-parent"),e.slides.forEach((e=>e.classList.add("bespoke-marp-slide"))),e.on("activate",(t=>{const n="bespoke-marp-active",r=t.slide,o=r.classList,a=!o.contains(n);if(e.slides.forEach((e=>{e.classList.remove(n),g(e,!0)})),o.add(n),g(r,!1),a){const e=`${n}-ready`;o.add(e),document.body.clientHeight,o.remove(e)}}))},v=e=>{let t=0,n=0;Object.defineProperty(e,"fragments",{enumerable:!0,value:e.slides.map((e=>[null,...e.querySelectorAll("[data-marpit-fragment]")]))});const r=r=>void 0!==e.fragments[t][n+r],o=(r,o)=>{t=r,n=o,e.fragments.forEach(((e,t)=>{e.forEach(((e,n)=>{if(null==e)return;const i=t<r||t===r&&n<=o;e.setAttribute(`${a}fragment`,(i?"":"in")+"active");const s=`${a}current-fragment`;t===r&&n===o?e.setAttribute(s,"current"):e.removeAttribute(s)}))})),e.fragmentIndex=o;const i={slide:e.slides[r],index:r,fragments:e.fragments[r],fragmentIndex:o};e.fire("fragment",i)};e.on("next",(({fragment:a=!0})=>{if(a){if(r(1))return o(t,n+1),!1;const a=t+1;e.fragments[a]&&o(a,0)}else{const r=e.fragments[t].length;if(n+1<r)return o(t,r-1),!1;const a=e.fragments[t+1];a&&o(t+1,a.length-1)}})),e.on("prev",(({fragment:a=!0})=>{if(r(-1)&&a)return o(t,n-1),!1;const i=t-1;e.fragments[i]&&o(i,e.fragments[i].length-1)})),e.on("slide",(({index:t,fragment:n})=>{let r=0;if(void 0!==n){const o=e.fragments[t];if(o){const{length:e}=o;r=-1===n?e-1:Math.min(Math.max(n,0),e-1)}}o(t,r)})),o(0,0)},h=document,y=()=>!(!h.fullscreenEnabled&&!h.webkitFullscreenEnabled),b=()=>!(!h.fullscreenElement&&!h.webkitFullscreenElement),x=e=>{e.fullscreen=()=>{y()&&(async()=>{return b()?null===(e=h.exitFullscreen||h.webkitExitFullscreen)||void 0===e?void 0:e.call(h):((e=h.body)=>{var t;return null===(t=e.requestFullscreen||e.webkitRequestFullscreen)||void 0===t?void 0:t.call(e)})();var e})()},document.addEventListener("keydown",(t=>{"f"!==t.key&&"F11"!==t.key||t.altKey||t.ctrlKey||t.metaKey||!y()||(e.fullscreen(),t.preventDefault())}))},w="bespoke-marp-inactive",k=(e=2e3)=>({parent:t,fire:n})=>{const r=t.classList,o=e=>n(`marp-${e?"":"in"}active`);let a;const i=()=>{a&&clearTimeout(a),a=setTimeout((()=>{r.add(w),o()}),e),r.contains(w)&&(r.remove(w),o(!0))};for(const e of["mousedown","mousemove","touchend"])document.addEventListener(e,i);setTimeout(i,0)},E=["AUDIO","BUTTON","INPUT","SELECT","TEXTAREA","VIDEO"],L=e=>{e.parent.addEventListener("keydown",(e=>{if(!e.target)return;const t=e.target;(E.includes(t.nodeName)||"true"===t.contentEditable)&&e.stopPropagation()}))},$=e=>{window.addEventListener("load",(()=>{for(const t of e.slides){const e=t.querySelector("[data-marp-fitting]")?"":"hideable";t.setAttribute(`${a}load`,e)}}))},S=({interval:e=250}={})=>t=>{document.addEventListener("keydown",(e=>{if(" "===e.key&&e.shiftKey)t.prev();else if("ArrowLeft"===e.key||"ArrowUp"===e.key||"PageUp"===e.key)t.prev({fragment:!e.shiftKey});else if(" "!==e.key||e.shiftKey)if("ArrowRight"===e.key||"ArrowDown"===e.key||"PageDown"===e.key)t.next({fragment:!e.shiftKey});else if("End"===e.key)t.slide(t.slides.length-1,{fragment:-1});else{if("Home"!==e.key)return;t.slide(0)}else t.next();e.preventDefault()}));let n,r,o=0;t.parent.addEventListener("wheel",(a=>{let i=!1;const s=(e,t)=>{e&&(i=i||((e,t)=>((e,t)=>{const n="X"===t?"Width":"Height";return e[`client${n}`]<e[`scroll${n}`]})(e,t)&&((e,t)=>{const{overflow:n}=e,r=e[`overflow${t}`];return"auto"===n||"scroll"===n||"auto"===r||"scroll"===r})(getComputedStyle(e),t))(e,t)),(null==e?void 0:e.parentElement)&&s(e.parentElement,t)};if(0!==a.deltaX&&s(a.target,"X"),0!==a.deltaY&&s(a.target,"Y"),i)return;a.preventDefault();const l=Math.sqrt(a.deltaX**2+a.deltaY**2);if(void 0!==a.wheelDelta){if(void 0===a.webkitForce&&Math.abs(a.wheelDelta)<40)return;if(a.deltaMode===a.DOM_DELTA_PIXEL&&l<4)return}else if(a.deltaMode===a.DOM_DELTA_PIXEL&&l<12)return;r&&clearTimeout(r),r=setTimeout((()=>{n=0}),e);const d=Date.now()-o<e,c=l<=n;if(n=l,d||c)return;let u;(a.deltaX>0||a.deltaY>0)&&(u="next"),(a.deltaX<0||a.deltaY<0)&&(u="prev"),u&&(t[u](),o=Date.now())}))},P=(e=".bespoke-marp-osc")=>{const t=document.querySelector(e);if(!t)return()=>{};const n=(e,n)=>{t.querySelectorAll(`[${a}osc=${JSON.stringify(e)}]`).forEach(n)};return y()||n("fullscreen",(e=>e.style.display="none")),c||n("presenter",(e=>{e.disabled=!0,e.title="Presenter view is disabled due to restricted localStorage."})),e=>{t.addEventListener("click",(t=>{if(t.target instanceof HTMLElement){const{bespokeMarpOsc:n}=t.target.dataset;n&&t.target.blur();const r={fragment:!t.shiftKey};"next"===n?e.next(r):"prev"===n?e.prev(r):"fullscreen"===n?null==e||e.fullscreen():"presenter"===n&&e.openPresenterView()}})),e.parent.appendChild(t),e.on("activate",(({index:t})=>{n("page",(n=>n.textContent=`Page ${t+1} of ${e.slides.length}`))})),e.on("fragment",(({index:t,fragments:r,fragmentIndex:o})=>{n("prev",(e=>e.disabled=0===t&&0===o)),n("next",(n=>n.disabled=t===e.slides.length-1&&o===r.length-1))})),e.on("marp-active",(()=>g(t,!1))),e.on("marp-inactive",(()=>g(t,!0))),y()&&(e=>{for(const t of["","webkit"])h.addEventListener(t+"fullscreenchange",e)})((()=>n("fullscreen",(e=>e.classList.toggle("exit",y()&&b())))))}},T=e=>{window.addEventListener("message",(t=>{if(t.origin!==window.origin)return;const[n,r]=t.data.split(":");if("navigate"===n){const[t,n]=r.split(",");let o=Number.parseInt(t,10),a=Number.parseInt(n,10)+1;a>=e.fragments[o].length&&(o+=1,a=0),e.slide(o,{fragment:a})}}))};var I=["area","base","br","col","command","embed","hr","img","input","keygen","link","meta","param","source","track","wbr"];let N=e=>String(e).replace(/[&<>"']/g,(e=>`&${C[e]};`)),C={"&":"amp","<":"lt",">":"gt",'"':"quot","'":"apos"},A="dangerouslySetInnerHTML",D={className:"class",htmlFor:"for"},M={};function B(e,t){let n=[],r="";t=t||{};for(let e=arguments.length;e-- >2;)n.push(arguments[e]);if("function"==typeof e)return t.children=n.reverse(),e(t);if(e){if(r+="<"+e,t)for(let e in t)!1!==t[e]&&null!=t[e]&&e!==A&&(r+=` ${D[e]?D[e]:N(e)}="${N(t[e])}"`);r+=">"}if(-1===I.indexOf(e)){if(t[A])r+=t[A].__html;else for(;n.length;){let e=n.pop();if(e)if(e.pop)for(let t=e.length;t--;)n.push(e[t]);else r+=!0===M[e]?e:N(e)}r+=e?`</${e}>`:""}return M[r]=!0,r}const K=({children:e})=>B(null,null,...e),O="bespoke-marp-presenter-",q={container:`${O}container`,dragbar:`${O}dragbar-container`,next:`${O}next`,nextContainer:`${O}next-container`,noteContainer:`${O}note-container`,noteWrapper:`${O}note-wrapper`,noteButtons:`${O}note-buttons`,infoContainer:`${O}info-container`,infoPage:`${O}info-page`,infoPageText:`${O}info-page-text`,infoPagePrev:`${O}info-page-prev`,infoPageNext:`${O}info-page-next`,noteButtonsBigger:`${O}note-bigger`,noteButtonsSmaller:`${O}note-smaller`,infoTime:`${O}info-time`,infoTimer:`${O}info-timer`},_=e=>{const{title:t}=document;document.title="[Presenter view]"+(t?` - ${t}`:"");const n={},r=e=>(n[e]=n[e]||document.querySelector(`.${e}`),n[e]);document.body.appendChild((e=>{const t=document.createElement("div");return t.className=q.container,t.appendChild(e),t.insertAdjacentHTML("beforeend",B(K,null,B("div",{class:q.nextContainer},B("iframe",{class:q.next,src:"?view=next"})),B("div",{class:q.dragbar}),B("div",{class:q.noteContainer},B("div",{class:q.noteWrapper}),B("div",{class:q.noteButtons},B("button",{class:q.noteButtonsSmaller,tabindex:"-1",title:"Smaller notes font size"},"Smaller notes font size"),B("button",{class:q.noteButtonsBigger,tabindex:"-1",title:"Bigger notes font size"},"Bigger notes font size"))),B("div",{class:q.infoContainer},B("div",{class:q.infoPage},B("button",{class:q.infoPagePrev,tabindex:"-1",title:"Previous"},"Previous"),B("span",{class:q.infoPageText}),B("button",{class:q.infoPageNext,tabindex:"-1",title:"Next"},"Next")),B("time",{class:q.infoTime,title:"Current time"}),B("time",{class:q.infoTimer,title:"Timer"})))),t})(e.parent)),(e=>{let t=!1;r(q.dragbar).addEventListener("mousedown",(()=>{t=!0,r(q.dragbar).classList.add("active")})),window.addEventListener("mouseup",(()=>{t=!1,r(q.dragbar).classList.remove("active")})),window.addEventListener("mousemove",(e=>{if(!t)return;const n=e.clientX/document.documentElement.clientWidth*100;r(q.container).style.setProperty("--bespoke-marp-presenter-split-ratio",`${Math.max(0,Math.min(100,n))}%`)})),r(q.nextContainer).addEventListener("click",(()=>e.next()));const n=r(q.next),o=(a=n,(e,t)=>{var n;return null===(n=a.contentWindow)||void 0===n?void 0:n.postMessage(`navigate:${e},${t}`,"null"===window.origin?"*":window.origin)});var a;n.addEventListener("load",(()=>{r(q.nextContainer).classList.add("active"),o(e.slide(),e.fragmentIndex),e.on("fragment",(({index:e,fragmentIndex:t})=>o(e,t)))}));const i=document.querySelectorAll(".bespoke-marp-note");i.forEach((e=>{e.addEventListener("keydown",(e=>e.stopPropagation())),r(q.noteWrapper).appendChild(e)})),e.on("activate",(()=>i.forEach((t=>t.classList.toggle("active",t.dataset.index==e.slide())))));let s=0;const l=e=>{s=Math.max(-5,s+e),r(q.noteContainer).style.setProperty("--bespoke-marp-note-font-scale",(1.2**s).toFixed(4))},d=()=>l(1),c=()=>l(-1),u=r(q.noteButtonsBigger),f=r(q.noteButtonsSmaller);u.addEventListener("click",(()=>{u.blur(),d()})),f.addEventListener("click",(()=>{f.blur(),c()})),document.addEventListener("keydown",(e=>{"+"===e.key&&d(),"-"===e.key&&c()}),!0),e.on("activate",(({index:t})=>{r(q.infoPageText).textContent=`${t+1} / ${e.slides.length}`}));const m=r(q.infoPagePrev),g=r(q.infoPageNext);m.addEventListener("click",(t=>{m.blur(),e.prev({fragment:!t.shiftKey})})),g.addEventListener("click",(t=>{g.blur(),e.next({fragment:!t.shiftKey})})),e.on("fragment",(({index:t,fragments:n,fragmentIndex:r})=>{m.disabled=0===t&&0===r,g.disabled=t===e.slides.length-1&&r===n.length-1}));let p=new Date;const v=()=>{const e=new Date,t=e=>`${Math.floor(e)}`.padStart(2,"0"),n=e.getTime()-p.getTime(),o=t(n/1e3%60),a=t(n/1e3/60%60),i=t(n/36e5%24);r(q.infoTime).textContent=e.toLocaleTimeString(),r(q.infoTimer).textContent=`${i}:${a}:${o}`};v(),setInterval(v,250),r(q.infoTimer).addEventListener("click",(()=>{p=new Date}))})(e)},X=e=>{if(!(e=>e.syncKey&&"string"==typeof e.syncKey)(e))throw new Error("The current instance of Bespoke.js is invalid for Marp bespoke presenter plugin.");Object.defineProperties(e,{openPresenterView:{enumerable:!0,value:F},presenterUrl:{enumerable:!0,get:U}}),c&&document.addEventListener("keydown",(t=>{"p"!==t.key||t.altKey||t.ctrlKey||t.metaKey||(t.preventDefault(),e.openPresenterView())}))};function F(){const{max:e,floor:t}=Math,n=e(t(.85*window.innerWidth),640),r=e(t(.85*window.innerHeight),360);return window.open(this.presenterUrl,O+this.syncKey,`width=${n},height=${r},menubar=no,toolbar=no`)}function U(){const e=new URLSearchParams(location.search);return e.set("view","presenter"),e.set("sync",this.syncKey),i(e)}const V=e=>{const t=s();return t===r&&e.appendChild(document.createElement("span")),{"":X,[n]:_,[r]:T}[t]},R=e=>{e.on("activate",(t=>{document.querySelectorAll(".bespoke-progress-parent > .bespoke-progress-bar").forEach((n=>{n.style.flexBasis=100*t.index/(e.slides.length-1)+"%"}))}))},j=e=>{const t=Number.parseInt(e,10);return Number.isNaN(t)?null:t},H=(e={})=>{const t={history:!0,...e};return e=>{let n=!0;const r=e=>{const t=n;try{return n=!0,e()}finally{n=t}},o=(t={fragment:!0})=>{((t,n)=>{const{min:r,max:o}=Math,{fragments:a,slides:i}=e,s=o(0,r(t,i.length-1)),l=o(0,r(n||0,a[s].length-1));s===e.slide()&&l===e.fragmentIndex||e.slide(s,{fragment:l})})((j(location.hash.slice(1))||1)-1,t.fragment?j(l("f")||""):null)};e.on("fragment",(({index:e,fragmentIndex:r})=>{n||d({f:0===r||r.toString()},{location:{...location,hash:`#${e+1}`},setter:(...e)=>t.history?history.pushState(...e):history.replaceState(...e)})})),setTimeout((()=>{o(),window.addEventListener("hashchange",(()=>r((()=>{o({fragment:!1}),d({f:void 0})})))),window.addEventListener("popstate",(()=>{n||r((()=>o()))})),n=!1}),0)}},W=(e={})=>{var n;const r=e.key||(null===(n=window.history.state)||void 0===n?void 0:n.marpBespokeSyncKey)||Math.random().toString(36).slice(2),o=`bespoke-marp-sync-${r}`;var a;a={marpBespokeSyncKey:r},d({},{setter:(e,...n)=>t({...e,...a},...n)});const i=()=>{const e=u(o);return e?JSON.parse(e):Object.create(null)},s=e=>{const t=i(),n={...t,...e(t)};return f(o,JSON.stringify(n)),n},l=()=>{window.removeEventListener("pageshow",l),s((e=>({reference:(e.reference||0)+1})))};return e=>{l(),Object.defineProperty(e,"syncKey",{value:r,enumerable:!0});let t=!0;setTimeout((()=>{e.on("fragment",(e=>{t&&s((()=>({index:e.index,fragmentIndex:e.fragmentIndex})))}))}),0),window.addEventListener("storage",(n=>{if(n.key===o&&n.oldValue&&n.newValue){const r=JSON.parse(n.oldValue),o=JSON.parse(n.newValue);if(r.index!==o.index||r.fragmentIndex!==o.fragmentIndex)try{t=!1,e.slide(o.index,{fragment:o.fragmentIndex})}finally{t=!0}}}));const n=()=>{const{reference:e}=i();void 0===e||e<=1?m(o):s((()=>({reference:e-1})))};window.addEventListener("pagehide",(e=>{e.persisted&&window.addEventListener("pageshow",l),n()})),e.on("destroy",n)}},{PI:Y,abs:J,sqrt:z,atan2:G}=Math,Q={passive:!0},Z=({slope:e=-.7,swipeThreshold:t=30}={})=>n=>{let r;const o=n.parent,a=e=>{const t=o.getBoundingClientRect();return{x:e.pageX-(t.left+t.right)/2,y:e.pageY-(t.top+t.bottom)/2}};o.addEventListener("touchstart",(({touches:e})=>{r=1===e.length?a(e[0]):void 0}),Q),o.addEventListener("touchmove",(e=>{if(r)if(1===e.touches.length){e.preventDefault();const t=a(e.touches[0]),n=t.x-r.x,o=t.y-r.y;r.delta=z(J(n)**2+J(o)**2),r.radian=G(n,o)}else r=void 0})),o.addEventListener("touchend",(o=>{if(r){if(r.delta&&r.delta>=t&&r.radian){const t=(r.radian-e+Y)%(2*Y)-Y;n[t<0?"next":"prev"](),o.stopPropagation()}r=void 0}}),Q)},ee="_tA",te=e=>{const t=document.documentTransition;if(!t)return;let n;e._tP=!1;const r=(n,{back:r,cond:o})=>a=>{var i,s;const l=e.slides[e.slide()].querySelector("section[data-transition]");if(!l)return!0;const d=document.querySelector(".bespoke-marp-osc"),c=d?[d]:void 0;if(e._tP){if(a._tA){e._tP=!1;try{t.start({sharedElements:c}).catch((()=>{}))}catch(e){}return!0}}else{if(!o(a))return!0;const d="transition"+(a.back||r?"Back":""),u=Number.parseInt(null!==(i=l.dataset[`${d}Duration`])&&void 0!==i?i:"",10),f=Number.parseInt(null!==(s=l.dataset[`${d}Delay`])&&void 0!==s?s:"",10),m={};Number.isNaN(u)||(m.duration=u.toString()),Number.isNaN(f)||(m.delay=f.toString()),e._tP=t.prepare({rootTransition:l.dataset[d],rootConfig:m,sharedElements:c}).then((()=>n(a))).catch((()=>n(a)))}return!1};e.on("prev",r((t=>e.prev({...t,[ee]:!0})),{back:!0,cond:e=>{var t;return e.index>0&&!((null===(t=e.fragment)||void 0===t||t)&&n.fragmentIndex>0)}})),e.on("next",r((t=>e.next({...t,[ee]:!0})),{cond:t=>t.index+1<e.slides.length&&!(n.fragmentIndex+1<n.fragments.length)})),setTimeout((()=>{e.on("slide",r((t=>e.slide(t.index,{...t,[ee]:!0})),{cond:t=>{const n=e.slide();return t.index!==n&&(t.back=t.index<n,!0)}}))}),0),e.on("fragment",(e=>{n=e}))};let ne;const re=()=>(void 0===ne&&(ne="wakeLock"in navigator&&navigator.wakeLock),ne),oe=async()=>{const e=re();if(e)try{return await e.request("screen")}catch(e){console.warn(e)}return null},ae=async()=>{if(!re())return;let e;const t=()=>{e&&"visible"===document.visibilityState&&oe()};for(const e of["visibilitychange","fullscreenchange"])document.addEventListener(e,t);return e=await oe(),e};((t=document.getElementById("p"))=>{(()=>{const t=l("view");e.dataset.bespokeView=t===r||t===n?t:""})();const a=(e=>{const t=l(e);return d({[e]:void 0}),t})("sync")||void 0;var i,c,u,f,m,g,h,y,b,w,E,T;i=t,c=((...e)=>{const t=o.findIndex((e=>s()===e));return e.map((([e,n])=>e[t]&&n)).filter((e=>e))})([[1,1,0],W({key:a})],[[1,1,1],V(t)],[[1,1,0],L],[[1,1,1],p],[[1,0,0],k()],[[1,1,1],$],[[1,1,1],H({history:!1})],[[1,1,0],S()],[[1,1,0],x],[[1,0,0],R],[[1,1,0],Z()],[[1,0,0],P()],[[1,0,0],te],[[1,1,1],v],[[1,1,0],ae]),f=1===(i.parent||i).nodeType?i.parent||i:document.querySelector(i.parent||i),m=[].filter.call("string"==typeof i.slides?f.querySelectorAll(i.slides):i.slides||f.children,(function(e){return"SCRIPT"!==e.nodeName})),g={},h=function(e,t){return(t=t||{}).index=m.indexOf(e),t.slide=e,t},w=function(e,t){m[e]&&(u&&b("deactivate",h(u,t)),u=m[e],b("activate",h(u,t)))},E=function(e,t){var n=m.indexOf(u)+e;b(e>0?"next":"prev",h(u,t))&&w(n,t)},T={off:y=function(e,t){g[e]=(g[e]||[]).filter((function(e){return e!==t}))},on:function(e,t){return(g[e]||(g[e]=[])).push(t),y.bind(null,e,t)},fire:b=function(e,t){return(g[e]||[]).reduce((function(e,n){return e&&!1!==n(t)}),!0)},slide:function(e,t){if(!arguments.length)return m.indexOf(u);b("slide",h(m[e],t))&&w(e,t)},next:E.bind(null,1),prev:E.bind(null,-1),parent:f,slides:m,destroy:function(e){b("destroy",h(u,e)),g={}}},(c||[]).forEach((function(e){e(T)})),u||w(0)})()}();</script></body></html>
