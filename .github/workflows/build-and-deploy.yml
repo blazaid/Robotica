@@ -12,9 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-
       - name: Checkout 🛎️
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Copy notebooks 📔
         run: mkdir -p build && cp -R Notebooks build
@@ -22,23 +23,23 @@ jobs:
       - name: Copy slides images 🖼️
         run: mkdir -p build/Slides && cp -R Slides/images build/Slides
 
-      - name: Build MARP PDF slides 🛝
+      - name: Build MARP slides (PDF + HTML) 🛝
         uses: docker://marpteam/marp-cli:v1.7.0
         with:
           args: -I Slides/ -o build/Slides/ --pdf --html --allow-local-files --theme-set Slides/styles/
         env:
           MARP_USER: root:root
 
-      - name: Build MARP HTML slides 🛝
-        uses: docker://marpteam/marp-cli:v1.7.0
+      - name: Setup Python 🐍
+        uses: actions/setup-python@v5
         with:
-          args: -I Slides/ -o build/Slides/ --html --allow-local-files --theme-set Slides/styles/
-        env:
-          MARP_USER: root:root
+          python-version: "3.12"
 
-      - name: Deploy web page 🌐
-        run: mkdir -p build && cp -R index.html build
-  
+      - name: Generate slides catalog index.html 🌐
+        run: |
+          pip install pyyaml
+          python scripts/build_index.py
+
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4
         with:
