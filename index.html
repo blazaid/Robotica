@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robótica — Grado en Ingeniería de Computadores (ETSISI - UPM)</title>
+  <title>Robótica — Grado en Ingeniería de Computadores (E.T.S.I.S.I. - UPM)</title>
   <style>
     :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --accent: #2563eb; --border: #e2e8f0; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; }
-    .layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 1.75rem; align-items: start; }
-    .sidebar { position: sticky; top: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; }
-    .sidebar-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.6rem; }
-    .sidebar input[type="search"] { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; margin-bottom: 1rem; background: #fff; }
-    .nav-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.25rem; }
-    .nav-list a { display: block; padding: 0.35rem 0.5rem; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 2rem; align-items: start; }
+    .sidebar { position: sticky; top: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+    .sidebar-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.65rem; }
+    .sidebar input[type="search"] { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; margin-bottom: 1.15rem; background: #fff; }
+    .nav-list { list-style: none; padding: 0; margin: 0 0 1.15rem; display: grid; gap: 0.3rem; }
+    .nav-list a { display: block; padding: 0.38rem 0.55rem; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
     .nav-list a:hover { background: #f1f5f9; color: var(--accent); }
-    .nav-sublist { list-style: none; padding-left: 0.75rem; margin: 0.25rem 0 0.75rem; border-left: 2px solid var(--border); display: grid; gap: 0.2rem; }
+    .nav-sublist { list-style: none; padding-left: 0.75rem; margin: 0.25rem 0 0.5rem; border-left: 2px solid var(--border); display: grid; gap: 0.25rem; }
     .nav-sublist a { display: block; padding: 0.25rem 0.45rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.82rem; }
     .nav-sublist a:hover { color: var(--accent); background: #f8fafc; }
     .content { min-width: 0; }
-    header { margin-bottom: 1.5rem; }
+    header { margin-bottom: 2rem; }
     h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
     .meta { color: var(--muted); font-size: 0.9rem; }
-    .section-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; margin-bottom: 1.75rem; }
-    .section-box h2 { margin: 0 0 0.85rem; font-size: 1.3rem; }
+    details.collapsible { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem 1.5rem; margin-bottom: 2.75rem; scroll-margin-top: 1.5rem; }
+    details.collapsible > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.3rem; font-weight: 700; color: var(--text); user-select: none; }
+    details.collapsible > summary::-webkit-details-marker { display: none; }
+    details.collapsible > summary::after { content: "▾"; font-size: 1.1rem; color: var(--muted); transition: transform 0.2s ease; }
+    details.collapsible:not([open]) > summary::after { transform: rotate(-90deg); }
+    details.collapsible[open] > summary { margin-bottom: 1.1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
     .readme-body { font-size: 0.95rem; line-height: 1.6; color: #334155; }
     .readme-body h3, .readme-body h4, .readme-body h5 { margin: 1rem 0 0.4rem; color: var(--text); }
     .readme-body p { margin: 0.5rem 0; }
@@ -32,8 +36,10 @@
     .readme-body pre { background: #0f172a; color: #f8fafc; padding: 0.85rem 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }
     .readme-body code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
     .readme-body pre code { background: none; padding: 0; color: inherit; }
-    .section-heading { margin: 0 0 1rem; font-size: 1.3rem; }
-    .list { display: grid; gap: 1rem; }
+    .readme-body table { width: 100%; border-collapse: collapse; margin: 0.85rem 0 1.1rem; font-size: 0.92rem; }
+    .readme-body th, .readme-body td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+    .readme-body th { background: #f8fafc; color: var(--text); font-weight: 600; width: 34%; }
+    .list { display: grid; gap: 1.15rem; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; scroll-margin-top: 1.5rem; }
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
     .card-top h3 { margin: 0; font-size: 1.15rem; }
@@ -43,17 +49,17 @@
     .card-grid { display: grid; grid-template-columns: 1fr 288px; gap: 1.25rem; align-items: start; margin: 0.9rem 0 1rem; }
     .topics { font-size: 0.95rem; }
     .topics ul { margin: 0.35rem 0 0; padding-left: 1.25rem; color: #334155; }
-    .preview-col { aspect-ratio: 16 / 9; width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #ffffff; }
-    .preview-col a { display: block; width: 100%; height: 100%; }
-    .preview-col img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .empty-preview { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; }
+    .preview-col { width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #ffffff; }
+    .preview-col a { display: block; width: 100%; }
+    .preview-col img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .empty-preview { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; }
     .muted { color: var(--muted); margin: 0.35rem 0 0; }
-    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
     .btn { text-decoration: none; font-size: 0.875rem; padding: 0.45rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); color: var(--text); background: #fff; }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .contribute-box p { margin: 0.5rem 0; color: #334155; line-height: 1.55; }
     .contribute-box ol { margin: 0.5rem 0 1rem; padding-left: 1.35rem; color: #334155; line-height: 1.55; }
-    footer.site-footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+    footer.site-footer { margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
     footer.site-footer a { color: var(--accent); text-decoration: none; }
     footer.site-footer a:hover { text-decoration: underline; }
     @media (max-width: 860px) {
@@ -99,18 +105,29 @@
 
     <div class="content">
       <header>
-        <h1>Robótica — Grado en Ingeniería de Computadores (ETSISI - UPM)</h1>
-        <div class="meta">Última actualización del portal: 02/12/2026 09:22</div>
+        <h1>Robótica — Grado en Ingeniería de Computadores (E.T.S.I.S.I. - UPM)</h1>
+        <div class="meta">Última actualización del portal: 02/12/2026 09:35</div>
       </header>
 
-      <section class="section-box" id="descripcion-asignatura">
-        <h2>Descripción de la asignatura</h2>
+      <details class="collapsible" id="descripcion-asignatura" open>
+        <summary>Descripción de la asignatura</summary>
         <div class="readme-body">
           <h2>Robótica</h2>
 <p>Bienvenido al repositorio de la asignatura de Robótica para el Grado en Ingeniería de Computadores.</p>
 <p>En este repositorio se encuentran los recursos de la asignatura que se utilizarán durante el curso académico.</p>
 <h3>Resumen de la asignatura</h3>
-<p>&lt;table&gt; &lt;tr&gt;&lt;th&gt;Asignatura&lt;/th&gt;&lt;td&gt;Robótica&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Curso académico&lt;/th&gt;&lt;td&gt;2024-2025&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Centro&lt;/th&gt;&lt;td&gt;E.T.S.I. de Sistemas Informáticos&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Titulación&lt;/th&gt;&lt;td&gt;61CI - Grado en Ingenieria de Computadores&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Código&lt;/th&gt;&lt;td&gt;615000334&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Créditos&lt;/th&gt;&lt;td&gt;6 ECTS&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Carácter&lt;/th&gt;&lt;td&gt;Obligatoria&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Semestre&lt;/th&gt;&lt;td&gt;Séptimo&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Periodo de impartición&lt;/th&gt;&lt;td&gt;Septiembre a enero&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Idioma de impartición&lt;/th&gt;&lt;td&gt;Castellano&lt;/td&gt;&lt;/tr&gt; &lt;/table&gt;</p>
+<table>
+  <tr><th>Asignatura</th><td>Robótica</td></tr>
+  <tr><th>Curso académico</th><td>2024-2025</td></tr>
+  <tr><th>Centro</th><td>E.T.S.I. de Sistemas Informáticos</td></tr>
+  <tr><th>Titulación</th><td>61CI - Grado en Ingenieria de Computadores</td></tr>
+  <tr><th>Código</th><td>615000334</td></tr>
+  <tr><th>Créditos</th><td>6 ECTS</td></tr>
+  <tr><th>Carácter</th><td>Obligatoria</td></tr>
+  <tr><th>Semestre</th><td>Séptimo</td></tr>
+  <tr><th>Periodo de impartición</th><td>Septiembre a enero</td></tr>
+  <tr><th>Idioma de impartición</th><td>Castellano</td></tr>
+</table>
 <p><strong>Robótica</strong> es una asignatura con enfoque muy práctico donde se introducen los fundamentos del campo de la robótica, centrándose en la construcción y programación de robots móviles autónomos.</p>
 <p>Todo el material del curso estará relacionado directamente con los experimentos realizados en las prácticas; los estudiantes trabajarán en grupos construyendo y probando técnicas de sistemas robóticos cada vez más complejas para, con un poco de suerte, finalizar la asignatura con una competición de robots.</p>
 <h4>Sobre el concepto de robot y del estado actual del campo</h4>
@@ -167,10 +184,10 @@
 <p>---</p>
 <p>&gt; [1] Sección derivada de <a href="https://es.confcodeofconduct.com/" target="_blank" rel="noopener">confcodeofconduct.com</a>. Ayuda traduciendo o mejorando: en <a href="https://github.com/confcodeofconduct/confcodeofconduct.com" target="_blank" rel="noopener">github.com</a>. Trabajo licenciado bajo <a href="https://creativecommons.org/licenses/by/3.0/deed.es_ES" target="_blank" rel="noopener">Creative Commons Attribution 3.0 Unported License</a>.</p>
         </div>
-      </section>
+      </details>
 
-      <section id="diapositivas">
-        <h2 class="section-heading">Diapositivas</h2>
+      <details class="collapsible" id="diapositivas" open>
+        <summary>Diapositivas</summary>
         <main class="list" id="cards">
           
         <article class="card" id="tema-0-Presentaci-n" data-search="presentación de la asignatura robótica - grado en ingeniería de computadores información básica ¿de qué va la asignatura? ¿qué vamos a ver? objetivos ¿qué se espera que aprenda el estudiante? organización de la asignatura evaluación autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción presentación de la asignatura robótica. e.t.s.i. sistemas informáticos (upm) keywords robótica, presentación">
@@ -534,11 +551,11 @@
         </article>
         
         </main>
-      </section>
+      </details>
 
-      <section class="section-box contribute-box" id="contribuir" style="margin-top: 1.75rem;">
-        <h2>Contribuir</h2>
-        <p>Todo el material de la asignatura (diapositivas, estilos, imágenes y recursos) se mantiene en el repositorio de GitHub: <a href="https://github.com/blazaid/Robotica/" target="_blank" rel="noopener">https://github.com/blazaid/Robotica/</a>.</p>
+      <details class="collapsible contribute-box" id="contribuir" open>
+        <summary>Contribuir</summary>
+        <p>Todo el material de la asignatura (diapositivas, estilos, imágenes y recursos) se mantiene en el repositorio de GitHub: <a href="https://github.com/tu-usuario/tu-repositorio" target="_blank" rel="noopener">https://github.com/tu-usuario/tu-repositorio</a>.</p>
         <p>Si detectas erratas, quieres proponer mejoras o deseas añadir nuevo contenido útil para el curso, animamos al alumnado a participar mediante una <strong>Pull Request</strong>:</p>
         <ol>
           <li>Haz un <em>fork</em> del repositorio y crea una rama nueva con tus cambios.</li>
@@ -546,13 +563,13 @@
           <li>Abre una <em>Pull Request</em> explicando brevemente la aportación para su revisión.</li>
         </ol>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/blazaid/Robotica/" target="_blank" rel="noopener">Ir al repositorio en GitHub</a>
-          <a class="btn" href="https://github.com/blazaid/Robotica//pulls" target="_blank" rel="noopener">Ver Pull Requests</a>
+          <a class="btn primary" href="https://github.com/tu-usuario/tu-repositorio" target="_blank" rel="noopener">Ir al repositorio en GitHub</a>
+          <a class="btn" href="https://github.com/tu-usuario/tu-repositorio/pulls" target="_blank" rel="noopener">Ver Pull Requests</a>
         </div>
-      </section>
+      </details>
 
       <footer class="site-footer">
-        <p><strong>Copyright &copy; 2026 Departamento de Sistemas Informáticos — ETSISI (UPM).</strong> Este material se distribuye bajo la <strong>Licencia Pública General de GNU versión 3.0 (GPLv3)</strong>.</p>
+        <p><strong>Copyright &copy; 2026 Departamento de Sistemas Informáticos — E.T.S.I.S.I. (UPM).</strong> Este material se distribuye bajo la <strong>Licencia Pública General de GNU versión 3.0 (GPLv3)</strong>.</p>
         <p>Consulta el texto completo de la licencia en <a href="[https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0.html</a>.</p>
       </footer>
     </div>
@@ -560,10 +577,23 @@
   <script>
     const input = document.getElementById('filter');
     const cards = document.querySelectorAll('.card');
+    const slidesDetails = document.getElementById('diapositivas');
     input.addEventListener('input', () => {
       const q = input.value.toLowerCase().trim();
+      if (q && slidesDetails) slidesDetails.open = true;
       cards.forEach(card => {
         card.style.display = card.dataset.search.includes(q) ? '' : 'none';
+      });
+    });
+
+    document.querySelectorAll('.sidebar a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('href').slice(1);
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        const parentDetails = targetEl.closest('details');
+        if (parentDetails) parentDetails.open = true;
+        if (targetEl.tagName === 'DETAILS') targetEl.open = true;
       });
     });
   </script>
