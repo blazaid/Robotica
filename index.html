@@ -3,20 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robótica — Grado en Ingeniería de Computadores (E.T.S.I.S.I. - UPM)</title>
+  <title>Robótica — Grado en Ingeniería de Computadores (ETSISI - UPM)</title>
   <style>
     :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --accent: #2563eb; --border: #e2e8f0; }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; }
-    .wrap { max-width: 960px; margin: 0 auto; }
+    .layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 1.75rem; align-items: start; }
+    .sidebar { position: sticky; top: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; }
+    .sidebar-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.6rem; }
+    .sidebar input[type="search"] { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; margin-bottom: 1rem; background: #fff; }
+    .nav-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.25rem; }
+    .nav-list a { display: block; padding: 0.35rem 0.5rem; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .nav-list a:hover { background: #f1f5f9; color: var(--accent); }
+    .nav-sublist { list-style: none; padding-left: 0.75rem; margin: 0.25rem 0 0.75rem; border-left: 2px solid var(--border); display: grid; gap: 0.2rem; }
+    .nav-sublist a { display: block; padding: 0.25rem 0.45rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.82rem; }
+    .nav-sublist a:hover { color: var(--accent); background: #f8fafc; }
+    .content { min-width: 0; }
     header { margin-bottom: 1.5rem; }
     h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
     .meta { color: var(--muted); font-size: 0.9rem; }
-    input[type="search"] { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; margin-bottom: 1.5rem; background: #fff; }
+    .section-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; margin-bottom: 1.75rem; }
+    .section-box h2 { margin: 0 0 0.85rem; font-size: 1.3rem; }
+    .readme-body { font-size: 0.95rem; line-height: 1.6; color: #334155; }
+    .readme-body h3, .readme-body h4, .readme-body h5 { margin: 1rem 0 0.4rem; color: var(--text); }
+    .readme-body p { margin: 0.5rem 0; }
+    .readme-body ul, .readme-body ol { margin: 0.4rem 0; padding-left: 1.35rem; }
+    .readme-body pre { background: #0f172a; color: #f8fafc; padding: 0.85rem 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }
+    .readme-body code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    .readme-body pre code { background: none; padding: 0; color: inherit; }
+    .section-heading { margin: 0 0 1rem; font-size: 1.3rem; }
     .list { display: grid; gap: 1rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; scroll-margin-top: 1.5rem; }
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-    .card-top h2 { margin: 0; font-size: 1.15rem; }
+    .card-top h3 { margin: 0; font-size: 1.15rem; }
     .date { font-size: 0.8rem; color: var(--muted); background: #f1f5f9; padding: 0.25rem 0.65rem; border-radius: 999px; }
     .slide-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
     .meta-pill { font-size: 0.8rem; color: #334155; background: #f8fafc; border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 6px; }
@@ -31,9 +51,15 @@
     .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .btn { text-decoration: none; font-size: 0.875rem; padding: 0.45rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); color: var(--text); background: #fff; }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .contribute-box p { margin: 0.5rem 0; color: #334155; line-height: 1.55; }
+    .contribute-box ol { margin: 0.5rem 0 1rem; padding-left: 1.35rem; color: #334155; line-height: 1.55; }
     footer.site-footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
     footer.site-footer a { color: var(--accent); text-decoration: none; }
     footer.site-footer a:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
     @media (max-width: 720px) {
       .card-grid { grid-template-columns: 1fr; }
       .preview-col { max-width: 320px; }
@@ -41,17 +67,115 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Robótica — Grado en Ingeniería de Computadores (E.T.S.I.S.I. - UPM)</h1>
-      <div class="meta">Última actualización del portal: 02/12/2026 09:12</div>
-    </header>
-    <input type="search" id="filter" placeholder="Buscar por título, contenido, autor, descripción o keywords..." />
-    <main class="list" id="cards">
-      
-        <article class="card" data-search="presentación de la asignatura robótica - grado en ingeniería de computadores información básica ¿de qué va la asignatura? ¿qué vamos a ver? objetivos ¿qué se espera que aprenda el estudiante? organización de la asignatura evaluación autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción presentación de la asignatura robótica. e.t.s.i. sistemas informáticos (upm) keywords robótica, presentación">
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación y búsqueda">
+      <div class="sidebar-title">Buscar</div>
+      <input type="search" id="filter" placeholder="Buscar diapositivas..." />
+      <div class="sidebar-title">Secciones</div>
+      <ul class="nav-list">
+        <li><a href="#descripcion-asignatura">Descripción de la asignatura</a></li>
+        <li><a href="#diapositivas">Diapositivas</a></li>
+        <li><a href="#contribuir">Contribuir</a></li>
+      </ul>
+      <div class="sidebar-title">Temas</div>
+      <ul class="nav-sublist">
+        <li><a href="#tema-0-Presentaci-n">Presentación de la asignatura</a></li>
+<li><a href="#tema-1-Introducci-n-a-la-rob-tica">Introducción a la robótica</a></li>
+<li><a href="#tema-2-1-Percepci-n-y-actuaci-n-sobre-el-entorno">Percepción y actuación sobre el entorno</a></li>
+<li><a href="#tema-2-2-Visi-n-artificial">Visión artificial</a></li>
+<li><a href="#tema-2-3-Deep-learning-en-visi-n">Deep learning en visión</a></li>
+<li><a href="#tema-2-4-Introducci-n-a-TinyML-con-Keras-y-TensorFlow-Lite">Introducción a TinyML con Keras y TensorFlow Lite</a></li>
+<li><a href="#tema-3-1-Introducci-n-al-control-cl-sico-y-borroso">Control clásico y control borroso</a></li>
+<li><a href="#tema-3-2-Arquitecturas-de-control">Control, planificación y optimización</a></li>
+<li><a href="#tema-3-3-Optimizaci-n-de-controladores">Optimización de controladores</a></li>
+<li><a href="#tema-3-4-Algoritmos-evolutivos">Algoritmos evolutivos</a></li>
+<li><a href="#tema-4-2-Programaci-n-de-softbots">Programación de softbots</a></li>
+<li><a href="#tema-4-3-Robotic-Process-Automation-RPA-">Robotic Process Automation (RPA)</a></li>
+<li><a href="#tema-Pr-cticas-1-El-entorno-de-simulaci-n-Webots">El entorno de simulación Webots</a></li>
+<li><a href="#tema-Pr-cticas-1-Instalaci-n-en-Windows">Instalación de Webots y ROS2 en Windows</a></li>
+<li><a href="#tema-Pr-cticas-2-Robot-Operating-System-ROS2-">Robot Operating System (ROS)</a></li>
+      </ul>
+    </aside>
+
+    <div class="content">
+      <header>
+        <h1>Robótica — Grado en Ingeniería de Computadores (ETSISI - UPM)</h1>
+        <div class="meta">Última actualización del portal: 02/12/2026 09:22</div>
+      </header>
+
+      <section class="section-box" id="descripcion-asignatura">
+        <h2>Descripción de la asignatura</h2>
+        <div class="readme-body">
+          <h2>Robótica</h2>
+<p>Bienvenido al repositorio de la asignatura de Robótica para el Grado en Ingeniería de Computadores.</p>
+<p>En este repositorio se encuentran los recursos de la asignatura que se utilizarán durante el curso académico.</p>
+<h3>Resumen de la asignatura</h3>
+<p>&lt;table&gt; &lt;tr&gt;&lt;th&gt;Asignatura&lt;/th&gt;&lt;td&gt;Robótica&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Curso académico&lt;/th&gt;&lt;td&gt;2024-2025&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Centro&lt;/th&gt;&lt;td&gt;E.T.S.I. de Sistemas Informáticos&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Titulación&lt;/th&gt;&lt;td&gt;61CI - Grado en Ingenieria de Computadores&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Código&lt;/th&gt;&lt;td&gt;615000334&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Créditos&lt;/th&gt;&lt;td&gt;6 ECTS&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Carácter&lt;/th&gt;&lt;td&gt;Obligatoria&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Semestre&lt;/th&gt;&lt;td&gt;Séptimo&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Periodo de impartición&lt;/th&gt;&lt;td&gt;Septiembre a enero&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th&gt;Idioma de impartición&lt;/th&gt;&lt;td&gt;Castellano&lt;/td&gt;&lt;/tr&gt; &lt;/table&gt;</p>
+<p><strong>Robótica</strong> es una asignatura con enfoque muy práctico donde se introducen los fundamentos del campo de la robótica, centrándose en la construcción y programación de robots móviles autónomos.</p>
+<p>Todo el material del curso estará relacionado directamente con los experimentos realizados en las prácticas; los estudiantes trabajarán en grupos construyendo y probando técnicas de sistemas robóticos cada vez más complejas para, con un poco de suerte, finalizar la asignatura con una competición de robots.</p>
+<h4>Sobre el concepto de robot y del estado actual del campo</h4>
+<p>El término <strong>robot</strong> fue utilizado por primera vez por un dramaturgo checo alrededor de 1920, pero la fascinación de la humanidad por los constructos capaces de percibir el entorno y actuar sobre él ha existido desde siempre.</p>
+<p>A día de hoy, disponemos de hardware potente muy asequible, lo que nos permite a prácticamente todos construir (casi) cualquier tipo de robot para múltiples aplicaciones: robots industriales, aspiradoras, drones de reparto, coches autónomos y un largo etcétera. Aunque se trata de un campo de investigación activo, los bloques fundamentales como el modelado, el control o la percepción, están muy bien asentados.</p>
+<h3>Contenido</h3>
+<ol>
+<li>Introducción a la robótica</li>
+<li>Definición de robot</li>
+<li>Historia de la robótica</li>
+<li>Aplicaciones de la robótica</li>
+<li>Tipos de robots</li>
+<li>Percepción y actuación sobre el entorno</li>
+<li>Sensores para la navegación</li>
+<li>Visión artificial</li>
+<li>Control, planificación y optimización</li>
+<li>Control clásico y control borroso</li>
+<li>Arquitecturas de control</li>
+<li>Optimización de controladores mediante computación evolutiva</li>
+<li>Políticas de decisión y aprendizaje por refuerzo</li>
+<li>Robótica software</li>
+<li>Arquitecturas de robots software</li>
+<li>Programación de <em>softbots</em></li>
+<li><em>Robotic Process Automation</em> (RPA)</li>
+</ol>
+<p>Aunque cuenta con contenido teórico, la asignatura está orientada a la práctica, y se utilizará tanto el <em>framework</em> de desarrollo ROS2 como el entorno de simulación Webots para la realización de las prácticas. El lenguaje de programación utilizado para ambos será Python 3, y el sistema operativo Ubuntu GNU/Linux 22.04.</p>
+<h3>Evaluación de la asignatura</h3>
+<p>La evaluación es eminentemente práctica, por lo que se recomienda a los estudiantes que asistan a las clases y realicen las prácticas en grupo, ya que éstas tienen un gran peso en la nota final.</p>
+<h4>Evaluación ordinaria</h4>
+<p><strong>Parte teórica</strong>, consistente en 4 cuestionarios telemáticos (uno por cada tema) con un peso del 5% de la nota cada uno (<strong>20%</strong> en total).</p>
+<p><strong>Prácticas presenciales</strong> en grupo:</p>
+<ul>
+<li>Práctica 1. Práctica de robótica hardware (40%)</li>
+<li>Práctica 2. Práctica de robótica software (40%)</li>
+</ul>
+<h4>Evaluación extraordinaria</h4>
+<p>Un <strong>examen teórico</strong> (<strong>20%</strong> de peso sobre la nota final) de tipo test consistente en cuestiones relacionadas con los temas de la asignatura.</p>
+<p>La entrega de las <strong>prácticas</strong> realizadas durante el curso (<strong>80%</strong> de peso sobre la nota final), donde existe la posibilidad de que el estudiante sea convocado para la exposición de la misma.</p>
+<h3>Código de conducta de la asignatura [1]</h3>
+<p>Se requiere que estudiantes y docentes acepten el siguiente código de conducta. La coordinación de la asignatura hará cumplir este código a lo largo del curso. Esperamos la colaboración de todos los participantes para ayudar a asegurar un ambiente seguro.</p>
+<h4>La versión rápida</h4>
+<p>Esta asignatura pretende ofrecer una experiencia libre de abusos para todas las personas, independientemente de su género, orientación sexual, discapacidad, apariencia física, talla, raza o religión. No toleramos abusos en ninguna de sus formas. El lenguaje e imágenes abusivos no son apropiados para ningún ámbito de la asignatura, incluidas diapositivas, trabajos entregados, comentarios en Moodle, X/Twitter y otros medios online. <strong>Las personas que violen estas reglas pueden ser sancionadas o expulsadas de las clases o exámenes</strong>.</p>
+<h4>La versión no tan rápida</h4>
+<p>Los abusos incluyen: comentarios ofensivos relativos a género, orientación sexual, discapacidad, apariencia física, talla, raza, religión, imágenes sexuales en espacios públicos, intimidación deliberada, acoso, persecución, fotografía o grabación de abusos, interrupciones continuadas de clases u otros eventos, contacto físico inapropiado y atención sexual no deseada.</p>
+<p>Se espera que las personas instadas a parar cualquier comportamiento abusivo obedezcan inmediatamente.</p>
+<p>Si una persona incurre en un comportamiento abusivo, la coordinación de la asignatura puede tomar cualquier acción que estime oportuna, <strong>incluyendo advertencias o expulsión de asistencia a clases</strong>.</p>
+<p>Si estás sufriendo algún abuso, adviertes abusos sobre otra persona, o tienes alguna otra preocupación, por favor contacta con la coordinación de la asignatura inmediatamente.</p>
+<p>La coordinación estará encantada de ayudar a contactar con la seguridad de la universidad o con las autoridades locales, proveer escolta o asistir de cualquier otra manera a las personas que estén sufriendo abusos para que se sientan seguras mientras dure la asignatura. Valoramos tu apoyo en este aspecto.</p>
+<p>Esperamos que todos los participantes sigan estas reglas en todas las clases, talleres, tutorías, exámenes y eventos relacionados con la asignatura.</p>
+<h3>Licencia</h3>
+<p>El contenido y los materiales de este repositorio, excepto el código, están licenciados bajo la licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons - Atribución-NoComercial-CompartirIgual 4.0</a>, lo que permite su uso no comercial, adaptación y compartición siempre y cuando se atribuya correctamente y se mantenga la misma licencia.</p>
+<p>El código de este repositorio, salvo que se especifique lo contrario en los propios archivos, está licenciado bajo la <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">Licencia Pública General de GNU versión 3.0</a>, lo cual le otorga la libertad de usar, modificar y distribuir el código, incluso con fines comerciales, siempre y cuando las modificaciones o trabajos derivados estén licenciados bajo la GPLv3.</p>
+<p>No está de más revisar y comprender los términos y condiciones específicos de cada licencia antes de utilizar o redistribuir cualquier contenido o código de este repositorio. Para más claridad, consulta los archivos de licencia incluidos o contacta directamente con alguno de los propietarios del repositorio.</p>
+<p>---</p>
+<p>&gt; [1] Sección derivada de <a href="https://es.confcodeofconduct.com/" target="_blank" rel="noopener">confcodeofconduct.com</a>. Ayuda traduciendo o mejorando: en <a href="https://github.com/confcodeofconduct/confcodeofconduct.com" target="_blank" rel="noopener">github.com</a>. Trabajo licenciado bajo <a href="https://creativecommons.org/licenses/by/3.0/deed.es_ES" target="_blank" rel="noopener">Creative Commons Attribution 3.0 Unported License</a>.</p>
+        </div>
+      </section>
+
+      <section id="diapositivas">
+        <h2 class="section-heading">Diapositivas</h2>
+        <main class="list" id="cards">
+          
+        <article class="card" id="tema-0-Presentaci-n" data-search="presentación de la asignatura robótica - grado en ingeniería de computadores información básica ¿de qué va la asignatura? ¿qué vamos a ver? objetivos ¿qué se espera que aprenda el estudiante? organización de la asignatura evaluación autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción presentación de la asignatura robótica. e.t.s.i. sistemas informáticos (upm) keywords robótica, presentación">
           <div class="card-top">
-            <h2>Presentación de la asignatura</h2>
+            <h3>Presentación de la asignatura</h3>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández, Raúl Lara Cabrera</span><span class="meta-pill"><strong>Descripción:</strong> Presentación de la asignatura Robótica. E.T.S.I. Sistemas Informáticos (UPM)</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Presentación</span></div>
@@ -73,9 +197,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="introducción a la robótica robótica - grado en ingeniería de computadores ¿qué es un robot? ¿es necesario que sea una máquina autónoma? ¿es necesario que actúe sobre el mundo físico? tres perspectivas complementarias definición de robot (i): perspectiva lexicográfica definición de robot (ii): perspectiva normativa etimología autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción introducción académica a la robótica: definiciones normativas, evolución histórica, taxonomía, fundamentos matemáticos de los grados de libertad y panorama actual del campo keywords robótica, introducción, iso 8373, grados de libertad">
+        <article class="card" id="tema-1-Introducci-n-a-la-rob-tica" data-search="introducción a la robótica robótica - grado en ingeniería de computadores ¿qué es un robot? ¿es necesario que sea una máquina autónoma? ¿es necesario que actúe sobre el mundo físico? tres perspectivas complementarias definición de robot (i): perspectiva lexicográfica definición de robot (ii): perspectiva normativa etimología autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción introducción académica a la robótica: definiciones normativas, evolución histórica, taxonomía, fundamentos matemáticos de los grados de libertad y panorama actual del campo keywords robótica, introducción, iso 8373, grados de libertad">
           <div class="card-top">
-            <h2>Introducción a la robótica</h2>
+            <h3>Introducción a la robótica</h3>
             <span class="date">Actualizado: 14/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández, Raúl Lara Cabrera</span><span class="meta-pill"><strong>Descripción:</strong> Introducción académica a la robótica: definiciones normativas, evolución histórica, taxonomía, fundamentos matemáticos de los grados de libertad y panorama actual del campo</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Introducción, ISO 8373, Grados de libertad</span></div>
@@ -97,9 +221,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="percepción y actuación sobre el entorno robótica - grado en ingeniería de computadores introducción percepción clasificación de los sensores magnitudes físicas medidas rendimiento de los sensores sensores de posición sensores de motores/ruedas: encoders autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción percepción y actuación sobre el entorno: clasificación y fundamentos de sensores y actuadores robóticos keywords robótica, percepción, actuación, sensores, actuadores">
+        <article class="card" id="tema-2-1-Percepci-n-y-actuaci-n-sobre-el-entorno" data-search="percepción y actuación sobre el entorno robótica - grado en ingeniería de computadores introducción percepción clasificación de los sensores magnitudes físicas medidas rendimiento de los sensores sensores de posición sensores de motores/ruedas: encoders autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción percepción y actuación sobre el entorno: clasificación y fundamentos de sensores y actuadores robóticos keywords robótica, percepción, actuación, sensores, actuadores">
           <div class="card-top">
-            <h2>Percepción y actuación sobre el entorno</h2>
+            <h3>Percepción y actuación sobre el entorno</h3>
             <span class="date">Actualizado: 25/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández, Raúl Lara Cabrera</span><span class="meta-pill"><strong>Descripción:</strong> Percepción y actuación sobre el entorno: clasificación y fundamentos de sensores y actuadores robóticos</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Percepción, Actuación, Sensores, Actuadores</span></div>
@@ -121,9 +245,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="visión artificial robótica - grado en ingeniería de computadores la visión física y biológica ¿qué es la visión? el espectro electromagnético visible (i) el espectro electromagnético visible (y ii) la visión en el ser humano conos bastones autor alberto díaz álvarez, guillermo iglesias hernández descripción conceptos de qué es la visión y cómo influye este concepto dentro del área de la percepción en la robótica keywords robótica, percepción, visión">
+        <article class="card" id="tema-2-2-Visi-n-artificial" data-search="visión artificial robótica - grado en ingeniería de computadores la visión física y biológica ¿qué es la visión? el espectro electromagnético visible (i) el espectro electromagnético visible (y ii) la visión en el ser humano conos bastones autor alberto díaz álvarez, guillermo iglesias hernández descripción conceptos de qué es la visión y cómo influye este concepto dentro del área de la percepción en la robótica keywords robótica, percepción, visión">
           <div class="card-top">
-            <h2>Visión artificial</h2>
+            <h3>Visión artificial</h3>
             <span class="date">Actualizado: 21/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández</span><span class="meta-pill"><strong>Descripción:</strong> Conceptos de qué es la visión y cómo influye este concepto dentro del área de la percepción en la robótica</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Percepción, Visión</span></div>
@@ -145,9 +269,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="deep learning en visión robótica - grado en ingeniería de computadores neurona biológica vs. artificial neurona biológica neurona artificial inferencia o propagación estructura de capas ¿por qué introducir más capas? funciones de activación autor alberto díaz álvarez, guillermo iglesias hernández descripción el deep learning como herramienta para la visión por computador keywords robótica, percepción, visión">
+        <article class="card" id="tema-2-3-Deep-learning-en-visi-n" data-search="deep learning en visión robótica - grado en ingeniería de computadores neurona biológica vs. artificial neurona biológica neurona artificial inferencia o propagación estructura de capas ¿por qué introducir más capas? funciones de activación autor alberto díaz álvarez, guillermo iglesias hernández descripción el deep learning como herramienta para la visión por computador keywords robótica, percepción, visión">
           <div class="card-top">
-            <h2>Deep learning en visión</h2>
+            <h3>Deep learning en visión</h3>
             <span class="date">Actualizado: 21/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández</span><span class="meta-pill"><strong>Descripción:</strong> El deep learning como herramienta para la visión por computador</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Percepción, Visión</span></div>
@@ -169,9 +293,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="introducción a tinyml con keras y tensorflow lite robótica - grado en ingeniería de computadores introducción a tinyml ¿qué es esto de tinyml? importancia en el edge computing tensorflow lite (tflite) ¿qué es tensorflow lite? flujo de trabajo con keras y tensorflow lite ¡gracias! autor alberto díaz álvarez, guillermo iglesias hernández descripción tensorflow lite como framework para el desarrollo de aplicaciones de aprendizaje automático en dispositivos de recursos limitados keywords robótica, percepción, visión">
+        <article class="card" id="tema-2-4-Introducci-n-a-TinyML-con-Keras-y-TensorFlow-Lite" data-search="introducción a tinyml con keras y tensorflow lite robótica - grado en ingeniería de computadores introducción a tinyml ¿qué es esto de tinyml? importancia en el edge computing tensorflow lite (tflite) ¿qué es tensorflow lite? flujo de trabajo con keras y tensorflow lite ¡gracias! autor alberto díaz álvarez, guillermo iglesias hernández descripción tensorflow lite como framework para el desarrollo de aplicaciones de aprendizaje automático en dispositivos de recursos limitados keywords robótica, percepción, visión">
           <div class="card-top">
-            <h2>Introducción a TinyML con Keras y TensorFlow Lite</h2>
+            <h3>Introducción a TinyML con Keras y TensorFlow Lite</h3>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández</span><span class="meta-pill"><strong>Descripción:</strong> TensorFlow Lite como framework para el desarrollo de aplicaciones de aprendizaje automático en dispositivos de recursos limitados</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Percepción, Visión</span></div>
@@ -193,9 +317,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="control clásico y control borroso robótica - grado en ingeniería de computadores la teoría del control (i) la teoría del control (y ii) función de transferencia ingeniería automática sistemas de control (controladores) error y rebasamiento en un controlador clasificación según anticipación a la salida autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción control, planificación y optimización keywords robótica, introducción">
+        <article class="card" id="tema-3-1-Introducci-n-al-control-cl-sico-y-borroso" data-search="control clásico y control borroso robótica - grado en ingeniería de computadores la teoría del control (i) la teoría del control (y ii) función de transferencia ingeniería automática sistemas de control (controladores) error y rebasamiento en un controlador clasificación según anticipación a la salida autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción control, planificación y optimización keywords robótica, introducción">
           <div class="card-top">
-            <h2>Control clásico y control borroso</h2>
+            <h3>Control clásico y control borroso</h3>
             <span class="date">Actualizado: 19/10/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández, Raúl Lara Cabrera</span><span class="meta-pill"><strong>Descripción:</strong> Control, planificación y optimización</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Introducción</span></div>
@@ -217,9 +341,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="control, planificación y optimización robótica - grado en ingeniería de computadores razonamiento en robots inteligencia algunas definiciones elementos relacionados con la inteligencia balance tiempo/reacción en el control de robots niveles de complejidad cognitiva que controlar ¿qué es un agente? autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción control, planificación y optimización keywords robótica, introducción">
+        <article class="card" id="tema-3-2-Arquitecturas-de-control" data-search="control, planificación y optimización robótica - grado en ingeniería de computadores razonamiento en robots inteligencia algunas definiciones elementos relacionados con la inteligencia balance tiempo/reacción en el control de robots niveles de complejidad cognitiva que controlar ¿qué es un agente? autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción control, planificación y optimización keywords robótica, introducción">
           <div class="card-top">
-            <h2>Control, planificación y optimización</h2>
+            <h3>Control, planificación y optimización</h3>
             <span class="date">Actualizado: 23/10/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández, Raúl Lara Cabrera</span><span class="meta-pill"><strong>Descripción:</strong> Control, planificación y optimización</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Introducción</span></div>
@@ -241,9 +365,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="optimización de controladores robótica - grado en ingeniería de computadores optimización fundamentos de la optimización propósito ejemplo: optimización manual de parámetros de un controlador pid equilibrio entre exploración y explotación computación evolutiva para la optimización de controladores aprendizaje por refuerzo para optimizar comportamientos autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción control, planificación y optimización keywords robótica, introducción">
+        <article class="card" id="tema-3-3-Optimizaci-n-de-controladores" data-search="optimización de controladores robótica - grado en ingeniería de computadores optimización fundamentos de la optimización propósito ejemplo: optimización manual de parámetros de un controlador pid equilibrio entre exploración y explotación computación evolutiva para la optimización de controladores aprendizaje por refuerzo para optimizar comportamientos autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción control, planificación y optimización keywords robótica, introducción">
           <div class="card-top">
-            <h2>Optimización de controladores</h2>
+            <h3>Optimización de controladores</h3>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández, Raúl Lara Cabrera</span><span class="meta-pill"><strong>Descripción:</strong> Control, planificación y optimización</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Introducción</span></div>
@@ -265,9 +389,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="algoritmos evolutivos robótica - grado en ingeniería de computadores introducción definición aplicaciones ventajas e inconvenientes elementos de un algoritmo evolutivo genotipo vs. fenotipo codificación de individuos autor alberto díaz álvarez, guillermo iglesias hernández descripción control, planificación y optimización keywords robótica, introducción">
+        <article class="card" id="tema-3-4-Algoritmos-evolutivos" data-search="algoritmos evolutivos robótica - grado en ingeniería de computadores introducción definición aplicaciones ventajas e inconvenientes elementos de un algoritmo evolutivo genotipo vs. fenotipo codificación de individuos autor alberto díaz álvarez, guillermo iglesias hernández descripción control, planificación y optimización keywords robótica, introducción">
           <div class="card-top">
-            <h2>Algoritmos evolutivos</h2>
+            <h3>Algoritmos evolutivos</h3>
             <span class="date">Actualizado: 29/10/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández</span><span class="meta-pill"><strong>Descripción:</strong> Control, planificación y optimización</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Introducción</span></div>
@@ -289,9 +413,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="programación de softbots robótica - grado en ingeniería de computadores objetivos de aprendizaje de hoy bloque 1 servicios accesibles a través de internet el modelo cliente-servidor el protocolo http url: identificando recursos en la web mensajes en http: request y response autor alberto díaz álvarez, guillermo iglesias hernández descripción servicios accesibles a través de internet, web scraping en profundidad y programación práctica de softbots, desde http hasta agentes basados en llm keywords robótica, softbots, web scraping, apis, rest">
+        <article class="card" id="tema-4-2-Programaci-n-de-softbots" data-search="programación de softbots robótica - grado en ingeniería de computadores objetivos de aprendizaje de hoy bloque 1 servicios accesibles a través de internet el modelo cliente-servidor el protocolo http url: identificando recursos en la web mensajes en http: request y response autor alberto díaz álvarez, guillermo iglesias hernández descripción servicios accesibles a través de internet, web scraping en profundidad y programación práctica de softbots, desde http hasta agentes basados en llm keywords robótica, softbots, web scraping, apis, rest">
           <div class="card-top">
-            <h2>Programación de softbots</h2>
+            <h3>Programación de softbots</h3>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández</span><span class="meta-pill"><strong>Descripción:</strong> Servicios accesibles a través de Internet, web scraping en profundidad y programación práctica de softbots, desde HTTP hasta agentes basados en LLM</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Softbots, Web scraping, APIs, REST</span></div>
@@ -313,9 +437,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="robotic process automation (rpa) robótica - grado en ingeniería de computadores objetivos de aprendizaje de hoy ¿qué es rpa? automatización robótica de procesos evolución histórica por qué importa rpa automatización tradicional vs. rpa bots attended vs. unattended autor alberto díaz álvarez, guillermo iglesias hernández descripción automatización robótica de procesos: arquitectura, herramientas, procesamiento inteligente de documentos, automatización agéntica y su lugar en la robótica software keywords robótica, rpa, automatización, hiperautomatización">
+        <article class="card" id="tema-4-3-Robotic-Process-Automation-RPA-" data-search="robotic process automation (rpa) robótica - grado en ingeniería de computadores objetivos de aprendizaje de hoy ¿qué es rpa? automatización robótica de procesos evolución histórica por qué importa rpa automatización tradicional vs. rpa bots attended vs. unattended autor alberto díaz álvarez, guillermo iglesias hernández descripción automatización robótica de procesos: arquitectura, herramientas, procesamiento inteligente de documentos, automatización agéntica y su lugar en la robótica software keywords robótica, rpa, automatización, hiperautomatización">
           <div class="card-top">
-            <h2>Robotic Process Automation (RPA)</h2>
+            <h3>Robotic Process Automation (RPA)</h3>
             <span class="date">Actualizado: 30/11/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández</span><span class="meta-pill"><strong>Descripción:</strong> Automatización Robótica de Procesos: arquitectura, herramientas, procesamiento inteligente de documentos, automatización agéntica y su lugar en la robótica software</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, RPA, Automatización, Hiperautomatización</span></div>
@@ -337,9 +461,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="el entorno de simulación webots robótica - grado en ingeniería de computadores introducción importancia de la simulación en robótica ¿qué es webots1? algunos términos comunes instalación del simulador un vistazo a la interfaz interfaz de webots autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción entorno de simulación para el desarrollo de aplicaciones robóticas keywords robótica, introducción">
+        <article class="card" id="tema-Pr-cticas-1-El-entorno-de-simulaci-n-Webots" data-search="el entorno de simulación webots robótica - grado en ingeniería de computadores introducción importancia de la simulación en robótica ¿qué es webots1? algunos términos comunes instalación del simulador un vistazo a la interfaz interfaz de webots autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción entorno de simulación para el desarrollo de aplicaciones robóticas keywords robótica, introducción">
           <div class="card-top">
-            <h2>El entorno de simulación Webots</h2>
+            <h3>El entorno de simulación Webots</h3>
             <span class="date">Actualizado: 01/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández, Raúl Lara Cabrera</span><span class="meta-pill"><strong>Descripción:</strong> Entorno de simulación para el desarrollo de aplicaciones robóticas</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Introducción</span></div>
@@ -361,9 +485,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="instalación de webots y ros2 en windows instalación de webots y ros2 en windows utilizando wsl2 robótica - grado en ingeniería de computadores explicación general ¿por qué no utilizar una máquina virtual? instalación de wsl2 instalar windows subsystem for linux instalación de webots y ros2 instalar webots autor ander regidor descripción instrucciones para la instalación de webots y ros2 utilizando wsl2 keywords robótica, introducción">
+        <article class="card" id="tema-Pr-cticas-1-Instalaci-n-en-Windows" data-search="instalación de webots y ros2 en windows instalación de webots y ros2 en windows utilizando wsl2 robótica - grado en ingeniería de computadores explicación general ¿por qué no utilizar una máquina virtual? instalación de wsl2 instalar windows subsystem for linux instalación de webots y ros2 instalar webots autor ander regidor descripción instrucciones para la instalación de webots y ros2 utilizando wsl2 keywords robótica, introducción">
           <div class="card-top">
-            <h2>Instalación de Webots y ROS2 en Windows</h2>
+            <h3>Instalación de Webots y ROS2 en Windows</h3>
             <span class="date">Actualizado: 14/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Ander Regidor</span><span class="meta-pill"><strong>Descripción:</strong> Instrucciones para la instalación de Webots y ROS2 utilizando WSL2</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Introducción</span></div>
@@ -385,9 +509,9 @@
           </div>
         </article>
         
-        <article class="card" data-search="robot operating system (ros) robótica - grado en ingeniería de computadores introducción ¿qué es robot operating system (ros)? ¿para qué? podemos programarlos desde cero ya entiendo, no reinventar la rueda versiones ¿y qué vamos a ver? instalación de ros2 autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción introducción a la estructura fundamental y a las herramientas esenciales de ros. se enfatiza la modularidad y flexibilidad de la biblioteca, detallando cómo facilita la colaboración y el desarrollo rápido en proyectos de robótica. keywords robótica, robot operating system, ros, introducción">
+        <article class="card" id="tema-Pr-cticas-2-Robot-Operating-System-ROS2-" data-search="robot operating system (ros) robótica - grado en ingeniería de computadores introducción ¿qué es robot operating system (ros)? ¿para qué? podemos programarlos desde cero ya entiendo, no reinventar la rueda versiones ¿y qué vamos a ver? instalación de ros2 autor alberto díaz álvarez, guillermo iglesias hernández, raúl lara cabrera descripción introducción a la estructura fundamental y a las herramientas esenciales de ros. se enfatiza la modularidad y flexibilidad de la biblioteca, detallando cómo facilita la colaboración y el desarrollo rápido en proyectos de robótica. keywords robótica, robot operating system, ros, introducción">
           <div class="card-top">
-            <h2>Robot Operating System (ROS)</h2>
+            <h3>Robot Operating System (ROS)</h3>
             <span class="date">Actualizado: 25/09/2026</span>
           </div>
           <div class="slide-meta"><span class="meta-pill"><strong>Autor:</strong> Alberto Díaz Álvarez, Guillermo Iglesias Hernández, Raúl Lara Cabrera</span><span class="meta-pill"><strong>Descripción:</strong> Introducción a la estructura fundamental y a las herramientas esenciales de ROS. Se enfatiza la modularidad y flexibilidad de la biblioteca, detallando cómo facilita la colaboración y el desarrollo rápido en proyectos de robótica.</span><span class="meta-pill"><strong>Keywords:</strong> Robótica, Robot Operating System, ROS, Introducción</span></div>
@@ -409,11 +533,29 @@
           </div>
         </article>
         
-    </main>
-    <footer class="site-footer">
-      <p><strong>Copyright &copy; 2026 Departamento de Sistemas Informáticos — E.T.S.I.S.I. (UPM).</strong> Este material se distribuye bajo la <strong>Licencia Pública General de GNU versión 3.0 (GPLv3)</strong>.</p>
-      <p>Consulta el texto completo de la licencia en <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0.html</a>.</p>
-    </footer>
+        </main>
+      </section>
+
+      <section class="section-box contribute-box" id="contribuir" style="margin-top: 1.75rem;">
+        <h2>Contribuir</h2>
+        <p>Todo el material de la asignatura (diapositivas, estilos, imágenes y recursos) se mantiene en el repositorio de GitHub: <a href="https://github.com/blazaid/Robotica/" target="_blank" rel="noopener">https://github.com/blazaid/Robotica/</a>.</p>
+        <p>Si detectas erratas, quieres proponer mejoras o deseas añadir nuevo contenido útil para el curso, animamos al alumnado a participar mediante una <strong>Pull Request</strong>:</p>
+        <ol>
+          <li>Haz un <em>fork</em> del repositorio y crea una rama nueva con tus cambios.</li>
+          <li>Añade o edita el material correspondiente siguiendo el formato de la asignatura.</li>
+          <li>Abre una <em>Pull Request</em> explicando brevemente la aportación para su revisión.</li>
+        </ol>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/blazaid/Robotica/" target="_blank" rel="noopener">Ir al repositorio en GitHub</a>
+          <a class="btn" href="https://github.com/blazaid/Robotica//pulls" target="_blank" rel="noopener">Ver Pull Requests</a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p><strong>Copyright &copy; 2026 Departamento de Sistemas Informáticos — ETSISI (UPM).</strong> Este material se distribuye bajo la <strong>Licencia Pública General de GNU versión 3.0 (GPLv3)</strong>.</p>
+        <p>Consulta el texto completo de la licencia en <a href="[https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0.html</a>.</p>
+      </footer>
+    </div>
   </div>
   <script>
     const input = document.getElementById('filter');
