@@ -38,14 +38,11 @@ jobs:
           MARP_USER: root:root
 
       - name: Generate 16:9 slide thumbnails 🖼️
-        run: |
-          sudo apt-get update && sudo apt-get install -y poppler-utils
-          mkdir -p build/Slides/thumbs
-          for pdf in build/Slides/*.pdf; do
-            [ -e "$pdf" ] || continue
-            base=$(basename "$pdf" .pdf)
-            pdftoppm -png -f 1 -l 1 -scale-to-x 640 -singlefile "$pdf" "build/Slides/thumbs/$base"
-          done
+        uses: docker://marpteam/marp-cli:v1.7.0
+        with:
+          args: -I Slides/ -o build/Slides/thumbs/ --image png --allow-local-files --theme-set Slides/styles/
+        env:
+          MARP_USER: root:root
 
       - name: Setup Python 🐍
         uses: actions/setup-python@v5

@@ -9,8 +9,10 @@ import yaml
 
 SLIDES_DIR = "Slides"
 BUILD_DIR = "build"
-COURSE_TITLE = "Robótica — Grado en Ingeniería de Computadores (E.T.S.I.S.I. - UPM)"
-AUTHOR_NAME = "Departamento de Sistemas Informáticos — E.T.S.I.S.I. (UPM)"
+README_FILE = "README.md"
+COURSE_TITLE = "Robótica — Grado en Ingeniería de Computadores (ETSISI - UPM)"
+AUTHOR_NAME = "Departamento de Sistemas Informáticos — ETSISI (UPM)"
+REPO_URL = "https://github.com/blazaid/Robotica/"
 TIMEZONE = ZoneInfo("Europe/Madrid")
 
 
@@ -18,6 +20,142 @@ def strip_basic_tags(text: str) -> str:
     """Elimina etiquetas HTML simples como <i>...</i> para mostrar texto limpio."""
     cleaned = re.sub(r"<[^>]+>", "", str(text))
     return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def format_inline_md(text: str) -> str:
+    """Convierte enlaces [texto](url), negrita, cursiva y código inline básicos a HTML seguro."""
+    placeholders: list[str] = []
+
+    def stash(raw_html: str) -> str:
+        placeholders.append(raw_html)
+        return f"@@MDTOKEN{len(placeholders) - 1}@@"
+
+    # Enlaces [texto](url)
+    def repl_link(m: re.Match) -> str:
+        label = html.escape(m.group(1).strip())
+        href = m.group(2).strip()
+        if href.startswith(("http://", "https://", "./", "../", "/")):
+            safe_href = html.escape(href, quote=True)
+            return stash(f'<a href="{safe_href}" target="_blank" rel="noopener">{label}</a>')
+        return label
+
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
+    # Código inline `code`
+    s = re.sub(r"`([^`]+)`", lambda m: stash(f"<code>{html.escape(m.group(1))}</code>"), s)
+
+    escaped = html.escape(s)
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"__(.+?)__", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", escaped)
+    escaped = re.sub(r"(?<!_)_([^_]+)_(?!_)", r"<em>\1</em>", escaped)
+
+    for idx, raw in enumerate(placeholders):
+        escaped = escaped.replace(f"@@MDTOKEN{idx}@@", raw)
+    return escaped
+
+
+def readme_to_html(filepath: str) -> str:
+    """Convierte el README.md del repositorio a HTML estructurado."""
+    if not os.path.exists(filepath):
+        return "<p class='muted'>No se ha encontrado el archivo <code>README.md</code> en el repositorio.</p>"
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        lines = f.read().splitlines()
+
+    # Eliminar frontmatter YAML si existiera
+    if lines and lines[0].strip() == "---":
+        for i in range(1, len(lines)):
+            if lines[i].strip() == "---":
+                lines = lines[i + 1 :]
+                break
+
+    out: list[str] = []
+    in_code = False
+    code_lines: list[str] = []
+    in_ul = False
+    in_ol = False
+    para_lines: list[str] = []
+
+    def close_para():
+        nonlocal para_lines
+        if para_lines:
+            joined = " ".join(line.strip() for line in para_lines if line.strip())
+            if joined:
+                out.append(f"<p>{format_inline_md(joined)}</p>")
+            para_lines = []
+
+    def close_lists():
+        nonlocal in_ul, in_ol
+        if in_ul:
+            out.append("</ul>")
+            in_ul = False
+        if in_ol:
+            out.append("</ol>")
+            in_ol = False
+
+    for line in lines:
+        stripped = line.strip()
+
+        if stripped.startswith("```"):
+            close_para()
+            close_lists()
+            if not in_code:
+                in_code = True
+                code_lines = []
+            else:
+                out.append(f"<pre><code>{html.escape(chr(10).join(code_lines))}</code></pre>")
+                in_code = False
+            continue
+
+        if in_code:
+            code_lines.append(line)
+            continue
+
+        if not stripped:
+            close_para()
+            close_lists()
+            continue
+
+        heading_match = re.match(r"^(#{1,4})\s+(.+)$", stripped)
+        if heading_match:
+            close_para()
+            close_lists()
+            level = min(len(heading_match.group(1)) + 1, 5)
+            out.append(f"<h{level}>{format_inline_md(heading_match.group(2).strip())}</h{level}>")
+            continue
+
+        ul_match = re.match(r"^[-*+]\s+(.+)$", stripped)
+        if ul_match:
+            close_para()
+            if in_ol:
+                out.append("</ol>")
+                in_ol = False
+            if not in_ul:
+                out.append("<ul>")
+                in_ul = True
+            out.append(f"<li>{format_inline_md(ul_match.group(1).strip())}</li>")
+            continue
+
+        ol_match = re.match(r"^\d+\.\s+(.+)$", stripped)
+        if ol_match:
+            close_para()
+            if in_ul:
+                out.append("</ul>")
+                in_ul = False
+            if not in_ol:
+                out.append("<ol>")
+                in_ol = True
+            out.append(f"<li>{format_inline_md(ol_match.group(1).strip())}</li>")
+            continue
+
+        para_lines.append(stripped)
+
+    if in_code:
+        out.append(f"<pre><code>{html.escape(chr(10).join(code_lines))}</code></pre>")
+    close_para()
+    close_lists()
+
+    return "\n".join(out) if out else "<p class='muted'>El archivo <code>README.md</code> está vacío.</p>"
 
 
 def get_git_last_updated(filepath: str) -> str:
@@ -91,7 +229,6 @@ def parse_slide_md(filepath: str) -> dict:
         h1 = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
         title = strip_basic_tags(h1.group(1)) if h1 else slug.replace("-", " ").title()
 
-    # Contenidos: usa 'topics' si existe en YAML; si no, toma encabezados # / ## sin duplicar títulos
     topics = meta.get("topics")
     if topics and isinstance(topics, list):
         clean_topics = [strip_basic_tags(t) for t in topics if strip_basic_tags(t)]
@@ -113,6 +250,7 @@ def parse_slide_md(filepath: str) -> dict:
 
     return {
         "slug": slug,
+        "anchor_id": f"tema-{re.sub(r'[^a-zA-Z0-9_-]+', '-', slug)}",
         "order": meta.get("order", 9999),
         "title": title,
         "topics": clean_topics,
@@ -127,12 +265,18 @@ def parse_slide_md(filepath: str) -> dict:
     }
 
 
-def build_html(items: list[dict]) -> str:
+def build_html(items: list[dict], readme_html: str) -> str:
     now_dt = datetime.now(TIMEZONE)
     generated_at = now_dt.strftime("%d/%m/%Y %H:%M")
     current_year = now_dt.year
-    cards = []
+    safe_repo_url = html.escape(REPO_URL, quote=True)
 
+    sidebar_slide_links = "\n".join(
+        f'<li><a href="#{html.escape(item["anchor_id"])}">{html.escape(item["title"])}</a></li>'
+        for item in items
+    )
+
+    cards = []
     for item in items:
         topics_html = (
             "<ul>" + "".join(f"<li>{html.escape(t)}</li>" for t in item["topics"]) + "</ul>"
@@ -183,9 +327,9 @@ def build_html(items: list[dict]) -> str:
         )
 
         cards.append(f"""
-        <article class="card" data-search="{search_blob}">
+        <article class="card" id="{html.escape(item['anchor_id'])}" data-search="{search_blob}">
           <div class="card-top">
-            <h2>{html.escape(item['title'])}</h2>
+            <h3>{html.escape(item['title'])}</h3>
             <span class="date">Actualizado: {item['updated']}</span>
           </div>
           {meta_html}
@@ -211,16 +355,36 @@ def build_html(items: list[dict]) -> str:
   <style>
     :root {{ --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --accent: #2563eb; --border: #e2e8f0; }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{ font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; }}
-    .wrap {{ max-width: 960px; margin: 0 auto; }}
+    .layout {{ max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 1.75rem; align-items: start; }}
+    .sidebar {{ position: sticky; top: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; }}
+    .sidebar-title {{ font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.6rem; }}
+    .sidebar input[type="search"] {{ width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; margin-bottom: 1rem; background: #fff; }}
+    .nav-list {{ list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.25rem; }}
+    .nav-list a {{ display: block; padding: 0.35rem 0.5rem; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; }}
+    .nav-list a:hover {{ background: #f1f5f9; color: var(--accent); }}
+    .nav-sublist {{ list-style: none; padding-left: 0.75rem; margin: 0.25rem 0 0.75rem; border-left: 2px solid var(--border); display: grid; gap: 0.2rem; }}
+    .nav-sublist a {{ display: block; padding: 0.25rem 0.45rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.82rem; }}
+    .nav-sublist a:hover {{ color: var(--accent); background: #f8fafc; }}
+    .content {{ min-width: 0; }}
     header {{ margin-bottom: 1.5rem; }}
     h1 {{ margin: 0 0 0.25rem; font-size: 1.75rem; }}
     .meta {{ color: var(--muted); font-size: 0.9rem; }}
-    input[type="search"] {{ width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; margin-bottom: 1.5rem; background: #fff; }}
+    .section-box {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; margin-bottom: 1.75rem; }}
+    .section-box h2 {{ margin: 0 0 0.85rem; font-size: 1.3rem; }}
+    .readme-body {{ font-size: 0.95rem; line-height: 1.6; color: #334155; }}
+    .readme-body h3, .readme-body h4, .readme-body h5 {{ margin: 1rem 0 0.4rem; color: var(--text); }}
+    .readme-body p {{ margin: 0.5rem 0; }}
+    .readme-body ul, .readme-body ol {{ margin: 0.4rem 0; padding-left: 1.35rem; }}
+    .readme-body pre {{ background: #0f172a; color: #f8fafc; padding: 0.85rem 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }}
+    .readme-body code {{ background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }}
+    .readme-body pre code {{ background: none; padding: 0; color: inherit; }}
+    .section-heading {{ margin: 0 0 1rem; font-size: 1.3rem; }}
     .list {{ display: grid; gap: 1rem; }}
-    .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }}
+    .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; scroll-margin-top: 1.5rem; }}
     .card-top {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }}
-    .card-top h2 {{ margin: 0; font-size: 1.15rem; }}
+    .card-top h3 {{ margin: 0; font-size: 1.15rem; }}
     .date {{ font-size: 0.8rem; color: var(--muted); background: #f1f5f9; padding: 0.25rem 0.65rem; border-radius: 999px; }}
     .slide-meta {{ display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }}
     .meta-pill {{ font-size: 0.8rem; color: #334155; background: #f8fafc; border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 6px; }}
@@ -235,9 +399,15 @@ def build_html(items: list[dict]) -> str:
     .actions {{ display: flex; gap: 0.5rem; flex-wrap: wrap; }}
     .btn {{ text-decoration: none; font-size: 0.875rem; padding: 0.45rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); color: var(--text); background: #fff; }}
     .btn.primary {{ background: var(--accent); border-color: var(--accent); color: #fff; }}
+    .contribute-box p {{ margin: 0.5rem 0; color: #334155; line-height: 1.55; }}
+    .contribute-box ol {{ margin: 0.5rem 0 1rem; padding-left: 1.35rem; color: #334155; line-height: 1.55; }}
     footer.site-footer {{ margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }}
     footer.site-footer a {{ color: var(--accent); text-decoration: none; }}
     footer.site-footer a:hover {{ text-decoration: underline; }}
+    @media (max-width: 860px) {{
+      .layout {{ grid-template-columns: 1fr; }}
+      .sidebar {{ position: static; }}
+    }}
     @media (max-width: 720px) {{
       .card-grid {{ grid-template-columns: 1fr; }}
       .preview-col {{ max-width: 320px; }}
@@ -245,19 +415,62 @@ def build_html(items: list[dict]) -> str:
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>{html.escape(COURSE_TITLE)}</h1>
-      <div class="meta">Última actualización del portal: {generated_at}</div>
-    </header>
-    <input type="search" id="filter" placeholder="Buscar por título, contenido, autor, descripción o keywords..." />
-    <main class="list" id="cards">
-      {''.join(cards)}
-    </main>
-    <footer class="site-footer">
-      <p><strong>Copyright &copy; {current_year} {html.escape(AUTHOR_NAME)}.</strong> Este material se distribuye bajo la <strong>Licencia Pública General de GNU versión 3.0 (GPLv3)</strong>.</p>
-      <p>Consulta el texto completo de la licencia en <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0.html</a>.</p>
-    </footer>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación y búsqueda">
+      <div class="sidebar-title">Buscar</div>
+      <input type="search" id="filter" placeholder="Buscar diapositivas..." />
+      <div class="sidebar-title">Secciones</div>
+      <ul class="nav-list">
+        <li><a href="#descripcion-asignatura">Descripción de la asignatura</a></li>
+        <li><a href="#diapositivas">Diapositivas</a></li>
+        <li><a href="#contribuir">Contribuir</a></li>
+      </ul>
+      <div class="sidebar-title">Temas</div>
+      <ul class="nav-sublist">
+        {sidebar_slide_links}
+      </ul>
+    </aside>
+
+    <div class="content">
+      <header>
+        <h1>{html.escape(COURSE_TITLE)}</h1>
+        <div class="meta">Última actualización del portal: {generated_at}</div>
+      </header>
+
+      <section class="section-box" id="descripcion-asignatura">
+        <h2>Descripción de la asignatura</h2>
+        <div class="readme-body">
+          {readme_html}
+        </div>
+      </section>
+
+      <section id="diapositivas">
+        <h2 class="section-heading">Diapositivas</h2>
+        <main class="list" id="cards">
+          {''.join(cards)}
+        </main>
+      </section>
+
+      <section class="section-box contribute-box" id="contribuir" style="margin-top: 1.75rem;">
+        <h2>Contribuir</h2>
+        <p>Todo el material de la asignatura (diapositivas, estilos, imágenes y recursos) se mantiene en el repositorio de GitHub: <a href="{safe_repo_url}" target="_blank" rel="noopener">{html.escape(REPO_URL)}</a>.</p>
+        <p>Si detectas erratas, quieres proponer mejoras o deseas añadir nuevo contenido útil para el curso, animamos al alumnado a participar mediante una <strong>Pull Request</strong>:</p>
+        <ol>
+          <li>Haz un <em>fork</em> del repositorio y crea una rama nueva con tus cambios.</li>
+          <li>Añade o edita el material correspondiente siguiendo el formato de la asignatura.</li>
+          <li>Abre una <em>Pull Request</em> explicando brevemente la aportación para su revisión.</li>
+        </ol>
+        <div class="actions">
+          <a class="btn primary" href="{safe_repo_url}" target="_blank" rel="noopener">Ir al repositorio en GitHub</a>
+          <a class="btn" href="{safe_repo_url}/pulls" target="_blank" rel="noopener">Ver Pull Requests</a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p><strong>Copyright &copy; {current_year} {html.escape(AUTHOR_NAME)}.</strong> Este material se distribuye bajo la <strong>Licencia Pública General de GNU versión 3.0 (GPLv3)</strong>.</p>
+        <p>Consulta el texto completo de la licencia en <a href="[https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0.html</a>.</p>
+      </footer>
+    </div>
   </div>
   <script>
     const input = document.getElementById('filter');
@@ -281,9 +494,10 @@ def main():
     )
     items = [parse_slide_md(f) for f in md_files]
     items.sort(key=lambda x: (x["order"], x["slug"]))
+    readme_html = readme_to_html(README_FILE)
 
     with open(os.path.join(BUILD_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build_html(items))
+        f.write(build_html(items, readme_html))
 
 
 if __name__ == "__main__":
