@@ -10,10 +10,26 @@ import yaml
 SLIDES_DIR = "Slides"
 BUILD_DIR = "build"
 README_FILE = "README.md"
-COURSE_TITLE = "Robótica — Grado en Ingeniería de Computadores (ETSISI - UPM)"
-AUTHOR_NAME = "Departamento de Sistemas Informáticos — ETSISI (UPM)"
-REPO_URL = "https://github.com/blazaid/Robotica/"
+COURSE_TITLE = "Robótica — Grado en Ingeniería de Computadores (E.T.S.I.S.I. - UPM)"
+AUTHOR_NAME = "Departamento de Sistemas Informáticos — E.T.S.I.S.I. (UPM)"
+REPO_URL = "https://github.com/tu-usuario/tu-repositorio"  # Cambia por la URL de tu repo
 TIMEZONE = ZoneInfo("Europe/Madrid")
+
+BLOCK_HTML_TAGS = (
+    "table",
+    "thead",
+    "tbody",
+    "tfoot",
+    "tr",
+    "th",
+    "td",
+    "div",
+    "details",
+    "summary",
+    "blockquote",
+    "figure",
+    "figcaption",
+)
 
 
 def strip_basic_tags(text: str) -> str:
@@ -30,7 +46,6 @@ def format_inline_md(text: str) -> str:
         placeholders.append(raw_html)
         return f"@@MDTOKEN{len(placeholders) - 1}@@"
 
-    # Enlaces [texto](url)
     def repl_link(m: re.Match) -> str:
         label = html.escape(m.group(1).strip())
         href = m.group(2).strip()
@@ -40,7 +55,6 @@ def format_inline_md(text: str) -> str:
         return label
 
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
-    # Código inline `code`
     s = re.sub(r"`([^`]+)`", lambda m: stash(f"<code>{html.escape(m.group(1))}</code>"), s)
 
     escaped = html.escape(s)
@@ -55,14 +69,13 @@ def format_inline_md(text: str) -> str:
 
 
 def readme_to_html(filepath: str) -> str:
-    """Convierte el README.md del repositorio a HTML estructurado."""
+    """Convierte el README.md del repositorio a HTML estructurado, respetando bloques HTML."""
     if not os.path.exists(filepath):
         return "<p class='muted'>No se ha encontrado el archivo <code>README.md</code> en el repositorio.</p>"
 
     with open(filepath, "r", encoding="utf-8") as f:
         lines = f.read().splitlines()
 
-    # Eliminar frontmatter YAML si existiera
     if lines and lines[0].strip() == "---":
         for i in range(1, len(lines)):
             if lines[i].strip() == "---":
@@ -72,6 +85,9 @@ def readme_to_html(filepath: str) -> str:
     out: list[str] = []
     in_code = False
     code_lines: list[str] = []
+    in_raw_html = False
+    raw_html_lines: list[str] = []
+    raw_tag_name = ""
     in_ul = False
     in_ol = False
     para_lines: list[str] = []
@@ -93,6 +109,13 @@ def readme_to_html(filepath: str) -> str:
             out.append("</ol>")
             in_ol = False
 
+    def starts_raw_html_block(s: str) -> str | None:
+        m = re.match(r"^<([a-zA-Z0-9]+)(?:\s|>|/)", s)
+        if not m:
+            return None
+        tag = m.group(1).lower()
+        return tag if tag in BLOCK_HTML_TAGS else None
+
     for line in lines:
         stripped = line.strip()
 
@@ -109,6 +132,27 @@ def readme_to_html(filepath: str) -> str:
 
         if in_code:
             code_lines.append(line)
+            continue
+
+        if in_raw_html:
+            raw_html_lines.append(line)
+            if re.search(rf"</{re.escape(raw_tag_name)}\s*>", stripped, re.IGNORECASE):
+                out.append("\n".join(raw_html_lines))
+                in_raw_html = False
+                raw_html_lines = []
+                raw_tag_name = ""
+            continue
+
+        tag_found = starts_raw_html_block(stripped)
+        if tag_found:
+            close_para()
+            close_lists()
+            if re.search(rf"</{re.escape(tag_found)}\s*>", stripped, re.IGNORECASE):
+                out.append(line)
+            else:
+                in_raw_html = True
+                raw_tag_name = tag_found
+                raw_html_lines = [line]
             continue
 
         if not stripped:
@@ -150,6 +194,8 @@ def readme_to_html(filepath: str) -> str:
 
         para_lines.append(stripped)
 
+    if in_raw_html and raw_html_lines:
+        out.append("\n".join(raw_html_lines))
     if in_code:
         out.append(f"<pre><code>{html.escape(chr(10).join(code_lines))}</code></pre>")
     close_para()
@@ -357,22 +403,26 @@ def build_html(items: list[dict], readme_html: str) -> str:
     * {{ box-sizing: border-box; }}
     html {{ scroll-behavior: smooth; }}
     body {{ font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; }}
-    .layout {{ max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 1.75rem; align-items: start; }}
-    .sidebar {{ position: sticky; top: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; }}
-    .sidebar-title {{ font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.6rem; }}
-    .sidebar input[type="search"] {{ width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; margin-bottom: 1rem; background: #fff; }}
-    .nav-list {{ list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.25rem; }}
-    .nav-list a {{ display: block; padding: 0.35rem 0.5rem; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; }}
+    .layout {{ max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 2rem; align-items: start; }}
+    .sidebar {{ position: sticky; top: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }}
+    .sidebar-title {{ font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.65rem; }}
+    .sidebar input[type="search"] {{ width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; margin-bottom: 1.15rem; background: #fff; }}
+    .nav-list {{ list-style: none; padding: 0; margin: 0 0 1.15rem; display: grid; gap: 0.3rem; }}
+    .nav-list a {{ display: block; padding: 0.38rem 0.55rem; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; }}
     .nav-list a:hover {{ background: #f1f5f9; color: var(--accent); }}
-    .nav-sublist {{ list-style: none; padding-left: 0.75rem; margin: 0.25rem 0 0.75rem; border-left: 2px solid var(--border); display: grid; gap: 0.2rem; }}
+    .nav-sublist {{ list-style: none; padding-left: 0.75rem; margin: 0.25rem 0 0.5rem; border-left: 2px solid var(--border); display: grid; gap: 0.25rem; }}
     .nav-sublist a {{ display: block; padding: 0.25rem 0.45rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.82rem; }}
     .nav-sublist a:hover {{ color: var(--accent); background: #f8fafc; }}
     .content {{ min-width: 0; }}
-    header {{ margin-bottom: 1.5rem; }}
+    header {{ margin-bottom: 2rem; }}
     h1 {{ margin: 0 0 0.25rem; font-size: 1.75rem; }}
     .meta {{ color: var(--muted); font-size: 0.9rem; }}
-    .section-box {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; margin-bottom: 1.75rem; }}
-    .section-box h2 {{ margin: 0 0 0.85rem; font-size: 1.3rem; }}
+    details.collapsible {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem 1.5rem; margin-bottom: 2.75rem; scroll-margin-top: 1.5rem; }}
+    details.collapsible > summary {{ list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.3rem; font-weight: 700; color: var(--text); user-select: none; }}
+    details.collapsible > summary::-webkit-details-marker {{ display: none; }}
+    details.collapsible > summary::after {{ content: "▾"; font-size: 1.1rem; color: var(--muted); transition: transform 0.2s ease; }}
+    details.collapsible:not([open]) > summary::after {{ transform: rotate(-90deg); }}
+    details.collapsible[open] > summary {{ margin-bottom: 1.1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }}
     .readme-body {{ font-size: 0.95rem; line-height: 1.6; color: #334155; }}
     .readme-body h3, .readme-body h4, .readme-body h5 {{ margin: 1rem 0 0.4rem; color: var(--text); }}
     .readme-body p {{ margin: 0.5rem 0; }}
@@ -380,8 +430,10 @@ def build_html(items: list[dict], readme_html: str) -> str:
     .readme-body pre {{ background: #0f172a; color: #f8fafc; padding: 0.85rem 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }}
     .readme-body code {{ background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }}
     .readme-body pre code {{ background: none; padding: 0; color: inherit; }}
-    .section-heading {{ margin: 0 0 1rem; font-size: 1.3rem; }}
-    .list {{ display: grid; gap: 1rem; }}
+    .readme-body table {{ width: 100%; border-collapse: collapse; margin: 0.85rem 0 1.1rem; font-size: 0.92rem; }}
+    .readme-body th, .readme-body td {{ border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }}
+    .readme-body th {{ background: #f8fafc; color: var(--text); font-weight: 600; width: 34%; }}
+    .list {{ display: grid; gap: 1.15rem; }}
     .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; scroll-margin-top: 1.5rem; }}
     .card-top {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }}
     .card-top h3 {{ margin: 0; font-size: 1.15rem; }}
@@ -391,17 +443,17 @@ def build_html(items: list[dict], readme_html: str) -> str:
     .card-grid {{ display: grid; grid-template-columns: 1fr 288px; gap: 1.25rem; align-items: start; margin: 0.9rem 0 1rem; }}
     .topics {{ font-size: 0.95rem; }}
     .topics ul {{ margin: 0.35rem 0 0; padding-left: 1.25rem; color: #334155; }}
-    .preview-col {{ aspect-ratio: 16 / 9; width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #ffffff; }}
-    .preview-col a {{ display: block; width: 100%; height: 100%; }}
-    .preview-col img {{ display: block; width: 100%; height: 100%; object-fit: contain; }}
-    .empty-preview {{ display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; }}
+    .preview-col {{ width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #ffffff; }}
+    .preview-col a {{ display: block; width: 100%; }}
+    .preview-col img {{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }}
+    .empty-preview {{ aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; }}
     .muted {{ color: var(--muted); margin: 0.35rem 0 0; }}
-    .actions {{ display: flex; gap: 0.5rem; flex-wrap: wrap; }}
+    .actions {{ display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }}
     .btn {{ text-decoration: none; font-size: 0.875rem; padding: 0.45rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); color: var(--text); background: #fff; }}
     .btn.primary {{ background: var(--accent); border-color: var(--accent); color: #fff; }}
     .contribute-box p {{ margin: 0.5rem 0; color: #334155; line-height: 1.55; }}
     .contribute-box ol {{ margin: 0.5rem 0 1rem; padding-left: 1.35rem; color: #334155; line-height: 1.55; }}
-    footer.site-footer {{ margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }}
+    footer.site-footer {{ margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }}
     footer.site-footer a {{ color: var(--accent); text-decoration: none; }}
     footer.site-footer a:hover {{ text-decoration: underline; }}
     @media (max-width: 860px) {{
@@ -437,22 +489,22 @@ def build_html(items: list[dict], readme_html: str) -> str:
         <div class="meta">Última actualización del portal: {generated_at}</div>
       </header>
 
-      <section class="section-box" id="descripcion-asignatura">
-        <h2>Descripción de la asignatura</h2>
+      <details class="collapsible" id="descripcion-asignatura" open>
+        <summary>Descripción de la asignatura</summary>
         <div class="readme-body">
           {readme_html}
         </div>
-      </section>
+      </details>
 
-      <section id="diapositivas">
-        <h2 class="section-heading">Diapositivas</h2>
+      <details class="collapsible" id="diapositivas" open>
+        <summary>Diapositivas</summary>
         <main class="list" id="cards">
           {''.join(cards)}
         </main>
-      </section>
+      </details>
 
-      <section class="section-box contribute-box" id="contribuir" style="margin-top: 1.75rem;">
-        <h2>Contribuir</h2>
+      <details class="collapsible contribute-box" id="contribuir" open>
+        <summary>Contribuir</summary>
         <p>Todo el material de la asignatura (diapositivas, estilos, imágenes y recursos) se mantiene en el repositorio de GitHub: <a href="{safe_repo_url}" target="_blank" rel="noopener">{html.escape(REPO_URL)}</a>.</p>
         <p>Si detectas erratas, quieres proponer mejoras o deseas añadir nuevo contenido útil para el curso, animamos al alumnado a participar mediante una <strong>Pull Request</strong>:</p>
         <ol>
@@ -464,7 +516,7 @@ def build_html(items: list[dict], readme_html: str) -> str:
           <a class="btn primary" href="{safe_repo_url}" target="_blank" rel="noopener">Ir al repositorio en GitHub</a>
           <a class="btn" href="{safe_repo_url}/pulls" target="_blank" rel="noopener">Ver Pull Requests</a>
         </div>
-      </section>
+      </details>
 
       <footer class="site-footer">
         <p><strong>Copyright &copy; {current_year} {html.escape(AUTHOR_NAME)}.</strong> Este material se distribuye bajo la <strong>Licencia Pública General de GNU versión 3.0 (GPLv3)</strong>.</p>
@@ -475,10 +527,23 @@ def build_html(items: list[dict], readme_html: str) -> str:
   <script>
     const input = document.getElementById('filter');
     const cards = document.querySelectorAll('.card');
+    const slidesDetails = document.getElementById('diapositivas');
     input.addEventListener('input', () => {{
       const q = input.value.toLowerCase().trim();
+      if (q && slidesDetails) slidesDetails.open = true;
       cards.forEach(card => {{
         card.style.display = card.dataset.search.includes(q) ? '' : 'none';
+      }});
+    }});
+
+    document.querySelectorAll('.sidebar a[href^="#"]').forEach(link => {{
+      link.addEventListener('click', () => {{
+        const targetId = link.getAttribute('href').slice(1);
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        const parentDetails = targetEl.closest('details');
+        if (parentDetails) parentDetails.open = true;
+        if (targetEl.tagName === 'DETAILS') targetEl.open = true;
       }});
     }});
   </script>
