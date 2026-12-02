@@ -40,6 +40,8 @@ code {
 }
 
 section {
+  width: 1280px;
+  height: 720px;
   background-image: url(https://www.upm.es/sfs/Rectorado/Gabinete%20del%20Rector/Logos/EU_Informatica/ETSI%20SIST_INFORM_COLOR.png);
   background-size: auto 60px;
   background-repeat: no-repeat;
@@ -52,10 +54,11 @@ section p {
   line-height: 1.3em;
   font-size: 100%;
 }
+
 section sup {
   font-size: 0.4rem;
   display: inline-block;
-  vertical-align:super;
+  vertical-align: super;
 }
 
 section li {
@@ -87,7 +90,7 @@ section figcaption {
   text-align: center;
 }
 
-section figcaption>b{
+section figcaption>b {
   text-align: center;
   font-weight: 600;
 }
@@ -194,6 +197,7 @@ section blockquote sup {
   grid-template-columns: 75fr 25fr;
   gap: 1rem;
 }
+
 /* Estilos para la transparencia de título::after
 
   <!-- _class: titlepage -->
@@ -205,7 +209,7 @@ section blockquote sup {
 */
 section.titlepage {
   background-color: var(--color-tertiary);
-    /* fonts sizes */
+  /* fonts sizes */
   --title-size: 150%;
   --subtitle-size: 110%;
   --author-size: 110%;
@@ -358,6 +362,7 @@ section.accent h2 {
 section.accent ol {
   padding-left: 6em;
 }
+
 section.accent footer,
 section.accent header,
 section.accent:after {
