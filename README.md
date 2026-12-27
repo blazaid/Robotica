@@ -62,6 +62,7 @@ están muy bien asentados.
    1. Arquitecturas de robots software
    2. Programación de _softbots_
    3. _Robotic Process Automation_ (RPA)
+   4. Ciberseguridad en robótica
 
 Aunque cuenta con contenido teórico, la asignatura está orientada a la práctica,
 y se utilizará tanto el _framework_ de desarrollo ROS2 como el entorno de
